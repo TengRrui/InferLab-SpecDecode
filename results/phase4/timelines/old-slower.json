@@ -1,0 +1,677 @@
+{
+  "request": {
+    "label": "old-slower",
+    "input_ids": [
+      151644,
+      872,
+      198,
+      30709,
+      106553,
+      101061,
+      12881,
+      102274,
+      8903,
+      81202,
+      10429,
+      101497,
+      107969,
+      1773,
+      115199,
+      17447,
+      99812,
+      3837,
+      100417,
+      102326,
+      99661,
+      109131,
+      3837,
+      111547,
+      102326,
+      99661,
+      115686,
+      3837,
+      103797,
+      102326,
+      99661,
+      108036,
+      1773,
+      117016,
+      99770,
+      70074,
+      31548,
+      105956,
+      100146,
+      111547,
+      102326,
+      8997,
+      109567,
+      105068,
+      104162,
+      100805,
+      99164,
+      44991,
+      86341,
+      100050,
+      99327,
+      3837,
+      73157,
+      86341,
+      112129,
+      115199,
+      101913,
+      46944,
+      110299,
+      8997,
+      106040,
+      36993,
+      49567,
+      55338,
+      105068,
+      99357,
+      52801,
+      99327,
+      87256,
+      101274,
+      102349,
+      8997,
+      100147,
+      99620,
+      9370,
+      110793,
+      91680,
+      105956,
+      99796,
+      3837,
+      99466,
+      99461,
+      49187,
+      101222,
+      34187,
+      8997,
+      102193,
+      51827,
+      101913,
+      108194,
+      20412,
+      17447,
+      103144,
+      99337,
+      101373,
+      104296,
+      8997,
+      101892,
+      115199,
+      9370,
+      104190,
+      3837,
+      30709,
+      106553,
+      75882,
+      30767,
+      104673,
+      110299,
+      11319,
+      91680,
+      61443,
+      102349,
+      101047,
+      100369,
+      18600,
+      1773,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      151667,
+      271,
+      151668,
+      271
+    ],
+    "input_tokens": 125,
+    "max_new_tokens": 48,
+    "eos_ids": [
+      151645,
+      151643
+    ],
+    "k": 2,
+    "policy": null,
+    "options": {}
+  },
+  "clock": {
+    "cpu": "perf_counter_ns relative to request entry",
+    "cuda": "CUDA events on current stream. Start-anchor host midpoint after draining stream. Intervals include idle dispatch gaps; nested spans overlap. One terminal stream wait.",
+    "anchors": {
+      "cuda:0": {
+        "host_offset_ms": -0.226678,
+        "host_uncertainty_us": 216.88,
+        "stream": 0
+      }
+    }
+  },
+  "prefill_ids": {
+    "target_first": 108036,
+    "draft_first": 34324
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "previous_k": 2,
+      "pending_at_start": null,
+      "remaining": 48,
+      "committed_before": 0,
+      "draft_catch_up_at_start": [],
+      "cache_before": {
+        "target": 125,
+        "draft": 125
+      },
+      "target_first": 108036,
+      "draft_first": 34324,
+      "k": 2,
+      "proposed": 2,
+      "accepted": 0,
+      "correction": 108036,
+      "bonus": null,
+      "direct": null,
+      "draft_calls": 1,
+      "verify_calls": 1,
+      "first_row_from_prefill": true,
+      "candidates": [
+        34324,
+        151645
+      ],
+      "verification_input_ids": [
+        34324,
+        151645
+      ],
+      "committed": [
+        108036
+      ],
+      "pending_after": 108036,
+      "cache_after": {
+        "target": 125,
+        "draft": 125
+      }
+    },
+    {
+      "round": 2,
+      "previous_k": 2,
+      "pending_at_start": 108036,
+      "remaining": 47,
+      "committed_before": 1,
+      "draft_catch_up_at_start": [
+        108036
+      ],
+      "cache_before": {
+        "target": 125,
+        "draft": 125
+      },
+      "k": 2,
+      "proposed": 1,
+      "accepted": 1,
+      "correction": null,
+      "bonus": null,
+      "direct": null,
+      "draft_calls": 1,
+      "verify_calls": 1,
+      "first_row_from_prefill": false,
+      "candidates": [
+        151645
+      ],
+      "verification_input_ids": [
+        108036,
+        151645
+      ],
+      "committed": [
+        151645
+      ],
+      "pending_after": null,
+      "cache_after": {
+        "target": 127,
+        "draft": 126
+      }
+    }
+  ],
+  "spans": [
+    {
+      "name": "target_prefill",
+      "round": 0,
+      "device": "cuda:0",
+      "cpu_start_ms": 0.134643,
+      "cpu_ms": 364.147525,
+      "cuda_start_ms": 0.8097059864730836,
+      "cuda_ms": 356.3795471191406
+    },
+    {
+      "name": "draft_prefill",
+      "round": 0,
+      "device": "cuda:0",
+      "cpu_start_ms": 364.530825,
+      "cpu_ms": 45.327475,
+      "cuda_start_ms": 357.1921147246094,
+      "cuda_ms": 44.80806350708008
+    },
+    {
+      "name": "draft",
+      "round": 1,
+      "device": "cuda:0",
+      "cpu_start_ms": 410.334004,
+      "cpu_ms": 35.224441,
+      "cuda_start_ms": 402.0024174589844,
+      "cuda_ms": 34.95711898803711
+    },
+    {
+      "name": "verify",
+      "round": 1,
+      "device": "cuda:0",
+      "cpu_start_ms": 445.631884,
+      "cpu_ms": 113.203084,
+      "cuda_start_ms": 436.96185959765626,
+      "cuda_ms": 110.77299499511719
+    },
+    {
+      "name": "commit",
+      "round": 1,
+      "device": "cuda:0",
+      "cpu_start_ms": 558.983728,
+      "cpu_ms": 0.753198,
+      "cuda_start_ms": 547.7374943632813,
+      "cuda_ms": 1.037984013557434
+    },
+    {
+      "name": "rollback",
+      "round": 1,
+      "device": "cuda:0",
+      "cpu_start_ms": 559.011306,
+      "cpu_ms": 0.690428,
+      "cuda_start_ms": 547.7393254179688,
+      "cuda_ms": 0.0019199999514967203
+    },
+    {
+      "name": "draft",
+      "round": 2,
+      "device": "cuda:0",
+      "cpu_start_ms": 559.789045,
+      "cpu_ms": 40.487704,
+      "cuda_start_ms": 548.7781437773438,
+      "cuda_ms": 39.61920166015625
+    },
+    {
+      "name": "verify",
+      "round": 2,
+      "device": "cuda:0",
+      "cpu_start_ms": 600.36361,
+      "cpu_ms": 117.520163,
+      "cuda_start_ms": 588.3994816679688,
+      "cuda_ms": 115.03276824951172
+    },
+    {
+      "name": "commit",
+      "round": 2,
+      "device": "cuda:0",
+      "cpu_start_ms": 718.069321,
+      "cpu_ms": 0.020282,
+      "cuda_start_ms": 703.4345768828125,
+      "cuda_ms": 0.001728000002913177
+    }
+  ],
+  "transfers": [
+    {
+      "round": 0,
+      "stage": "target_prefill",
+      "method": "item",
+      "device": "cuda:0",
+      "direction": "D2H",
+      "dtype": "torch.int64",
+      "shape": [],
+      "elements": 1,
+      "bytes": 8,
+      "cpu_start_ms": 200.472881,
+      "cpu_ms": 163.707428
+    },
+    {
+      "round": 0,
+      "stage": "draft_prefill",
+      "method": "item",
+      "device": "cuda:0",
+      "direction": "D2H",
+      "dtype": "torch.int64",
+      "shape": [],
+      "elements": 1,
+      "bytes": 8,
+      "cpu_start_ms": 406.109533,
+      "cpu_ms": 3.712269
+    },
+    {
+      "round": 1,
+      "stage": "draft",
+      "method": "item",
+      "device": "cuda:0",
+      "direction": "D2H",
+      "dtype": "torch.int64",
+      "shape": [],
+      "elements": 1,
+      "bytes": 8,
+      "cpu_start_ms": 442.367398,
+      "cpu_ms": 3.161325
+    },
+    {
+      "round": 1,
+      "stage": "verify",
+      "method": "tolist",
+      "device": "cuda:0",
+      "direction": "D2H",
+      "dtype": "torch.int64",
+      "shape": [
+        2
+      ],
+      "elements": 2,
+      "bytes": 16,
+      "cpu_start_ms": 523.604847,
+      "cpu_ms": 35.164737
+    },
+    {
+      "round": 2,
+      "stage": "draft",
+      "method": "item",
+      "device": "cuda:0",
+      "direction": "D2H",
+      "dtype": "torch.int64",
+      "shape": [],
+      "elements": 1,
+      "bytes": 8,
+      "cpu_start_ms": 596.825478,
+      "cpu_ms": 3.415479
+    },
+    {
+      "round": 2,
+      "stage": "verify",
+      "method": "tolist",
+      "device": "cuda:0",
+      "direction": "D2H",
+      "dtype": "torch.int64",
+      "shape": [
+        2
+      ],
+      "elements": 2,
+      "bytes": 16,
+      "cpu_start_ms": 684.711899,
+      "cpu_ms": 33.109649
+    }
+  ],
+  "forwards": [
+    {
+      "round": 0,
+      "role": "target",
+      "op": "prefill",
+      "input_tokens": 125,
+      "cache_before": 0,
+      "cache_after": 125
+    },
+    {
+      "round": 0,
+      "role": "draft",
+      "op": "prefill",
+      "input_tokens": 125,
+      "cache_before": 0,
+      "cache_after": 125
+    },
+    {
+      "round": 1,
+      "role": "draft",
+      "op": "append",
+      "input_tokens": 1,
+      "cache_before": 125,
+      "cache_after": 126,
+      "input_ids": [
+        34324
+      ]
+    },
+    {
+      "round": 1,
+      "role": "target",
+      "op": "append",
+      "input_tokens": 2,
+      "cache_before": 125,
+      "cache_after": 127,
+      "input_ids": [
+        34324,
+        151645
+      ]
+    },
+    {
+      "round": 2,
+      "role": "draft",
+      "op": "append",
+      "input_tokens": 1,
+      "cache_before": 125,
+      "cache_after": 126,
+      "input_ids": [
+        108036
+      ]
+    },
+    {
+      "round": 2,
+      "role": "target",
+      "op": "append",
+      "input_tokens": 2,
+      "cache_before": 125,
+      "cache_after": 127,
+      "input_ids": [
+        108036,
+        151645
+      ]
+    }
+  ],
+  "crops": [
+    {
+      "round": 1,
+      "role": "target",
+      "before_length": 127,
+      "keep": 125,
+      "after_length": 125,
+      "kv_tensors_compared": 72,
+      "storage_ptr_same": true,
+      "changed_tensors": [],
+      "example_tensor": "0.key_cache",
+      "example_storage_before": [
+        "cuda:0",
+        26486751232,
+        260096
+      ],
+      "example_storage_after": [
+        "cuda:0",
+        26486751232,
+        260096
+      ],
+      "crop_cpu_ms": 0.189867,
+      "metadata_cpu_ms": 0.253288,
+      "model_calls_during_crop": 0
+    },
+    {
+      "round": 1,
+      "role": "draft",
+      "before_length": 126,
+      "keep": 125,
+      "after_length": 125,
+      "kv_tensors_compared": 56,
+      "storage_ptr_same": true,
+      "changed_tensors": [],
+      "example_tensor": "0.key_cache",
+      "example_storage_before": [
+        "cuda:0",
+        26771937280,
+        258048
+      ],
+      "example_storage_after": [
+        "cuda:0",
+        26771937280,
+        258048
+      ],
+      "crop_cpu_ms": 0.109878,
+      "metadata_cpu_ms": 0.106641,
+      "model_calls_during_crop": 0
+    }
+  ],
+  "placement": {
+    "models": {
+      "target": {
+        "class": "Qwen3ForCausalLM",
+        "device": "cuda:0",
+        "device_map": {
+          "": "cuda:0"
+        },
+        "parameters": {
+          "cuda:0/torch.float16": {
+            "tensors": 147,
+            "logical_bytes": 2489935872,
+            "storage_bytes": 2489935872
+          }
+        },
+        "buffers": {
+          "cuda:0/torch.int32": {
+            "tensors": 504,
+            "logical_bytes": 3500015616,
+            "storage_bytes": 3500015616
+          },
+          "cuda:0/torch.float16": {
+            "tensors": 252,
+            "logical_bytes": 108527616,
+            "storage_bytes": 108527616
+          },
+          "cuda:0/torch.float32": {
+            "tensors": 1,
+            "logical_bytes": 256,
+            "storage_bytes": 256
+          }
+        }
+      },
+      "draft": {
+        "class": "Qwen3ForCausalLM",
+        "device": "cuda:0",
+        "device_map": {
+          "": "cuda:0"
+        },
+        "parameters": {
+          "cuda:0/torch.bfloat16": {
+            "tensors": 310,
+            "logical_bytes": 1192099840,
+            "storage_bytes": 1192099840
+          }
+        },
+        "buffers": {
+          "cuda:0/torch.float32": {
+            "tensors": 1,
+            "logical_bytes": 256,
+            "storage_bytes": 256
+          }
+        }
+      }
+    },
+    "kv": [
+      {
+        "point": "after_prefill",
+        "round": 0,
+        "target": {
+          "class": "DynamicCache",
+          "length": 125,
+          "by_device_dtype": {
+            "cuda:0/torch.float16": {
+              "tensors": 72,
+              "logical_bytes": 18432000,
+              "storage_bytes": 18432000
+            }
+          }
+        },
+        "draft": {
+          "class": "DynamicCache",
+          "length": 125,
+          "by_device_dtype": {
+            "cuda:0/torch.bfloat16": {
+              "tensors": 56,
+              "logical_bytes": 14336000,
+              "storage_bytes": 14336000
+            }
+          }
+        }
+      },
+      {
+        "point": "request_end",
+        "round": 2,
+        "target": {
+          "class": "DynamicCache",
+          "length": 127,
+          "by_device_dtype": {
+            "cuda:0/torch.float16": {
+              "tensors": 72,
+              "logical_bytes": 18726912,
+              "storage_bytes": 18726912
+            }
+          }
+        },
+        "draft": {
+          "class": "DynamicCache",
+          "length": 126,
+          "by_device_dtype": {
+            "cuda:0/torch.bfloat16": {
+              "tensors": 56,
+              "logical_bytes": 14450688,
+              "storage_bytes": 14450688
+            }
+          }
+        }
+      }
+    ]
+  },
+  "kineto": null,
+  "summary": {
+    "wall_ms": 718.671445,
+    "stage_totals": {
+      "target_prefill": {
+        "count": 1,
+        "cpu_ms": 364.147525,
+        "cuda_ms": 356.3795471191406
+      },
+      "draft_prefill": {
+        "count": 1,
+        "cpu_ms": 45.327475,
+        "cuda_ms": 44.80806350708008
+      },
+      "draft": {
+        "count": 2,
+        "cpu_ms": 75.71214499999999,
+        "cuda_ms": 74.57632064819336
+      },
+      "verify": {
+        "count": 2,
+        "cpu_ms": 230.72324700000001,
+        "cuda_ms": 225.8057632446289
+      },
+      "commit": {
+        "count": 2,
+        "cpu_ms": 0.7734800000000001,
+        "cuda_ms": 1.0397120135603473
+      },
+      "rollback": {
+        "count": 1,
+        "cpu_ms": 0.690428,
+        "cuda_ms": 0.0019199999514967203
+      }
+    },
+    "model_forward_calls": {
+      "target": 3,
+      "draft": 3
+    },
+    "output_ids": [
+      108036,
+      151645
+    ],
+    "stop_reason": "eos",
+    "d2h_calls_by_stage": {
+      "target_prefill": 1,
+      "draft_prefill": 1,
+      "draft": 2,
+      "verify": 2
+    }
+  }
+}

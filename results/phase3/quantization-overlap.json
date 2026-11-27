@@ -1,0 +1,27 @@
+{
+  "calibration": "data/phase3/calibration-token-ids.json",
+  "evaluation": "data/phase3/inputs.jsonl",
+  "calibration_passages": 40,
+  "evaluation_prompts": 18,
+  "evaluation_splits": [
+    "dev",
+    "holdout"
+  ],
+  "pairs_compared": 720,
+  "matching_record_ids": [],
+  "matching_normalized_text_pairs": [],
+  "whole_text_containment_pairs": [],
+  "matching_content_token_sequences": [],
+  "longest_common_contiguous_token_span": {
+    "evaluation_id": "dev-qa-512",
+    "calibration_id": "cal-021",
+    "token_count": 3,
+    "token_ids": [
+      3837,
+      16872,
+      101961
+    ],
+    "text": "，下一位"
+  },
+  "comparison": "Raw evaluation prompt bodies with chat wrappers excluded. NFKC/casefold/whitespace removal for text."
+}

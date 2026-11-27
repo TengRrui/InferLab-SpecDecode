@@ -1,0 +1,46 @@
+2026-11-26T15:41:37+08:00
+Ubuntu-24.04
+TARGET SOURCE FSTYPE OPTIONS
+/mnt/e E:\    9p     rw,noatime,aname=drvfs;path=E:\;uid=1000;gid=1000;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6
+Filesystem         1B-blocks         Used    Available Use% Mounted on
+E:\            1000186310656 481516822528 518669488128  49% /mnt/e
+HF_HOME=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface
+HF_HUB_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/hub
+HF_XET_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/xet
+HF_DATASETS_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/datasets
+HF_ASSETS_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/assets
+XDG_CACHE_HOME=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache
+PIP_CACHE_DIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/pip
+UV_CACHE_DIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/uv
+TMPDIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp
+TMP=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp
+TEMP=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp
+TORCH_HOME=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/torch
+TORCH_EXTENSIONS_DIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/torch-extensions
+TORCHINDUCTOR_CACHE_DIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/torchinductor
+TRITON_CACHE_DIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/triton
+CUDA_CACHE_PATH=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/cuda
+tempfile.gettempdir()=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp
+pip cache dir=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/pip
+huggingface_hub.constants.HF_HOME=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface
+huggingface_hub.constants.HF_HUB_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/hub
+huggingface_hub.constants.HF_XET_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/xet
+huggingface_hub.constants.HF_ASSETS_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/assets
+name, driver_version, memory.total [MiB], memory.used [MiB]
+NVIDIA GeForce RTX 3070 Laptop GPU, 576.52, 8192 MiB, 180 MiB
+phase2 equal IDs 32 divergences []
+torch 2.8.0+cu128
+transformers 4.51.3
+triton 3.4.0
+gptqmodel absent
+auto-gptq absent
+optimum absent
+autoawq 0.2.9
+safetensors 0.8.0
+matplotlib absent
+numpy 2.5.4
+datasets 5.0.1
+Pillow absent
+scipy absent
+torchao absent
+dict_keys(['draft', 'target'])

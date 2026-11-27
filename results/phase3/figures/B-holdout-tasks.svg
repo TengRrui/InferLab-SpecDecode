@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="447" viewBox="0 0 960 447" role="img" aria-labelledby="chart-title chart-description" font-family="Arial, Helvetica, sans-serif">
+  <title id="chart-title">Throughput and draft acceptance on matched held-out runs</title>
+  <desc id="chart-description">Left, pooled throughput for target-only, selected fixed-K BF16 and adaptive methods. Right, accepted divided by proposed draft tokens on the identical comparison set. Counts below each task are the number of distinct inputs and matched trials per method.</desc>
+  <rect width="960" height="447" fill="white" />
+  <text x="34" y="37" font-size="26" fill="#17252E" font-weight="700" text-anchor="start">Throughput and draft acceptance on matched held-out runs</text>
+  <text x="35" y="62" font-size="14.5" fill="#485C68" font-weight="400" text-anchor="start">Each task pools the same verified input–repeat pairs across all three methods. Each run emits 24 output tokens.</text>
+  <rect x="35" y="78.5" width="10" height="10" fill="#596671" stroke="#FFFFFF" stroke-width="1" />
+  <text x="53" y="88" font-size="14" fill="#485C68" font-weight="400" text-anchor="start">Target only</text>
+  <circle cx="184" cy="83.5" r="5" fill="#1F6588" stroke="#FFFFFF" stroke-width="1" />
+  <text x="197" y="88" font-size="14" fill="#485C68" font-weight="400" text-anchor="start">BF16 fixed K = 2</text>
+  <polygon points="382.00,77.35 387.75,88.50 376.25,88.50" fill="#82508D" stroke="#FFFFFF" stroke-width="1" />
+  <text x="395" y="88" font-size="14" fill="#485C68" font-weight="400" text-anchor="start">Adaptive K</text>
+  <text x="266.5" y="123" font-size="17" fill="#17252E" font-weight="700" text-anchor="middle">Output throughput (tokens/s)</text>
+  <line x1="68" y1="311" x2="465" y2="311" stroke="#DAE1E5" stroke-width="1" />
+  <text x="58" y="315" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="end">8</text>
+  <line x1="68" y1="270" x2="465" y2="270" stroke="#DAE1E5" stroke-width="1" />
+  <text x="58" y="274" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="end">9</text>
+  <line x1="68" y1="229" x2="465" y2="229" stroke="#DAE1E5" stroke-width="1" />
+  <text x="58" y="233" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="end">10</text>
+  <line x1="68" y1="188" x2="465" y2="188" stroke="#DAE1E5" stroke-width="1" />
+  <text x="58" y="192" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="end">11</text>
+  <line x1="68" y1="147" x2="465" y2="147" stroke="#DAE1E5" stroke-width="1" />
+  <text x="58" y="151" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="end">12</text>
+  <text x="134.167" y="336" font-size="14.5" fill="#17252E" font-weight="700" text-anchor="middle">Q&amp;A</text>
+  <text x="134.167" y="355" font-size="12" fill="#485C68" font-weight="400" text-anchor="middle">1 input / 3 runs</text>
+  <line x1="124.167" y1="264.078" x2="124.167" y2="237.471" stroke="#596671" stroke-width="1.5" />
+  <line x1="120.667" y1="264.078" x2="127.667" y2="264.078" stroke="#596671" stroke-width="1.5" />
+  <line x1="120.667" y1="237.471" x2="127.667" y2="237.471" stroke="#596671" stroke-width="1.5" />
+  <rect x="118.767" y="245.201" width="10.8" height="10.8" fill="#596671" stroke="#FFFFFF" stroke-width="1">
+    <title>Q&amp;A, target, 9.47 tokens/s (3 paired runs)</title>
+  </rect>
+  <line x1="134.167" y1="267.985" x2="134.167" y2="227.633" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="130.667" y1="267.985" x2="137.667" y2="267.985" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="130.667" y1="227.633" x2="137.667" y2="227.633" stroke="#1F6588" stroke-width="1.5" />
+  <circle cx="134.167" cy="247.267" r="5.4" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>Q&amp;A, bf16-k2, 9.55 tokens/s (3 paired runs)</title>
+  </circle>
+  <line x1="144.167" y1="254.584" x2="144.167" y2="234.753" stroke="#82508D" stroke-width="1.5" />
+  <line x1="140.667" y1="254.584" x2="147.667" y2="254.584" stroke="#82508D" stroke-width="1.5" />
+  <line x1="140.667" y1="234.753" x2="147.667" y2="234.753" stroke="#82508D" stroke-width="1.5" />
+  <polygon points="144.17,235.93 150.38,247.97 137.96,247.97" fill="#82508D" stroke="#FFFFFF" stroke-width="1">
+    <title>Q&amp;A, adaptive, 9.67 tokens/s (3 paired runs)</title>
+  </polygon>
+  <text x="266.5" y="336" font-size="14.5" fill="#17252E" font-weight="700" text-anchor="middle">Code</text>
+  <text x="266.5" y="355" font-size="12" fill="#485C68" font-weight="400" text-anchor="middle">3 inputs / 9 runs</text>
+  <line x1="256.5" y1="258.355" x2="256.5" y2="250.941" stroke="#596671" stroke-width="1.5" />
+  <line x1="253" y1="258.355" x2="260" y2="258.355" stroke="#596671" stroke-width="1.5" />
+  <line x1="253" y1="250.941" x2="260" y2="250.941" stroke="#596671" stroke-width="1.5" />
+  <rect x="251.1" y="250.044" width="10.8" height="10.8" fill="#596671" stroke="#FFFFFF" stroke-width="1">
+    <title>Code, target, 9.36 tokens/s (9 paired runs)</title>
+  </rect>
+  <line x1="266.5" y1="243.534" x2="266.5" y2="227.491" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="263" y1="243.534" x2="270" y2="243.534" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="263" y1="227.491" x2="270" y2="227.491" stroke="#1F6588" stroke-width="1.5" />
+  <circle cx="266.5" cy="233.457" r="5.4" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>Code, bf16-k2, 9.89 tokens/s (9 paired runs)</title>
+  </circle>
+  <line x1="276.5" y1="276.724" x2="276.5" y2="244.908" stroke="#82508D" stroke-width="1.5" />
+  <line x1="273" y1="276.724" x2="280" y2="276.724" stroke="#82508D" stroke-width="1.5" />
+  <line x1="273" y1="244.908" x2="280" y2="244.908" stroke="#82508D" stroke-width="1.5" />
+  <polygon points="276.50,250.46 282.71,262.50 270.29,262.50" fill="#82508D" stroke="#FFFFFF" stroke-width="1">
+    <title>Code, adaptive, 9.31 tokens/s (9 paired runs)</title>
+  </polygon>
+  <text x="398.833" y="336" font-size="14.5" fill="#17252E" font-weight="700" text-anchor="middle">Structured</text>
+  <text x="398.833" y="355" font-size="12" fill="#485C68" font-weight="400" text-anchor="middle">3 inputs / 9 runs</text>
+  <line x1="388.833" y1="234.26" x2="388.833" y2="218.74" stroke="#596671" stroke-width="1.5" />
+  <line x1="385.333" y1="234.26" x2="392.333" y2="234.26" stroke="#596671" stroke-width="1.5" />
+  <line x1="385.333" y1="218.74" x2="392.333" y2="218.74" stroke="#596671" stroke-width="1.5" />
+  <rect x="383.433" y="221.292" width="10.8" height="10.8" fill="#596671" stroke="#FFFFFF" stroke-width="1">
+    <title>Structured, target, 10.06 tokens/s (9 paired runs)</title>
+  </rect>
+  <line x1="398.833" y1="256.703" x2="398.833" y2="178.658" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="395.333" y1="256.703" x2="402.333" y2="256.703" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="395.333" y1="178.658" x2="402.333" y2="178.658" stroke="#1F6588" stroke-width="1.5" />
+  <circle cx="398.833" cy="209.452" r="5.4" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>Structured, bf16-k2, 10.48 tokens/s (9 paired runs)</title>
+  </circle>
+  <line x1="408.833" y1="237.77" x2="408.833" y2="198.259" stroke="#82508D" stroke-width="1.5" />
+  <line x1="405.333" y1="237.77" x2="412.333" y2="237.77" stroke="#82508D" stroke-width="1.5" />
+  <line x1="405.333" y1="198.259" x2="412.333" y2="198.259" stroke="#82508D" stroke-width="1.5" />
+  <polygon points="408.83,216.74 415.04,228.78 402.62,228.78" fill="#82508D" stroke="#FFFFFF" stroke-width="1">
+    <title>Structured, adaptive, 10.14 tokens/s (9 paired runs)</title>
+  </polygon>
+  <text x="735.5" y="123" font-size="17" fill="#17252E" font-weight="700" text-anchor="middle">Draft acceptance (%)</text>
+  <line x1="537" y1="311" x2="934" y2="311" stroke="#DAE1E5" stroke-width="1" />
+  <text x="527" y="315" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="end">0</text>
+  <line x1="537" y1="270" x2="934" y2="270" stroke="#DAE1E5" stroke-width="1" />
+  <text x="527" y="274" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="end">25</text>
+  <line x1="537" y1="229" x2="934" y2="229" stroke="#DAE1E5" stroke-width="1" />
+  <text x="527" y="233" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="end">50</text>
+  <line x1="537" y1="188" x2="934" y2="188" stroke="#DAE1E5" stroke-width="1" />
+  <text x="527" y="192" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="end">75</text>
+  <line x1="537" y1="147" x2="934" y2="147" stroke="#DAE1E5" stroke-width="1" />
+  <text x="527" y="151" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="end">100</text>
+  <text x="603.167" y="336" font-size="14.5" fill="#17252E" font-weight="700" text-anchor="middle">Q&amp;A</text>
+  <text x="603.167" y="355" font-size="12" fill="#485C68" font-weight="400" text-anchor="middle">1 input / 3 runs</text>
+  <circle cx="597.167" cy="218.304" r="5.4" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>Q&amp;A, bf16-k2, 56.5% accepted (3 paired runs)</title>
+  </circle>
+  <polygon points="609.17,216.36 615.38,228.40 602.96,228.40" fill="#82508D" stroke="#FFFFFF" stroke-width="1">
+    <title>Q&amp;A, adaptive, 53.7% accepted (3 paired runs)</title>
+  </polygon>
+  <text x="735.5" y="336" font-size="14.5" fill="#17252E" font-weight="700" text-anchor="middle">Code</text>
+  <text x="735.5" y="355" font-size="12" fill="#485C68" font-weight="400" text-anchor="middle">3 inputs / 9 runs</text>
+  <circle cx="729.5" cy="199.903" r="5.4" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>Code, bf16-k2, 67.7% accepted (9 paired runs)</title>
+  </circle>
+  <polygon points="741.50,200.63 747.71,212.67 735.29,212.67" fill="#82508D" stroke="#FFFFFF" stroke-width="1">
+    <title>Code, adaptive, 63.2% accepted (9 paired runs)</title>
+  </polygon>
+  <text x="867.833" y="336" font-size="14.5" fill="#17252E" font-weight="700" text-anchor="middle">Structured</text>
+  <text x="867.833" y="355" font-size="12" fill="#485C68" font-weight="400" text-anchor="middle">3 inputs / 9 runs</text>
+  <circle cx="861.833" cy="195.393" r="5.4" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>Structured, bf16-k2, 70.5% accepted (9 paired runs)</title>
+  </circle>
+  <polygon points="873.83,202.17 880.04,214.22 867.62,214.22" fill="#82508D" stroke="#FFFFFF" stroke-width="1">
+    <title>Structured, adaptive, 62.3% accepted (9 paired runs)</title>
+  </polygon>
+  <text x="35" y="389" font-size="13" fill="#485C68" font-weight="400" text-anchor="start">Rates pool emitted tokens and elapsed time. Whiskers span repeat rates on inputs present in all three repeats.</text>
+  <text x="35" y="413" font-size="13" fill="#485C68" font-weight="400" text-anchor="start">Acceptance pools accepted and proposed draft tokens. The counts below each task apply to every method.</text>
+  <text x="35" y="435" font-size="13" fill="#485C68" font-weight="400" text-anchor="start">A timing enters a pair only when every method reproduces the reference output for that input and repeat.</text>
+</svg>

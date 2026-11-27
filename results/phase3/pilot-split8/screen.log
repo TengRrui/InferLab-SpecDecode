@@ -1,0 +1,62 @@
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:39<00:39, 39.77s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:50<00:00, 22.85s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:50<00:00, 25.39s/it]
+screen dev-qa-128 fixed target 0 ok 1.914
+screen dev-code-128 fixed target 0 ok 1.927
+screen dev-structured-128 fixed target 0 ok 1.928
+screen dev-qa-128 fixed bf16-k1 0 ok 1.859
+screen dev-qa-128 fixed bf16-k2 0 ok 2.226
+screen dev-code-128 fixed bf16-k2 0 ok 2.294
+screen dev-code-128 fixed bf16-k1 0 ok 2.049
+screen dev-structured-128 fixed bf16-k1 0 ok 1.517
+screen dev-structured-128 fixed bf16-k2 0 ok 1.487
+screen dev-qa-128 fixed bf16-k4 0 ok 2.323
+screen dev-qa-128 fixed bf16-k8 0 ok 3.244
+screen dev-code-128 fixed bf16-k8 0 ok 5.446
+screen dev-code-128 fixed bf16-k4 0 ok 2.376
+screen dev-structured-128 fixed bf16-k4 0 ok 1.432
+screen dev-structured-128 fixed bf16-k8 0 ok 1.618
+screen dev-code-512 fixed bf16-k8 0 ok 2.634
+screen dev-code-512 fixed bf16-k4 0 ok 2.345
+screen dev-structured-512 fixed bf16-k4 0 ok 2.26
+screen dev-structured-512 fixed bf16-k8 0 ok 2.032
+screen dev-qa-512 fixed bf16-k8 0 ok 3.357
+screen dev-qa-512 fixed bf16-k4 0 ok 3.341
+screen dev-code-512 fixed target 0 ok 3.0
+screen dev-structured-512 fixed target 0 ok 2.889
+screen dev-qa-512 fixed target 0 ok 2.802
+screen dev-code-512 fixed bf16-k2 0 ok 2.433
+screen dev-code-512 fixed bf16-k1 0 ok 2.634
+screen dev-structured-512 fixed bf16-k1 0 ok 2.325
+screen dev-structured-512 fixed bf16-k2 0 ok 2.383
+screen dev-qa-512 fixed bf16-k2 0 ok 2.619
+screen dev-qa-512 fixed bf16-k1 0 ok 2.621
+screen dev-structured-1024 fixed bf16-k1 0 ok 3.789
+screen dev-structured-1024 fixed bf16-k2 0 ok 3.696
+screen dev-qa-1024 fixed bf16-k2 0 ok 3.57
+screen dev-qa-1024 fixed bf16-k1 0 ok 3.306
+screen dev-code-1024 fixed bf16-k1 0 ok 3.624
+screen dev-code-1024 fixed bf16-k2 0 ok 3.677
+screen dev-structured-1024 fixed target 0 ok 3.865
+screen dev-qa-1024 fixed target 0 ok 3.588
+screen dev-code-1024 fixed target 0 ok 3.898
+screen dev-structured-1024 fixed bf16-k4 0 ok 3.87
+screen dev-structured-1024 fixed bf16-k8 0 ok 4.089
+screen dev-qa-1024 fixed bf16-k8 0 ok 3.814
+screen dev-qa-1024 fixed bf16-k4 0 ok 3.392
+screen dev-code-1024 fixed bf16-k4 0 ok 3.506
+screen dev-code-1024 fixed bf16-k8 0 ok 4.07

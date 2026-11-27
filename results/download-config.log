@@ -1,0 +1,7 @@
+huggingface_hub.constants.HF_HOME=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface
+huggingface_hub.constants.HF_HUB_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/hub
+huggingface_hub.constants.HF_XET_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/xet
+huggingface_hub.constants.HF_ASSETS_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/assets
+revision=4da05a8edb55c6046cce958586c33b61da07bb79
+source=https://huggingface.co/Qwen/Qwen3-8B-AWQ/tree/4da05a8edb55c6046cce958586c33b61da07bb79
+config=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/models/Qwen3-8B-AWQ/config.json bytes=1042

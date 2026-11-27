@@ -1,0 +1,1345 @@
+{
+  "traceEvents": [
+    {
+      "ph": "M",
+      "pid": 1,
+      "tid": 1,
+      "name": "thread_name",
+      "args": {
+        "name": "Python request thread (wall)"
+      }
+    },
+    {
+      "ph": "M",
+      "pid": 1,
+      "tid": 2,
+      "name": "thread_name",
+      "args": {
+        "name": "cuda:0 current stream (elapsed between CUDA events)"
+      }
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "target_prefill",
+      "args": {
+        "round": 0
+      },
+      "ts": 241.667,
+      "dur": 381766.141
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "target_prefill",
+      "args": {
+        "round": 0
+      },
+      "ts": -30.97403650665287,
+      "dur": 354636.962890625
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "draft_prefill",
+      "args": {
+        "round": 0
+      },
+      "ts": 382336.256,
+      "dur": 56547.935000000005
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "draft_prefill",
+      "args": {
+        "round": 0
+      },
+      "ts": 354608.3817421875,
+      "dur": 51882.78579711914
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "draft",
+      "args": {
+        "round": 1
+      },
+      "ts": 439488.793,
+      "dur": 48618.142
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "draft",
+      "args": {
+        "round": 1
+      },
+      "ts": 407740.9806191406,
+      "dur": 44421.95129394531
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "verify",
+      "args": {
+        "round": 1
+      },
+      "ts": 488194.93799999997,
+      "dur": 115359.395
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "verify",
+      "args": {
+        "round": 1
+      },
+      "ts": 453236.76919335936,
+      "dur": 106928.99322509766
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "commit",
+      "args": {
+        "round": 1
+      },
+      "ts": 603796.341,
+      "dur": 786.6610000000001
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "commit",
+      "args": {
+        "round": 1
+      },
+      "ts": 560168.3793007812,
+      "dur": 1039.8399829864502
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "rollback",
+      "args": {
+        "round": 1
+      },
+      "ts": 603833.1819999999,
+      "dur": 704.142
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "rollback",
+      "args": {
+        "round": 1
+      },
+      "ts": 560170.0882851562,
+      "dur": 1035.8400344848633
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "draft",
+      "args": {
+        "round": 2
+      },
+      "ts": 604654.5989999999,
+      "dur": 101348.747
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "draft",
+      "args": {
+        "round": 2
+      },
+      "ts": 561210.0052773437,
+      "dur": 94324.86724853516
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "verify",
+      "args": {
+        "round": 2
+      },
+      "ts": 706145.1919999999,
+      "dur": 114287.949
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "verify",
+      "args": {
+        "round": 2
+      },
+      "ts": 655538.2523476562,
+      "dur": 105950.91247558594
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "commit",
+      "args": {
+        "round": 2
+      },
+      "ts": 820643.8369999999,
+      "dur": 31.216
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "commit",
+      "args": {
+        "round": 2
+      },
+      "ts": 761491.9266640624,
+      "dur": 1.6959999920800328
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "draft",
+      "args": {
+        "round": 3
+      },
+      "ts": 820742.1930000001,
+      "dur": 116791.502
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "draft",
+      "args": {
+        "round": 3
+      },
+      "ts": 761495.2835976562,
+      "dur": 107909.7900390625
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "verify",
+      "args": {
+        "round": 3
+      },
+      "ts": 937627.347,
+      "dur": 169895.404
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "verify",
+      "args": {
+        "round": 3
+      },
+      "ts": 869455.1834999999,
+      "dur": 158544.189453125
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "commit",
+      "args": {
+        "round": 3
+      },
+      "ts": 1107976.877,
+      "dur": 680.9159999999999
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "commit",
+      "args": {
+        "round": 3
+      },
+      "ts": 1028001.8143593749,
+      "dur": 1042.464017868042
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "rollback",
+      "args": {
+        "round": 3
+      },
+      "ts": 1108016.033,
+      "dur": 587.645
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "rollback",
+      "args": {
+        "round": 3
+      },
+      "ts": 1028003.4012734374,
+      "dur": 1037.727952003479
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "draft",
+      "args": {
+        "round": 4
+      },
+      "ts": 1108887.1260000002,
+      "dur": 142563.071
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "draft",
+      "args": {
+        "round": 4
+      },
+      "ts": 1029046.0038124999,
+      "dur": 131846.5576171875
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "verify",
+      "args": {
+        "round": 4
+      },
+      "ts": 1251679.9880000001,
+      "dur": 142554.314
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "verify",
+      "args": {
+        "round": 4
+      },
+      "ts": 1160995.3446328125,
+      "dur": 133087.55493164062
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "commit",
+      "args": {
+        "round": 4
+      },
+      "ts": 1394566.618,
+      "dur": 126.447
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "commit",
+      "args": {
+        "round": 4
+      },
+      "ts": 1294085.6766640625,
+      "dur": 1.728000002913177
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "draft",
+      "args": {
+        "round": 5
+      },
+      "ts": 1394833.577,
+      "dur": 164417.99
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "draft",
+      "args": {
+        "round": 5
+      },
+      "ts": 1294089.0946328125,
+      "dur": 153405.5633544922
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "verify",
+      "args": {
+        "round": 5
+      },
+      "ts": 1559353.145,
+      "dur": 125405.239
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "verify",
+      "args": {
+        "round": 5
+      },
+      "ts": 1447497.2977578125,
+      "dur": 116402.39715576172
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "commit",
+      "args": {
+        "round": 5
+      },
+      "ts": 1684952.92,
+      "dur": 64.739
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "commit",
+      "args": {
+        "round": 5
+      },
+      "ts": 1563901.716703125,
+      "dur": 1.6959999920800328
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "draft",
+      "args": {
+        "round": 6
+      },
+      "ts": 1685133.73,
+      "dur": 92016.988
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "draft",
+      "args": {
+        "round": 6
+      },
+      "ts": 1563905.134671875,
+      "dur": 85900.03204345703
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "verify",
+      "args": {
+        "round": 6
+      },
+      "ts": 1777281.617,
+      "dur": 114915.611
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "verify",
+      "args": {
+        "round": 6
+      },
+      "ts": 1649807.478421875,
+      "dur": 106682.08312988281
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "commit",
+      "args": {
+        "round": 6
+      },
+      "ts": 1892362.777,
+      "dur": 38.306
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "commit",
+      "args": {
+        "round": 6
+      },
+      "ts": 1756491.80459375,
+      "dur": 1.728000002913177
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "draft",
+      "args": {
+        "round": 7
+      },
+      "ts": 1892465.822,
+      "dur": 121598.26
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "draft",
+      "args": {
+        "round": 7
+      },
+      "ts": 1756495.2225625,
+      "dur": 113176.99432373047
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "verify",
+      "args": {
+        "round": 7
+      },
+      "ts": 2014286.6509999998,
+      "dur": 126935.928
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "verify",
+      "args": {
+        "round": 7
+      },
+      "ts": 1869674.5438515625,
+      "dur": 117984.86328125
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "commit",
+      "args": {
+        "round": 7
+      },
+      "ts": 2141476.845,
+      "dur": 36.623000000000005
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "commit",
+      "args": {
+        "round": 7
+      },
+      "ts": 1987661.6043984375,
+      "dur": 1.6959999920800328
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "draft",
+      "args": {
+        "round": 8
+      },
+      "ts": 2141626.6319999998,
+      "dur": 115811.105
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "draft",
+      "args": {
+        "round": 8
+      },
+      "ts": 1987665.0223671875,
+      "dur": 107071.6781616211
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "verify",
+      "args": {
+        "round": 8
+      },
+      "ts": 2257520.88,
+      "dur": 116665.75600000001
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "verify",
+      "args": {
+        "round": 8
+      },
+      "ts": 2094783.5526406253,
+      "dur": 109083.26721191406
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "commit",
+      "args": {
+        "round": 8
+      },
+      "ts": 2374576.6010000003,
+      "dur": 30.444
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "commit",
+      "args": {
+        "round": 8
+      },
+      "ts": 2203869.0018593753,
+      "dur": 1.6959999920800328
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "draft",
+      "args": {
+        "round": 9
+      },
+      "ts": 2374754.2229999998,
+      "dur": 110745.133
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "draft",
+      "args": {
+        "round": 9
+      },
+      "ts": 2203872.4198281253,
+      "dur": 103640.70129394531
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "verify",
+      "args": {
+        "round": 9
+      },
+      "ts": 2485635.401,
+      "dur": 108189.848
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "verify",
+      "args": {
+        "round": 9
+      },
+      "ts": 2307515.7303750003,
+      "dur": 100284.67559814453
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "cpu_stage",
+      "name": "commit",
+      "args": {
+        "round": 9
+      },
+      "ts": 2594059.865,
+      "dur": 81.531
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 2,
+      "cat": "cuda_stream_interval",
+      "name": "commit",
+      "args": {
+        "round": 9
+      },
+      "ts": 2407804.7928750003,
+      "dur": 2.655999967828393
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "target_prefill.item",
+      "args": {
+        "round": 0,
+        "stage": "target_prefill",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 210730.285,
+      "dur": 171139.204
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft_prefill.item",
+      "args": {
+        "round": 0,
+        "stage": "draft_prefill",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 436301.29799999995,
+      "dur": 2517.725
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 1,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 486805.149,
+      "dur": 1264.037
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "verify.tolist",
+      "args": {
+        "round": 1,
+        "stage": "verify",
+        "method": "tolist",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [
+          2
+        ],
+        "elements": 2,
+        "bytes": 16
+      },
+      "ts": 592850.265,
+      "dur": 10631.849
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 2,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 651564.1309999999,
+      "dur": 1097.402
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 2,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 703321.6039999999,
+      "dur": 2617.292
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "verify.tolist",
+      "args": {
+        "round": 2,
+        "stage": "verify",
+        "method": "tolist",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [
+          3
+        ],
+        "elements": 3,
+        "bytes": 24
+      },
+      "ts": 805308.816,
+      "dur": 15042.908000000001
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 3,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 877901.952,
+      "dur": 1147.322
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 3,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 936230.275,
+      "dur": 1264.607
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "verify.tolist",
+      "args": {
+        "round": 3,
+        "stage": "verify",
+        "method": "tolist",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [
+          3
+        ],
+        "elements": 3,
+        "bytes": 24
+      },
+      "ts": 1099709.34,
+      "dur": 7731.7970000000005
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 4,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 1177962.7920000001,
+      "dur": 677.7090000000001
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 4,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 1250521.407,
+      "dur": 860.9
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "verify.tolist",
+      "args": {
+        "round": 4,
+        "stage": "verify",
+        "method": "tolist",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [
+          3
+        ],
+        "elements": 3,
+        "bytes": 24
+      },
+      "ts": 1387136.625,
+      "dur": 6970.024
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 5,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 1473617.963,
+      "dur": 1766.951
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 5,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 1557216.171,
+      "dur": 1987.969
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "verify.tolist",
+      "args": {
+        "round": 5,
+        "stage": "verify",
+        "method": "tolist",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [
+          3
+        ],
+        "elements": 3,
+        "bytes": 24
+      },
+      "ts": 1676807.665,
+      "dur": 7867.727000000001
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 6,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 1736524.588,
+      "dur": 1055.5149999999999
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 6,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 1775088.961,
+      "dur": 2006.077
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "verify.tolist",
+      "args": {
+        "round": 6,
+        "stage": "verify",
+        "method": "tolist",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [
+          3
+        ],
+        "elements": 3,
+        "bytes": 24
+      },
+      "ts": 1869631.865,
+      "dur": 22495.608
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 7,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 1953457.817,
+      "dur": 2081.007
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 7,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 2011483.0159999998,
+      "dur": 2509.094
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "verify.tolist",
+      "args": {
+        "round": 7,
+        "stage": "verify",
+        "method": "tolist",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [
+          3
+        ],
+        "elements": 3,
+        "bytes": 24
+      },
+      "ts": 2133138.59,
+      "dur": 7998.79
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 8,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 2205557.273,
+      "dur": 710.453
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 8,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 2256656.633,
+      "dur": 748.54
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "verify.tolist",
+      "args": {
+        "round": 8,
+        "stage": "verify",
+        "method": "tolist",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [
+          3
+        ],
+        "elements": 3,
+        "bytes": 24
+      },
+      "ts": 2354360.983,
+      "dur": 19698.626
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 9,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 2427144.894,
+      "dur": 1342.916
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "draft.item",
+      "args": {
+        "round": 9,
+        "stage": "draft",
+        "method": "item",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [],
+        "elements": 1,
+        "bytes": 8
+      },
+      "ts": 2484045.554,
+      "dur": 1396.752
+    },
+    {
+      "ph": "X",
+      "pid": 1,
+      "tid": 1,
+      "cat": "token_id_readback",
+      "name": "verify.tolist",
+      "args": {
+        "round": 9,
+        "stage": "verify",
+        "method": "tolist",
+        "device": "cuda:0",
+        "direction": "D2H",
+        "dtype": "torch.int64",
+        "shape": [
+          3
+        ],
+        "elements": 3,
+        "bytes": 24
+      },
+      "ts": 2585006.578,
+      "dur": 8715.491
+    }
+  ],
+  "displayTimeUnit": "ms"
+}

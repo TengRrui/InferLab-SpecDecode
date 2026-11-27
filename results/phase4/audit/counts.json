@@ -1,0 +1,25 @@
+{
+  "raw_trials": 333,
+  "raw_unique_keys": 333,
+  "reported_statuses": {
+    "ok": 311,
+    "divergence": 22
+  },
+  "independently_compared": {
+    "exact": 311,
+    "divergent": 22
+  },
+  "trial_rows_with_audit_issues": 0,
+  "oracle_files": 21,
+  "usable_oracles": 21,
+  "distinct_input_names": 18,
+  "distinct_input_id_sequences": 18,
+  "input_names_with_multiple_sequences": [],
+  "diagnostics": {
+    "verified": 22
+  },
+  "rederived_verified_classes": {
+    "same-prefix numerical top-two reversal across combinations of KV history and current block": 22
+  },
+  "divergent_after_first_reference_eos": 11
+}

@@ -1,0 +1,126 @@
+{
+  "started_utc": "2026-11-26T07:53:39.738066+00:00",
+  "runtime": {
+    "process_id": 541,
+    "executable": "/home/aiinfra/.venvs/inferlab-specdecode/bin/python",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.51.3",
+    "autoawq": "0.2.9",
+    "triton": "3.4.0",
+    "cuda_runtime": "12.8",
+    "device": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "device_capability": [
+      8,
+      6
+    ],
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1"
+  },
+  "quantization_process_id": 475,
+  "artifact": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/models/Qwen3-0.6B-GPTQ-Int4",
+  "loader": "scripts.phase2.load_model(path, torch.device('cuda:0'), torch.float16)",
+  "stages": {
+    "load_saved_checkpoint": {
+      "seconds": 4.799361142000009,
+      "peak_cuda_allocated_bytes": 540113408,
+      "peak_cuda_reserved_bytes": 545259520
+    },
+    "greedy_generate": {
+      "seconds": 1.8155383350000136,
+      "peak_cuda_allocated_bytes": 554174464,
+      "peak_cuda_reserved_bytes": 572522496
+    }
+  },
+  "runtime_quantized_module_count": 196,
+  "runtime_quantized_class": "awq.modules.linear.gemm.WQLinear_GEMM",
+  "awq_native_extension_available": false,
+  "awq_triton_available": true,
+  "runtime_backend": "triton",
+  "placement": {
+    "parameters": {
+      "cuda:0/torch.float16": {
+        "tensors": 114,
+        "bytes": 311296000
+      }
+    },
+    "buffers": {
+      "cuda:0/torch.int32": {
+        "tensors": 392,
+        "bytes": 221921280
+      },
+      "cuda:0/torch.float16": {
+        "tensors": 196,
+        "bytes": 6881280
+      },
+      "cuda:0/torch.float32": {
+        "tensors": 1,
+        "bytes": 256
+      }
+    },
+    "device_map": {
+      "": "cuda:0"
+    }
+  },
+  "tied_embedding_lm_head": true,
+  "status": "generated",
+  "prompt": "请把这句话翻译成英文：窗外有一棵高大的橡树。",
+  "rendered_prompt": "<|im_start|>user\n请把这句话翻译成英文：窗外有一棵高大的橡树。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "input_token_ids": [
+    151644,
+    872,
+    198,
+    14880,
+    99360,
+    106599,
+    105395,
+    12857,
+    105205,
+    5122,
+    111510,
+    99992,
+    101828,
+    44636,
+    99750,
+    103218,
+    99613,
+    1773,
+    151645,
+    198,
+    151644,
+    77091,
+    198,
+    151667,
+    271,
+    151668,
+    271
+  ],
+  "output_token_ids": [
+    3862,
+    374,
+    264,
+    16217,
+    37871,
+    4916,
+    4889,
+    13,
+    151645
+  ],
+  "output_text": "There is a tall oak tree outside.",
+  "max_new_tokens": 24,
+  "do_sample": false,
+  "elapsed_seconds": 6.989754409999989,
+  "artifact_disk": {
+    "files": {
+      "LICENSE": 11343,
+      "config.json": 1285,
+      "generation_config.json": 239,
+      "merges.txt": 1671853,
+      "model.safetensors": 540176056,
+      "tokenizer.json": 11422654,
+      "tokenizer_config.json": 9732,
+      "vocab.json": 2776833
+    },
+    "total_file_bytes": 556069995,
+    "weight_file_bytes": 540176056
+  }
+}

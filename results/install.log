@@ -1,0 +1,146 @@
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple
+Collecting transformers==4.51.3
+  Downloading https://mirrors.aliyun.com/pypi/packages/a9/b6/5257d04ae327b44db31f15cce39e6020cc986333c715660b1315a9724d82/transformers-4.51.3-py3-none-any.whl (10.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.4/10.4 MB 982.6 kB/s eta 0:00:00
+Collecting autoawq==0.2.9
+  Downloading https://mirrors.aliyun.com/pypi/packages/b3/58/58426405b68555a12364533b1426e7f3ccf59ce6fd7754b1dabb8c7de44a/autoawq-0.2.9.tar.gz (74 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 74.3/74.3 kB 624.3 kB/s eta 0:00:00
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting accelerate==1.6.0
+  Downloading https://mirrors.aliyun.com/pypi/packages/63/b1/8198e3cdd11a426b1df2912e3381018c4a4a55368f6d0857ba3ca418ef93/accelerate-1.6.0-py3-none-any.whl (354 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 354.7/354.7 kB 1.7 MB/s eta 0:00:00
+Requirement already satisfied: filelock in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from transformers==4.51.3) (3.32.3)
+Requirement already satisfied: huggingface-hub<1.0,>=0.30.0 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from transformers==4.51.3) (0.36.2)
+Requirement already satisfied: numpy>=1.17 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from transformers==4.51.3) (2.5.4)
+Requirement already satisfied: packaging>=20.0 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from transformers==4.51.3) (26.3)
+Requirement already satisfied: pyyaml>=5.1 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from transformers==4.51.3) (6.0.3)
+Requirement already satisfied: regex!=2019.12.17 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from transformers==4.51.3) (2026.9.29)
+Requirement already satisfied: requests in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from transformers==4.51.3) (2.34.2)
+Collecting tokenizers<0.22,>=0.21 (from transformers==4.51.3)
+  Downloading https://mirrors.aliyun.com/pypi/packages/f2/90/273b6c7ec78af547694eddeea9e05de771278bd20476525ab930cecaf7d8/tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 1.1 MB/s eta 0:00:00
+Requirement already satisfied: safetensors>=0.4.3 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from transformers==4.51.3) (0.8.0)
+Requirement already satisfied: tqdm>=4.27 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from transformers==4.51.3) (4.70.1)
+Requirement already satisfied: torch in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from autoawq==0.2.9) (2.8.0+cu128)
+Requirement already satisfied: triton in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from autoawq==0.2.9) (3.4.0)
+Requirement already satisfied: typing_extensions>=4.8.0 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from autoawq==0.2.9) (4.16.0)
+Collecting datasets>=2.20 (from autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/ae/22/c92c96de701dd7441f553adaaa480801ff3d37575486ef82df651a45f0ec/datasets-5.2.0-py3-none-any.whl (608 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 608.3/608.3 kB 1.1 MB/s eta 0:00:00
+Collecting zstandard (from autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/53/60/7be26e610767316c028a2cbedb9a3beabdbe33e2182c373f71a1c0b88f36/zstandard-0.25.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 1.1 MB/s eta 0:00:00
+Collecting psutil (from accelerate==1.6.0)
+  Downloading https://mirrors.aliyun.com/pypi/packages/b5/70/5d8df3b09e25bce090399cf48e452d25c935ab72dad19406c77f4e828045/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 kB 1.3 MB/s eta 0:00:00
+Collecting pyarrow>=24.0.0 (from datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/d3/79/e2fc9b1317b7a21e7bcd57eb035cac3fe72f47af3efe2ec3b4dea9a08a04/pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (55.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 994.4 kB/s eta 0:00:00
+Collecting dill<0.4.2,>=0.3.0 (from datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/1e/77/dc8c558f7593132cf8fefec57c4f60c83b16941c574ac5f619abb3ae7933/dill-0.4.1-py3-none-any.whl (120 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 120.0/120.0 kB 1.1 MB/s eta 0:00:00
+Collecting pandas (from datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/0b/b6/f9c0c52f7a2fcd828e336dd143001b0bcbc1276c90187dfa104458528e2e/pandas-3.1.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 925.4 kB/s eta 0:00:00
+Collecting xxhash (from datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/c8/6e/fafa2dad5450701c525c27c05f2d93228af263679959bf4ed552840f1d04/xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (472 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 472.2/472.2 kB 871.8 kB/s eta 0:00:00
+Collecting multiprocess<0.70.20 (from datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/71/70/38998b950a97ea279e6bd657575d22d1a2047256caf707d9a10fbce4f065/multiprocess-0.70.19-py312-none-any.whl (150 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 150.3/150.3 kB 1.4 MB/s eta 0:00:00
+Requirement already satisfied: fsspec<=2026.9.0,>=2023.1.0 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from datasets>=2.20->autoawq==0.2.9) (2026.7.0)
+INFO: pip is looking at multiple versions of datasets to determine which version is compatible with other requirements. This could take a while.
+Collecting datasets>=2.20 (from autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/24/cc/7f624629846c709ef1c68aa61bfb8d0ae2638cbe265104a1c2f7a630949e/datasets-5.1.0-py3-none-any.whl (604 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 604.4/604.4 kB 1.1 MB/s eta 0:00:00
+  Downloading https://mirrors.aliyun.com/pypi/packages/44/0b/98fc6eb83333508ca5f44c52b3e287ea8137a0ad582714e2cbc67a02154b/datasets-5.0.1-py3-none-any.whl (559 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 559.1/559.1 kB 1.0 MB/s eta 0:00:00
+Collecting httpx<1.0.0 (from datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl (73 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 694.2 kB/s eta 0:00:00
+Collecting fsspec<=2026.6.0,>=2023.1.0 (from fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/e5/22/4222d7ddf3da30f363edaa98e329c2bce6c65497c9cb2810931c8b2c0fbc/fsspec-2026.6.0-py3-none-any.whl (203 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 203.9/203.9 kB 1.6 MB/s eta 0:00:00
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from huggingface-hub<1.0,>=0.30.0->transformers==4.51.3) (1.7.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from requests->transformers==4.51.3) (3.5.2)
+Requirement already satisfied: idna<4,>=2.5 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from requests->transformers==4.51.3) (3.20)
+Requirement already satisfied: urllib3<3,>=1.26 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from requests->transformers==4.51.3) (2.8.0)
+Requirement already satisfied: certifi>=2023.5.7 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from requests->transformers==4.51.3) (2026.10.19)
+Requirement already satisfied: setuptools in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (78.1.0)
+Requirement already satisfied: sympy>=1.13.3 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (1.14.0)
+Requirement already satisfied: networkx in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (3.6.1)
+Requirement already satisfied: jinja2 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (12.8.93)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (12.8.90)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (12.8.90)
+Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (9.10.2.21)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (12.8.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (11.3.3.83)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (12.5.8.93)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.27.3 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (2.27.3)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (12.8.90)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (12.8.93)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from torch->autoawq==0.2.9) (1.13.1.3)
+Collecting aiohttp!=4.0.0a0,!=4.0.0a1 (from fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/da/e4/aa172eb534b7f02f1f8ff1c3213347eaf3cf218db91a727c6863c22f1035/aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 1.0 MB/s eta 0:00:00
+Collecting anyio (from httpx<1.0.0->datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl (134 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 1.3 MB/s eta 0:00:00
+Collecting httpcore==1.* (from httpx<1.0.0->datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl (78 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 797.0 kB/s eta 0:00:00
+Collecting h11>=0.16 (from httpcore==1.*->httpx<1.0.0->datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl (37 kB)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from sympy>=1.13.3->torch->autoawq==0.2.9) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages (from jinja2->torch->autoawq==0.2.9) (3.0.3)
+Collecting python-dateutil>=2.9.0 (from pandas->datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 733.4 kB/s eta 0:00:00
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/71/43/1947f06babed6b3f1d7f38b0c767f52df66bfb2bc10b468c4a7de9eceff2/aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/fb/76/641ae371508676492379f16e2fa48f4e2c11741bd63c48be4b12a6b09cba/aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Collecting attrs>=17.3.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl (67 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 kB 429.5 kB/s eta 0:00:00
+Collecting frozenlist>=1.1.1 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/6a/bd/d91c5e39f490a49df14320f4e8c80161cfcce09f1e2cde1edd16a551abb3/frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (242 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 242.4/242.4 kB 2.2 MB/s eta 0:00:00
+Collecting multidict<8.0,>=4.5 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/43/50/6bd8600b4843f0a9d939e0cc0f4160f4c727bd6c69e4f7e294a1caa93db8/multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (516 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 516.8/516.8 kB 944.8 kB/s eta 0:00:00
+Collecting propcache>=0.2.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/85/9f/83a07b6ec0e043c050cfdd35fb0cf1b7897b91d554d6eea293740309afe7/propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 250.4/250.4 kB 2.2 MB/s eta 0:00:00
+Collecting yarl<2.0,>=1.25.1 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2026.6.0,>=2023.1.0->datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/bc/7b/ca212cbe170ac8b96e45317ecbcf9c3c3ecf0cdec98d5b088a9c4088929b/yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 117.0/117.0 kB 1.1 MB/s eta 0:00:00
+Collecting tzdata (from python-dateutil>=2.9.0->pandas->datasets>=2.20->autoawq==0.2.9)
+  Downloading https://mirrors.aliyun.com/pypi/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 1.1 MB/s eta 0:00:00
+Building wheels for collected packages: autoawq
+  Building wheel for autoawq (setup.py): started
+  Building wheel for autoawq (setup.py): finished with status 'done'
+  Created wheel for autoawq: filename=autoawq-0.2.9-py3-none-any.whl size=115198 sha256=bc52f7c0ffe6b269da0faab1b909fe9adb6b1887a2b004064cc70a230c77ed67
+  Stored in directory: /mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/pip/wheels/b8/b2/a4/c2a52cc98f15eb8d9cda8d8ca6a870eb611e6e9a142685c0f9
+Successfully built autoawq
+Installing collected packages: zstandard, xxhash, tzdata, pyarrow, psutil, propcache, multidict, h11, fsspec, frozenlist, dill, attrs, anyio, aiohappyeyeballs, yarl, python-dateutil, multiprocess, httpcore, aiosignal, tokenizers, pandas, httpx, aiohttp, transformers, accelerate, datasets, autoawq
+  Attempting uninstall: fsspec
+    Found existing installation: fsspec 2026.7.0
+    Uninstalling fsspec-2026.7.0:
+      Successfully uninstalled fsspec-2026.7.0
+  Attempting uninstall: tokenizers
+    Found existing installation: tokenizers 0.22.2
+    Uninstalling tokenizers-0.22.2:
+      Successfully uninstalled tokenizers-0.22.2
+  Attempting uninstall: transformers
+    Found existing installation: transformers 4.57.1
+    Uninstalling transformers-4.57.1:
+      Successfully uninstalled transformers-4.57.1
+Successfully installed accelerate-1.6.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 anyio-4.16.0 attrs-26.1.0 autoawq-0.2.9 datasets-5.0.1 dill-0.4.1 frozenlist-1.8.0 fsspec-2026.6.0 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 multidict-7.2.1 multiprocess-0.70.19 pandas-3.1.1 propcache-0.5.4 psutil-7.2.2 pyarrow-26.0.1 python-dateutil-4.0.0 tokenizers-0.21.4 transformers-4.51.3 tzdata-2026.6 xxhash-4.1.0 yarl-1.25.1 zstandard-0.25.0
+No broken requirements found.

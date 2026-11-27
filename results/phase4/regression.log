@@ -1,0 +1,35 @@
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:40<00:40, 40.10s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:51<00:00, 23.31s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:51<00:00, 25.83s/it]
+regression holdout-qa-128 fixed bf16-k1 True False
+regression holdout-qa-128 fixed bf16-k2 True False
+regression holdout-qa-128 fixed bf16-k4 True True
+regression holdout-qa-128 fixed bf16-k8 True True
+regression holdout-code-128 fixed bf16-k2 True True
+regression holdout-code-128 fixed bf16-k4 True True
+regression holdout-code-128 fixed bf16-k8 True True
+regression holdout-code-128 fixed bf16-k1 True True
+regression holdout-structured-128 fixed bf16-k2 True True
+regression holdout-qa-128 natural bf16-k2 True True
+regression holdout-code-128 natural bf16-k2 True True
+regression holdout-structured-128 natural bf16-k2 True True
+regression holdout-code-512 fixed bf16-k2 True True
+regression holdout-structured-512 fixed bf16-k2 True True
+regression holdout-qa-512 fixed bf16-k2 True True
+regression holdout-structured-1024 fixed bf16-k2 True True
+regression holdout-qa-1024 fixed bf16-k2 True False
+regression holdout-code-1024 fixed bf16-k2 True True

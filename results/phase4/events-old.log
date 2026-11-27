@@ -1,0 +1,32 @@
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:34<00:34, 34.35s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:43<00:00, 19.52s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:43<00:00, 21.75s/it]
+faster 1 first draft+verify ms 98.46 request s 1.594
+faster 2 first draft+verify ms 106.9 request s 1.621
+faster 3 first draft+verify ms 95.0 request s 1.534
+similar 1 first draft+verify ms 93.58 request s 2.344
+similar 2 first draft+verify ms 101.71 request s 2.597
+similar 3 first draft+verify ms 109.5 request s 2.371
+slower 1 first draft+verify ms 90.81 request s 0.411
+slower 2 first draft+verify ms 93.89 request s 0.423
+slower 3 first draft+verify ms 110.55 request s 0.464
+longer-request 1 first draft+verify ms 87.64 request s 2.328
+longer-request 2 first draft+verify ms 91.66 request s 2.282
+longer-request 3 first draft+verify ms 90.99 request s 2.17
+policy 1 first draft+verify ms 93.88 request s 2.478
+policy 2 first draft+verify ms 90.05 request s 2.967
+policy 3 first draft+verify ms 111.9 request s 2.981

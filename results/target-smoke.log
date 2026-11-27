@@ -1,0 +1,63 @@
+time=2026-11-26T11:10:13+08:00
+name, driver_version, memory.total [MiB], memory.used [MiB], memory.free [MiB]
+NVIDIA GeForce RTX 3070 Laptop GPU, 576.52, 8192 MiB, 50 MiB, 7971 MiB
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+runtime={"python": "/home/aiinfra/.venvs/inferlab-specdecode/bin/python", "python_version": "3.12.3", "packages": {"torch": "2.8.0+cu128", "transformers": "4.51.3", "autoawq": "0.2.9", "triton": "3.4.0", "accelerate": "1.6.0"}, "cuda_runtime": "12.8", "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU", "compute_capability": [8, 6]}
+stage="loading"
+memory_before_load={"allocated_bytes": 0, "reserved_bytes": 0, "device_used_bytes": 1125646336, "device_free_bytes": 7463763968, "device_total_bytes": 8589410304}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:27<00:27, 27.05s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:36<00:00, 16.54s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:36<00:00, 18.12s/it]
+memory_after_load={"allocated_bytes": 6100595200, "reserved_bytes": 7365197824, "device_used_bytes": 8513912832, "device_free_bytes": 75497472, "device_total_bytes": 8589410304}
+placement={"hf_device_map": {"": 0}, "modules_with_tensors_by_device": {"cuda:0": 400}, "parameter_tensors_by_device": {"cuda:0": 147}, "buffer_tensors_by_device": {"cuda:0": 757}, "parameter_dtypes": {"torch.float16": 147}, "buffer_dtypes": {"torch.int32": 504, "torch.float16": 252, "torch.float32": 1}}
+quantization={"config": {"quant_method": "awq", "bits": 4, "group_size": 128, "zero_point": true, "version": "gemm", "backend": "autoawq", "fuse_max_seq_len": null, "modules_to_not_convert": null, "exllama_config": null, "modules_to_fuse": null, "do_fuse": false}, "kernel": "Triton AWQ GEMM", "gemm_layers": 252, "sample_layer": "model.layers.0.self_attn.q_proj", "qweight_dtype": "torch.int32", "qzeros_dtype": "torch.int32", "scales_dtype": "torch.float16", "attention": "sdpa"}
+stage="generation"
+generation={"batch_size": 1, "strategy": "greedy", "max_new_tokens": 32, "enable_thinking": false, "prompt": "请用一句话解释投机解码。", "input_token_ids": [151644, 872, 198, 14880, 11622, 105321, 104136, 111677, 49238, 16476, 1773, 151645, 198, 151644, 77091, 198, 151667, 271, 151668, 271], "output_token_ids": [111677, 49238, 16476, 104442, 18493, 80443, 100418, 101128, 57191, 101077, 104248, 3837, 106455, 67338, 109736, 57191, 117132, 36407, 105257, 27369, 57191, 108704, 3837, 101207, 116505, 114161, 57191, 32100, 9370, 106073, 1773, 151645], "output_device": "cuda:0", "output_text": "投机解码是指在没有充分理解或准备的情况下，试图通过猜测或推测来解读信息或文本，往往可能导致误解或错误的结论。", "output_text_with_special_tokens": "投机解码是指在没有充分理解或准备的情况下，试图通过猜测或推测来解读信息或文本，往往可能导致误解或错误的结论。<|im_end|>", "seconds_including_kernel_warmup": 5.058968936999918, "memory": {"allocated_bytes": 6109116416, "reserved_bytes": 7375683584, "device_used_bytes": 8541175808, "device_free_bytes": 48234496, "device_total_bytes": 8589410304, "peak_allocated_bytes": 6118162432, "peak_reserved_bytes": 7375683584}}
+stage="position_logits"
+position_logits={"prefix_tokens": 20, "checked_token_ids": [111677, 49238, 16476], "shape": [1, 3, 151936], "dtype": "torch.float16", "device": "cuda:0", "finite": true}
+result="/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/results/target-smoke.json"
+
+time=2026-11-26T11:12:15+08:00 run=prompt-with-llm-context
+name, driver_version, memory.total [MiB], memory.used [MiB], memory.free [MiB]
+NVIDIA GeForce RTX 3070 Laptop GPU, 576.52, 8192 MiB, 50 MiB, 7971 MiB
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+runtime={"python": "/home/aiinfra/.venvs/inferlab-specdecode/bin/python", "python_version": "3.12.3", "packages": {"torch": "2.8.0+cu128", "transformers": "4.51.3", "autoawq": "0.2.9", "triton": "3.4.0", "accelerate": "1.6.0"}, "cuda_runtime": "12.8", "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU", "compute_capability": [8, 6]}
+stage="loading"
+memory_before_load={"allocated_bytes": 0, "reserved_bytes": 0, "device_used_bytes": 1125646336, "device_free_bytes": 7463763968, "device_total_bytes": 8589410304}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:28<00:28, 28.72s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:37<00:00, 16.71s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:37<00:00, 18.51s/it]
+memory_after_load={"allocated_bytes": 6100595200, "reserved_bytes": 7365197824, "device_used_bytes": 8513912832, "device_free_bytes": 75497472, "device_total_bytes": 8589410304}
+placement={"hf_device_map": {"": 0}, "modules_with_tensors_by_device": {"cuda:0": 400}, "parameter_tensors_by_device": {"cuda:0": 147}, "buffer_tensors_by_device": {"cuda:0": 757}, "parameter_dtypes": {"torch.float16": 147}, "buffer_dtypes": {"torch.int32": 504, "torch.float16": 252, "torch.float32": 1}}
+quantization={"config": {"quant_method": "awq", "bits": 4, "group_size": 128, "zero_point": true, "version": "gemm", "backend": "autoawq", "fuse_max_seq_len": null, "modules_to_not_convert": null, "exllama_config": null, "modules_to_fuse": null, "do_fuse": false}, "kernel": "Triton AWQ GEMM", "gemm_layers": 252, "sample_layer": "model.layers.0.self_attn.q_proj", "qweight_dtype": "torch.int32", "qzeros_dtype": "torch.int32", "scales_dtype": "torch.float16", "attention": "sdpa"}
+stage="generation"
+generation={"batch_size": 1, "strategy": "greedy", "max_new_tokens": 32, "enable_thinking": false, "prompt": "请用一句话说明大模型推理的 speculative decoding 如何加速。", "input_token_ids": [151644, 872, 198, 14880, 11622, 105321, 66394, 26288, 104949, 113272, 9370, 65736, 47116, 69372, 98749, 104293, 1773, 151645, 198, 151644, 77091, 198, 151667, 271, 151668, 271], "output_token_ids": [8327, 22160, 47116, 93883, 94299, 26288, 104949, 113272, 3837, 67338, 104538, 62926, 104154, 43959, 99659, 3950, 3837, 101940, 99912, 100768, 32757, 3837, 101982, 100341, 113272, 101149, 1773, 151645], "output_device": "cuda:0", "output_text": "Speculative decoding 加速大模型推理，通过预测并提前生成部分 token，减少实际计算量，从而提升推理速度。", "output_text_with_special_tokens": "Speculative decoding 加速大模型推理，通过预测并提前生成部分 token，减少实际计算量，从而提升推理速度。<|im_end|>", "seconds_including_kernel_warmup": 3.0859293539999726, "memory": {"allocated_bytes": 6109116416, "reserved_bytes": 7375683584, "device_used_bytes": 8541175808, "device_free_bytes": 48234496, "device_total_bytes": 8589410304, "peak_allocated_bytes": 6118457344, "peak_reserved_bytes": 7375683584}}
+stage="position_logits"
+position_logits={"prefix_tokens": 26, "checked_token_ids": [8327, 22160, 47116], "shape": [1, 3, 151936], "dtype": "torch.float16", "device": "cuda:0", "finite": true}
+result="/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/results/target-smoke.json"

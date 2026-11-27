@@ -1,0 +1,29 @@
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:42<00:42, 42.39s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:53<00:00, 24.06s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:53<00:00, 26.81s/it]
+oracle final-qa-comic-panel 3 True
+oracle final-qa-sticker-sheets 32 True
+oracle final-qa-lesson-submissions 32 True
+oracle final-qa-night-school-move 32 True
+oracle final-code-color-channel 15 True
+oracle final-code-drawing-bounds 27 True
+oracle final-code-theme-option 22 True
+oracle final-code-sudoku-pencil 21 True
+oracle final-structured-word-reveal 10 True
+oracle final-structured-weekly-roles 17 True
+oracle final-structured-board-cells 32 True
+oracle final-structured-address-switches 32 True

@@ -1,0 +1,32 @@
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:39<00:39, 39.31s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:49<00:00, 22.47s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:49<00:00, 25.00s/it]
+oracle holdout-qa-128 fixed ok 24
+oracle holdout-qa-128 natural divergence 3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/scripts/phase3.py", line 492, in <module>
+    main()
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/scripts/phase3.py", line 476, in main
+    clean_oracle(args.split)
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/scripts/phase3.py", line 160, in clean_oracle
+    raise RuntimeError(f"Independent target check failed; see {path}")
+RuntimeError: Independent target check failed; see /mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/results/phase3/oracle/holdout-qa-128-natural.json

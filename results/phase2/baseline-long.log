@@ -1,0 +1,42 @@
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:35<00:35, 35.90s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:43<00:00, 19.09s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:43<00:00, 21.61s/it]
+baseline_load={"weights": {"parameters": {"cuda:0/torch.float16": {"tensors": 147, "bytes": 2489935872}}, "buffers": {"cuda:0/torch.int32": {"tensors": 504, "bytes": 3500015616}, "cuda:0/torch.float16": {"tensors": 252, "bytes": 108527616}, "cuda:0/torch.float32": {"tensors": 1, "bytes": 256}}, "device_map": {"": "cuda:0"}}, "cuda_after_load": {"allocated_bytes": 6100595200, "reserved_bytes": 7365197824, "device_used_bytes": 8513912832, "device_free_bytes": 75497472, "device_total_bytes": 8589410304}, "cuda_after_releasing_unused_allocator_blocks": {"allocated_bytes": 6100595200, "reserved_bytes": 6119489536, "device_used_bytes": 7268204544, "device_free_bytes": 1321205760, "device_total_bytes": 8589410304}}
+baseline_output_ids=[99808, 82832, 104949, 60726, 104005, 109736, 101213, 111015, 3950, 3837, 26288, 104949, 46448, 18493, 73157, 99724, 101041, 107485, 104317, 3837, 106188, 9370, 111015, 30440, 71971, 3837, 16530, 106188, 13343, 22418, 11622, 26288]
+baseline_text="草稿模型先连续猜测多个候选 token，大模型则在每一步直接给出判断，匹配的候选可提交，不匹配时改用大"
+
+time=2026-11-26T11:50:07+08:00 run=final-verification
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:35<00:35, 35.01s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:44<00:00, 20.08s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:44<00:00, 22.32s/it]
+baseline_load={"weights": {"parameters": {"cuda:0/torch.float16": {"tensors": 147, "bytes": 2489935872}}, "buffers": {"cuda:0/torch.int32": {"tensors": 504, "bytes": 3500015616}, "cuda:0/torch.float16": {"tensors": 252, "bytes": 108527616}, "cuda:0/torch.float32": {"tensors": 1, "bytes": 256}}, "device_map": {"": "cuda:0"}}, "cuda_after_load": {"allocated_bytes": 6100595200, "reserved_bytes": 7365197824, "device_used_bytes": 8513912832, "device_free_bytes": 75497472, "device_total_bytes": 8589410304}, "cuda_after_releasing_unused_allocator_blocks": {"allocated_bytes": 6100595200, "reserved_bytes": 6119489536, "device_used_bytes": 7268204544, "device_free_bytes": 1321205760, "device_total_bytes": 8589410304}}
+baseline_output_ids=[99808, 82832, 104949, 60726, 104005, 109736, 101213, 111015, 3950, 3837, 26288, 104949, 46448, 18493, 73157, 99724, 101041, 107485, 104317, 3837, 106188, 9370, 111015, 30440, 71971, 3837, 16530, 106188, 13343, 22418, 11622, 26288]
+baseline_text="草稿模型先连续猜测多个候选 token，大模型则在每一步直接给出判断，匹配的候选可提交，不匹配时改用大"

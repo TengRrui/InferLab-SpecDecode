@@ -1,0 +1,22 @@
+/cache/
+/tmp/
+/.venv*/
+__pycache__/
+*.py[cod]
+*.whl
+*.safetensors
+*.gguf
+.env
+
+# Publish the two model configurations, the official shard index and their licenses.
+/models/*
+!/models/Qwen3-8B-AWQ/
+!/models/Qwen3-0.6B-GPTQ-Int4/
+/models/*/*
+!/models/*/config.json
+!/models/*/generation_config.json
+!/models/*/LICENSE
+!/models/Qwen3-8B-AWQ/model.safetensors.index.json
+
+# The public copy redacts the WSL gateway address.
+/results/environment-probe.log

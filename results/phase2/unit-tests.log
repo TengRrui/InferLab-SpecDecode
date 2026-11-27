@@ -1,0 +1,15 @@
+test_a_rejected_draft_eos_does_not_stop_the_target (test_greedy_speculative.GreedySpeculativeTests.test_a_rejected_draft_eos_does_not_stop_the_target) ... ok
+test_accepted_eos_truncates_candidates_and_suppresses_bonus (test_greedy_speculative.GreedySpeculativeTests.test_accepted_eos_truncates_candidates_and_suppresses_bonus) ... ok
+test_all_accepted_commits_bonus_from_final_block_row (test_greedy_speculative.GreedySpeculativeTests.test_all_accepted_commits_bonus_from_final_block_row) ... ok
+test_bonus_eos_stops_immediately (test_greedy_speculative.GreedySpeculativeTests.test_bonus_eos_stops_immediately) ... ok
+test_consecutive_rollbacks_never_reuse_rejected_tokens (test_greedy_speculative.GreedySpeculativeTests.test_consecutive_rollbacks_never_reuse_rejected_tokens) ... ok
+test_correction_eos_stops_immediately (test_greedy_speculative.GreedySpeculativeTests.test_correction_eos_stops_immediately) ... ok
+test_first_rejection_replays_correction_with_next_block (test_greedy_speculative.GreedySpeculativeTests.test_first_rejection_replays_correction_with_next_block) ... ok
+test_k_one (test_greedy_speculative.GreedySpeculativeTests.test_k_one) ... ok
+test_middle_rejection_retains_only_accepted_prefix (test_greedy_speculative.GreedySpeculativeTests.test_middle_rejection_retains_only_accepted_prefix) ... ok
+test_one_remaining_slot_caps_proposal_and_suppresses_bonus (test_greedy_speculative.GreedySpeculativeTests.test_one_remaining_slot_caps_proposal_and_suppresses_bonus) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.009s
+
+OK

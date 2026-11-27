@@ -1,0 +1,48 @@
+time=2026-11-26T11:46:17+08:00
+HF_HOME=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface
+HF_HUB_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/hub
+HF_XET_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/xet
+HF_DATASETS_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/datasets
+HF_ASSETS_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/assets
+XDG_CACHE_HOME=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache
+PIP_CACHE_DIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/pip
+UV_CACHE_DIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/uv
+TMPDIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp
+TMP=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp
+TEMP=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp
+TORCH_HOME=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/torch
+TORCH_EXTENSIONS_DIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/torch-extensions
+TORCHINDUCTOR_CACHE_DIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/torchinductor
+TRITON_CACHE_DIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/triton
+CUDA_CACHE_PATH=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/cuda
+tempfile.gettempdir()=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp
+pip cache dir=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/pip
+huggingface_hub.constants.HF_HOME=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface
+huggingface_hub.constants.HF_HUB_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/hub
+huggingface_hub.constants.HF_XET_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/xet
+huggingface_hub.constants.HF_ASSETS_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/assets
+test_a_rejected_draft_eos_does_not_stop_the_target (test_greedy_speculative.GreedySpeculativeTests.test_a_rejected_draft_eos_does_not_stop_the_target) ... ok
+test_accepted_eos_truncates_candidates_and_suppresses_bonus (test_greedy_speculative.GreedySpeculativeTests.test_accepted_eos_truncates_candidates_and_suppresses_bonus) ... ok
+test_all_accepted_commits_bonus_from_final_block_row (test_greedy_speculative.GreedySpeculativeTests.test_all_accepted_commits_bonus_from_final_block_row) ... ok
+test_bonus_eos_stops_immediately (test_greedy_speculative.GreedySpeculativeTests.test_bonus_eos_stops_immediately) ... ok
+test_consecutive_rollbacks_never_reuse_rejected_tokens (test_greedy_speculative.GreedySpeculativeTests.test_consecutive_rollbacks_never_reuse_rejected_tokens) ... ok
+test_correction_eos_stops_immediately (test_greedy_speculative.GreedySpeculativeTests.test_correction_eos_stops_immediately) ... ok
+test_first_rejection_replays_correction_with_next_block (test_greedy_speculative.GreedySpeculativeTests.test_first_rejection_replays_correction_with_next_block) ... ok
+test_k_one (test_greedy_speculative.GreedySpeculativeTests.test_k_one) ... ok
+test_middle_rejection_retains_only_accepted_prefix (test_greedy_speculative.GreedySpeculativeTests.test_middle_rejection_retains_only_accepted_prefix) ... ok
+test_one_remaining_slot_caps_proposal_and_suppresses_bonus (test_greedy_speculative.GreedySpeculativeTests.test_one_remaining_slot_caps_proposal_and_suppresses_bonus) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.022s
+
+OK
+phase2_verified: tokenizer/EOS; all 32 IDs across 3 runs; all 18 round/cache records; both model/KV device placements
+final_results_verified=2026-11-26T11:53:25.1258485+08:00
+controlled_tests_passed=10
+matched_ids_all_three_runs=32
+verified_trace_rounds=18
+matched_draft_tokens=15/36
+weights_and_kv=cuda:0
+peak_allocated_mib=7005.47
+peak_reserved_mib=7302
+state=completed

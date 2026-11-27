@@ -1,0 +1,47 @@
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:36<00:36, 36.36s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:46<00:00, 20.84s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:46<00:00, 23.17s/it]
+faster target 1 True 1.966
+faster old 1 True 1.719
+faster old 2 True 1.576
+faster target 2 True 2.08
+faster target 3 True 1.925
+faster old 3 True 1.999
+similar old 1 True 2.659
+similar target 1 True 2.493
+similar target 2 True 2.55
+similar old 2 True 2.277
+similar old 3 True 2.454
+similar target 3 True 2.241
+slower target 1 True 0.241
+slower old 1 True 0.421
+slower old 2 True 0.379
+slower target 2 True 0.264
+slower target 3 True 0.259
+slower old 3 True 0.363
+longer-request old 1 True 2.247
+longer-request target 1 True 2.355
+longer-request target 2 True 2.473
+longer-request old 2 True 2.7
+longer-request old 3 True 2.452
+longer-request target 3 True 2.454
+policy target 1 True 2.248
+policy old 1 True 2.566
+policy old 2 True 2.429
+policy target 2 True 2.36
+policy target 3 True 2.375
+policy old 3 True 2.652

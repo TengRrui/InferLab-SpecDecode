@@ -1,0 +1,33 @@
+2026-11-26T17:23:15+08:00
+Ubuntu-24.04
+TARGET SOURCE FSTYPE
+/mnt/e E:\    9p
+Filesystem         1B-blocks         Used    Available Use% Mounted on
+E:\            1000186310656 482345558016 517840752640  49% /mnt/e
+HF_HOME=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface
+HF_HUB_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/hub
+HF_XET_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/xet
+HF_DATASETS_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/datasets
+HF_ASSETS_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/assets
+XDG_CACHE_HOME=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache
+PIP_CACHE_DIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/pip
+UV_CACHE_DIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/uv
+TMPDIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp
+TMP=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp
+TEMP=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp
+TORCH_HOME=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/torch
+TORCH_EXTENSIONS_DIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/torch-extensions
+TORCHINDUCTOR_CACHE_DIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/torchinductor
+TRITON_CACHE_DIR=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/triton
+CUDA_CACHE_PATH=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/cuda
+tempfile.gettempdir()=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp
+pip cache dir=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/pip
+huggingface_hub.constants.HF_HOME=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface
+huggingface_hub.constants.HF_HUB_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/hub
+huggingface_hub.constants.HF_XET_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/xet
+huggingface_hub.constants.HF_ASSETS_CACHE=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/assets
+name, driver_version, memory.total [MiB], memory.used [MiB], clocks.current.sm [MHz], temperature.gpu
+NVIDIA GeForce RTX 3070 Laptop GPU, 576.52, 8192 MiB, 118 MiB, 1560 MHz, 39
+python /home/aiinfra/.venvs/inferlab-specdecode/bin/python torch 2.8.0+cu128 cuda 12.8 device NVIDIA GeForce RTX 3070 Laptop GPU
+activities {<ProfilerActivity.CPU: 0>, <ProfilerActivity.CUDA: 2>} nsys None ncu None
+kineto_cuda_device_events 2

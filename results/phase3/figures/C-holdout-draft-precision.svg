@@ -1,0 +1,212 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="562" viewBox="0 0 960 562" role="img" aria-labelledby="chart-title chart-description" font-family="Arial, Helvetica, sans-serif">
+  <title id="chart-title">Draft precision on the same held-out inputs</title>
+  <desc id="chart-description">Each segment joins measurements from the same input at the same lookahead. The left panel shows peak allocated GPU memory. The right panel shows throughput and the range among repeats. A missing pair has no segment.</desc>
+  <rect width="960" height="562" fill="white" />
+  <text x="34" y="37" font-size="26" fill="#17252E" font-weight="700" text-anchor="start">Draft precision on the same held-out inputs</text>
+  <text x="35" y="62" font-size="14.5" fill="#485C68" font-weight="400" text-anchor="start">BF16 and INT4 drafts at fixed K = 2 with 24 output tokens. Both methods pass on matched repeats for 7 of 9 inputs.</text>
+  <circle cx="40" cy="83.5" r="5" fill="#1F6588" stroke="#FFFFFF" stroke-width="1" />
+  <text x="53" y="88" font-size="14" fill="#485C68" font-weight="400" text-anchor="start">BF16 draft</text>
+  <polygon points="195.00,77.00 200.50,83.50 195.00,90.00 189.50,83.50" fill="#AE551F" stroke="#FFFFFF" stroke-width="1" />
+  <text x="208" y="88" font-size="14" fill="#485C68" font-weight="400" text-anchor="start">INT4 draft</text>
+  <text x="34" y="127" font-size="14" fill="#17252E" font-weight="700" text-anchor="start">Task</text>
+  <text x="146" y="127" font-size="14" fill="#17252E" font-weight="700" text-anchor="end">Tokens</text>
+  <text x="34" y="167" font-size="14.5" fill="#17252E" font-weight="700" text-anchor="start">Q&amp;A</text>
+  <text x="146" y="167" font-size="13.5" fill="#485C68" font-weight="400" text-anchor="end">128</text>
+  <text x="146" y="199" font-size="13.5" fill="#485C68" font-weight="400" text-anchor="end">512</text>
+  <text x="146" y="231" font-size="13.5" fill="#485C68" font-weight="400" text-anchor="end">1,024</text>
+  <text x="34" y="273" font-size="14.5" fill="#17252E" font-weight="700" text-anchor="start">Code</text>
+  <text x="146" y="273" font-size="13.5" fill="#485C68" font-weight="400" text-anchor="end">128</text>
+  <text x="146" y="305" font-size="13.5" fill="#485C68" font-weight="400" text-anchor="end">512</text>
+  <text x="146" y="337" font-size="13.5" fill="#485C68" font-weight="400" text-anchor="end">1,024</text>
+  <text x="34" y="379" font-size="14.5" fill="#17252E" font-weight="700" text-anchor="start">Structured</text>
+  <text x="146" y="379" font-size="13.5" fill="#485C68" font-weight="400" text-anchor="end">128</text>
+  <text x="146" y="411" font-size="13.5" fill="#485C68" font-weight="400" text-anchor="end">512</text>
+  <text x="146" y="443" font-size="13.5" fill="#485C68" font-weight="400" text-anchor="end">1,024</text>
+  <line x1="33" y1="247" x2="930" y2="247" stroke="#E4E9EB" stroke-width="1" />
+  <line x1="33" y1="353" x2="930" y2="353" stroke="#E4E9EB" stroke-width="1" />
+  <text x="343.5" y="127" font-size="15.5" fill="#17252E" font-weight="700" text-anchor="middle">Peak allocated GPU memory (MiB)</text>
+  <line x1="176" y1="147" x2="176" y2="152" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="176" y1="172" x2="176" y2="216" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="176" y1="236" x2="176" y2="454" stroke="#DAE1E5" stroke-width="1" />
+  <text x="176" y="476" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="middle">6,000</text>
+  <line x1="287.667" y1="147" x2="287.667" y2="152" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="287.667" y1="172" x2="287.667" y2="216" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="287.667" y1="236" x2="287.667" y2="454" stroke="#DAE1E5" stroke-width="1" />
+  <text x="287.667" y="476" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="middle">6,500</text>
+  <line x1="399.333" y1="147" x2="399.333" y2="152" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="399.333" y1="172" x2="399.333" y2="216" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="399.333" y1="236" x2="399.333" y2="454" stroke="#DAE1E5" stroke-width="1" />
+  <text x="399.333" y="476" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="middle">7,000</text>
+  <line x1="511" y1="147" x2="511" y2="152" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="511" y1="172" x2="511" y2="216" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="511" y1="236" x2="511" y2="454" stroke="#DAE1E5" stroke-width="1" />
+  <text x="511" y="476" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="middle">7,500</text>
+  <text x="343.5" y="166" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="middle">No matched timing</text>
+  <line x1="442.314" y1="191" x2="291.83" y2="197" stroke="#8B9BA4" stroke-width="1.8" />
+  <circle cx="442.314" cy="191" r="4.8" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-qa-512, bf16-k2, 7192.45 MiB (n=3)</title>
+  </circle>
+  <polygon points="291.83,190.76 297.11,197.00 291.83,203.24 286.55,197.00" fill="#AE551F" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-qa-512, int4-k2, 6518.64 MiB (n=3)</title>
+  </polygon>
+  <text x="343.5" y="230" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="middle">No matched timing</text>
+  <line x1="400.359" y1="265" x2="261.659" y2="271" stroke="#8B9BA4" stroke-width="1.8" />
+  <circle cx="400.359" cy="265" r="4.8" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-code-128, bf16-k2, 7004.59 MiB (n=3)</title>
+  </circle>
+  <polygon points="261.66,264.76 266.94,271.00 261.66,277.24 256.38,271.00" fill="#AE551F" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-code-128, int4-k2, 6383.55 MiB (n=3)</title>
+  </polygon>
+  <line x1="436.325" y1="297" x2="293.214" y2="303" stroke="#8B9BA4" stroke-width="1.8" />
+  <circle cx="436.325" cy="297" r="4.8" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-code-512, bf16-k2, 7165.63 MiB (n=3)</title>
+  </circle>
+  <polygon points="293.21,296.76 298.49,303.00 293.21,309.24 287.93,303.00" fill="#AE551F" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-code-512, int4-k2, 6524.84 MiB (n=3)</title>
+  </polygon>
+  <line x1="454.309" y1="329" x2="316.497" y2="335" stroke="#8B9BA4" stroke-width="1.8" />
+  <circle cx="454.309" cy="329" r="4.8" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-code-1024, bf16-k2, 7246.16 MiB (n=3)</title>
+  </circle>
+  <polygon points="316.50,328.76 321.78,335.00 316.50,341.24 311.22,335.00" fill="#AE551F" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-code-1024, int4-k2, 6629.09 MiB (n=3)</title>
+  </polygon>
+  <line x1="400.522" y1="371" x2="261.821" y2="377" stroke="#8B9BA4" stroke-width="1.8" />
+  <circle cx="400.522" cy="371" r="4.8" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-structured-128, bf16-k2, 7005.32 MiB (n=3)</title>
+  </circle>
+  <polygon points="261.82,370.76 267.10,377.00 261.82,383.24 256.54,377.00" fill="#AE551F" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-structured-128, int4-k2, 6384.27 MiB (n=3)</title>
+  </polygon>
+  <line x1="436.499" y1="403" x2="293.832" y2="409" stroke="#8B9BA4" stroke-width="1.8" />
+  <circle cx="436.499" cy="403" r="4.8" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-structured-512, bf16-k2, 7166.41 MiB (n=3)</title>
+  </circle>
+  <polygon points="293.83,402.76 299.11,409.00 293.83,415.24 288.55,409.00" fill="#AE551F" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-structured-512, int4-k2, 6527.61 MiB (n=3)</title>
+  </polygon>
+  <line x1="463.221" y1="435" x2="324.644" y2="441" stroke="#8B9BA4" stroke-width="1.8" />
+  <circle cx="463.221" cy="435" r="4.8" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-structured-1024, bf16-k2, 7286.06 MiB (n=3)</title>
+  </circle>
+  <polygon points="324.64,434.76 329.92,441.00 324.64,447.24 319.36,441.00" fill="#AE551F" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-structured-1024, int4-k2, 6665.57 MiB (n=3)</title>
+  </polygon>
+  <text x="752.5" y="127" font-size="15.5" fill="#17252E" font-weight="700" text-anchor="middle">Output throughput (tokens/s)</text>
+  <line x1="582" y1="147" x2="582" y2="152" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="582" y1="172" x2="582" y2="216" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="582" y1="236" x2="582" y2="454" stroke="#DAE1E5" stroke-width="1" />
+  <text x="582" y="476" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="middle">0</text>
+  <line x1="667.25" y1="147" x2="667.25" y2="152" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="667.25" y1="172" x2="667.25" y2="216" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="667.25" y1="236" x2="667.25" y2="454" stroke="#DAE1E5" stroke-width="1" />
+  <text x="667.25" y="476" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="middle">5</text>
+  <line x1="752.5" y1="147" x2="752.5" y2="152" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="752.5" y1="172" x2="752.5" y2="216" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="752.5" y1="236" x2="752.5" y2="454" stroke="#DAE1E5" stroke-width="1" />
+  <text x="752.5" y="476" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="middle">10</text>
+  <line x1="837.75" y1="147" x2="837.75" y2="152" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="837.75" y1="172" x2="837.75" y2="216" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="837.75" y1="236" x2="837.75" y2="454" stroke="#DAE1E5" stroke-width="1" />
+  <text x="837.75" y="476" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="middle">15</text>
+  <line x1="923" y1="147" x2="923" y2="152" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="923" y1="172" x2="923" y2="216" stroke="#DAE1E5" stroke-width="1" />
+  <line x1="923" y1="236" x2="923" y2="454" stroke="#DAE1E5" stroke-width="1" />
+  <text x="923" y="476" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="middle">20</text>
+  <text x="752.5" y="166" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="middle">No matched timing</text>
+  <line x1="744.903" y1="191" x2="694.712" y2="197" stroke="#8B9BA4" stroke-width="1.8" />
+  <line x1="736.288" y1="191" x2="753.068" y2="191" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="736.288" y1="188.5" x2="736.288" y2="193.5" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="753.068" y1="188.5" x2="753.068" y2="193.5" stroke="#1F6588" stroke-width="1.5" />
+  <circle cx="744.903" cy="191" r="4.8" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-qa-512, bf16-k2, 9.55 tokens/s (n=3)</title>
+  </circle>
+  <line x1="671.686" y1="197" x2="720.224" y2="197" stroke="#AE551F" stroke-width="1.5" />
+  <line x1="671.686" y1="194.5" x2="671.686" y2="199.5" stroke="#AE551F" stroke-width="1.5" />
+  <line x1="720.224" y1="194.5" x2="720.224" y2="199.5" stroke="#AE551F" stroke-width="1.5" />
+  <polygon points="694.71,190.76 699.99,197.00 694.71,203.24 689.43,197.00" fill="#AE551F" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-qa-512, int4-k2, 6.61 tokens/s (n=3)</title>
+  </polygon>
+  <text x="752.5" y="230" font-size="12.5" fill="#485C68" font-weight="400" text-anchor="middle">No matched timing</text>
+  <line x1="850.315" y1="265" x2="748.157" y2="271" stroke="#8B9BA4" stroke-width="1.8" />
+  <line x1="836.659" y1="265" x2="861.574" y2="265" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="836.659" y1="262.5" x2="836.659" y2="267.5" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="861.574" y1="262.5" x2="861.574" y2="267.5" stroke="#1F6588" stroke-width="1.5" />
+  <circle cx="850.315" cy="265" r="4.8" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-code-128, bf16-k2, 15.74 tokens/s (n=3)</title>
+  </circle>
+  <line x1="742.865" y1="271" x2="752.839" y2="271" stroke="#AE551F" stroke-width="1.5" />
+  <line x1="742.865" y1="268.5" x2="742.865" y2="273.5" stroke="#AE551F" stroke-width="1.5" />
+  <line x1="752.839" y1="268.5" x2="752.839" y2="273.5" stroke="#AE551F" stroke-width="1.5" />
+  <polygon points="748.16,264.76 753.44,271.00 748.16,277.24 742.88,271.00" fill="#AE551F" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-code-128, int4-k2, 9.75 tokens/s (n=3)</title>
+  </polygon>
+  <line x1="739.598" y1="297" x2="709.882" y2="303" stroke="#8B9BA4" stroke-width="1.8" />
+  <line x1="725.433" y1="297" x2="756.134" y2="297" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="725.433" y1="294.5" x2="725.433" y2="299.5" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="756.134" y1="294.5" x2="756.134" y2="299.5" stroke="#1F6588" stroke-width="1.5" />
+  <circle cx="739.598" cy="297" r="4.8" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-code-512, bf16-k2, 9.24 tokens/s (n=3)</title>
+  </circle>
+  <line x1="703.172" y1="303" x2="716.884" y2="303" stroke="#AE551F" stroke-width="1.5" />
+  <line x1="703.172" y1="300.5" x2="703.172" y2="305.5" stroke="#AE551F" stroke-width="1.5" />
+  <line x1="716.884" y1="300.5" x2="716.884" y2="305.5" stroke="#AE551F" stroke-width="1.5" />
+  <polygon points="709.88,296.76 715.16,303.00 709.88,309.24 704.60,303.00" fill="#AE551F" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-code-512, int4-k2, 7.50 tokens/s (n=3)</title>
+  </polygon>
+  <line x1="711.593" y1="329" x2="681.082" y2="335" stroke="#8B9BA4" stroke-width="1.8" />
+  <line x1="709.206" y1="329" x2="713.703" y2="329" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="709.206" y1="326.5" x2="709.206" y2="331.5" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="713.703" y1="326.5" x2="713.703" y2="331.5" stroke="#1F6588" stroke-width="1.5" />
+  <circle cx="711.593" cy="329" r="4.8" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-code-1024, bf16-k2, 7.60 tokens/s (n=3)</title>
+  </circle>
+  <line x1="671.682" y1="335" x2="692.471" y2="335" stroke="#AE551F" stroke-width="1.5" />
+  <line x1="671.682" y1="332.5" x2="671.682" y2="337.5" stroke="#AE551F" stroke-width="1.5" />
+  <line x1="692.471" y1="332.5" x2="692.471" y2="337.5" stroke="#AE551F" stroke-width="1.5" />
+  <polygon points="681.08,328.76 686.36,335.00 681.08,341.24 675.80,335.00" fill="#AE551F" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-code-1024, int4-k2, 5.81 tokens/s (n=3)</title>
+  </polygon>
+  <line x1="758.413" y1="371" x2="764.105" y2="377" stroke="#8B9BA4" stroke-width="1.8" />
+  <line x1="704.207" y1="371" x2="813.365" y2="371" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="704.207" y1="368.5" x2="704.207" y2="373.5" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="813.365" y1="368.5" x2="813.365" y2="373.5" stroke="#1F6588" stroke-width="1.5" />
+  <circle cx="758.413" cy="371" r="4.8" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-structured-128, bf16-k2, 10.35 tokens/s (n=3)</title>
+  </circle>
+  <line x1="756.298" y1="377" x2="768.348" y2="377" stroke="#AE551F" stroke-width="1.5" />
+  <line x1="756.298" y1="374.5" x2="756.298" y2="379.5" stroke="#AE551F" stroke-width="1.5" />
+  <line x1="768.348" y1="374.5" x2="768.348" y2="379.5" stroke="#AE551F" stroke-width="1.5" />
+  <polygon points="764.11,370.76 769.39,377.00 764.11,383.24 758.83,377.00" fill="#AE551F" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-structured-128, int4-k2, 10.68 tokens/s (n=3)</title>
+  </polygon>
+  <line x1="761.62" y1="403" x2="736.377" y2="409" stroke="#8B9BA4" stroke-width="1.8" />
+  <line x1="751.446" y1="403" x2="771.129" y2="403" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="751.446" y1="400.5" x2="751.446" y2="405.5" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="771.129" y1="400.5" x2="771.129" y2="405.5" stroke="#1F6588" stroke-width="1.5" />
+  <circle cx="761.62" cy="403" r="4.8" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-structured-512, bf16-k2, 10.53 tokens/s (n=3)</title>
+  </circle>
+  <line x1="727.708" y1="409" x2="748.338" y2="409" stroke="#AE551F" stroke-width="1.5" />
+  <line x1="727.708" y1="406.5" x2="727.708" y2="411.5" stroke="#AE551F" stroke-width="1.5" />
+  <line x1="748.338" y1="406.5" x2="748.338" y2="411.5" stroke="#AE551F" stroke-width="1.5" />
+  <polygon points="736.38,402.76 741.66,409.00 736.38,415.24 731.10,409.00" fill="#AE551F" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-structured-512, int4-k2, 9.05 tokens/s (n=3)</title>
+  </polygon>
+  <line x1="761.896" y1="435" x2="739.126" y2="441" stroke="#8B9BA4" stroke-width="1.8" />
+  <line x1="758.752" y1="435" x2="767.18" y2="435" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="758.752" y1="432.5" x2="758.752" y2="437.5" stroke="#1F6588" stroke-width="1.5" />
+  <line x1="767.18" y1="432.5" x2="767.18" y2="437.5" stroke="#1F6588" stroke-width="1.5" />
+  <circle cx="761.896" cy="435" r="4.8" fill="#1F6588" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-structured-1024, bf16-k2, 10.55 tokens/s (n=3)</title>
+  </circle>
+  <line x1="736.271" y1="441" x2="741.22" y2="441" stroke="#AE551F" stroke-width="1.5" />
+  <line x1="736.271" y1="438.5" x2="736.271" y2="443.5" stroke="#AE551F" stroke-width="1.5" />
+  <line x1="741.22" y1="438.5" x2="741.22" y2="443.5" stroke="#AE551F" stroke-width="1.5" />
+  <polygon points="739.13,434.76 744.41,441.00 739.13,447.24 733.85,441.00" fill="#AE551F" stroke="#FFFFFF" stroke-width="1">
+    <title>holdout-structured-1024, int4-k2, 9.22 tokens/s (n=3)</title>
+  </polygon>
+  <text x="35" y="515" font-size="13" fill="#485C68" font-weight="400" text-anchor="start">A segment joins the two precisions for the same input and verified repeats. Tokens are nominal input lengths.</text>
+  <text x="35" y="540" font-size="13" fill="#485C68" font-weight="400" text-anchor="start">Memory shows the peak across repeats. Throughput pools tokens and elapsed time. Whiskers span repeat rates.</text>
+</svg>

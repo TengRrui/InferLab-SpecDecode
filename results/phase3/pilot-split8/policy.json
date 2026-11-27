@@ -1,0 +1,94 @@
+{
+  "selected_utc": "2026-11-26T08:04:57.014448+00:00",
+  "source_split": "dev",
+  "best_fixed_k": 1,
+  "fixed_selection": {
+    "paired_ids": [
+      "dev-code-1024",
+      "dev-code-128",
+      "dev-code-512",
+      "dev-qa-1024",
+      "dev-qa-128",
+      "dev-qa-512",
+      "dev-structured-1024",
+      "dev-structured-128",
+      "dev-structured-512"
+    ],
+    "sum_seconds": {
+      "bf16-k1": 23.72409098500009,
+      "bf16-k2": 24.38474927699997,
+      "bf16-k4": 24.844049396000173,
+      "bf16-k8": 30.304694423999877
+    },
+    "coverage": {
+      "bf16-k1": 9,
+      "bf16-k2": 9,
+      "bf16-k4": 9,
+      "bf16-k8": 9
+    }
+  },
+  "parameters": {
+    "start_k": 1,
+    "window": 4,
+    "explore_rounds": 2,
+    "online_weight": 0.5,
+    "draft_ms": 32.56992707502713,
+    "verify_ms": 69.64393615722656,
+    "target_ms": 69.56297302246094,
+    "margin": -0.08
+  },
+  "threshold_grid": {
+    "adaptive--0.08": {
+      "start_k": 1,
+      "window": 4,
+      "explore_rounds": 2,
+      "online_weight": 0.5,
+      "draft_ms": 32.56992707502713,
+      "verify_ms": 69.64393615722656,
+      "target_ms": 69.56297302246094,
+      "margin": -0.08
+    },
+    "adaptive-+0.00": {
+      "start_k": 1,
+      "window": 4,
+      "explore_rounds": 2,
+      "online_weight": 0.5,
+      "draft_ms": 32.56992707502713,
+      "verify_ms": 69.64393615722656,
+      "target_ms": 69.56297302246094,
+      "margin": 0.0
+    },
+    "adaptive-+0.12": {
+      "start_k": 1,
+      "window": 4,
+      "explore_rounds": 2,
+      "online_weight": 0.5,
+      "draft_ms": 32.56992707502713,
+      "verify_ms": 69.64393615722656,
+      "target_ms": 69.56297302246094,
+      "margin": 0.12
+    }
+  },
+  "online_timing": "request-local draft/verify wall time at existing token-ID transfers; no added CUDA barrier",
+  "threshold_sum_seconds": {
+    "adaptive--0.08": 23.34674428800008,
+    "adaptive-+0.00": 23.776031062999778,
+    "adaptive-+0.12": 23.927376838000214
+  },
+  "threshold_common_ids": [
+    "dev-code-1024",
+    "dev-code-128",
+    "dev-code-512",
+    "dev-qa-1024",
+    "dev-qa-128",
+    "dev-qa-512",
+    "dev-structured-1024",
+    "dev-structured-128",
+    "dev-structured-512"
+  ],
+  "threshold_coverage": {
+    "adaptive--0.08": 9,
+    "adaptive-+0.00": 9,
+    "adaptive-+0.12": 9
+  }
+}

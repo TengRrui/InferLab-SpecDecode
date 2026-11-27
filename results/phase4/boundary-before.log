@@ -1,0 +1,199 @@
+test_all_accepted_replays_last_candidate_and_bonus_in_one_draft_call (test_bench_decode.BenchDecodeTests.test_all_accepted_replays_last_candidate_and_bonus_in_one_draft_call) ... ok
+test_diagnostic_replays_a_measured_adaptive_schedule (test_bench_decode.BenchDecodeTests.test_diagnostic_replays_a_measured_adaptive_schedule) ... ok
+test_direct_uses_prefill_then_one_target_forward_per_token (test_bench_decode.BenchDecodeTests.test_direct_uses_prefill_then_one_target_forward_per_token) ... ok
+test_disabling_after_correction_or_bonus_reuses_the_target_cache (test_bench_decode.BenchDecodeTests.test_disabling_after_correction_or_bonus_reuses_the_target_cache) ... ok
+test_eos_and_remaining_budget_count_only_actual_proposals (test_bench_decode.BenchDecodeTests.test_eos_and_remaining_budget_count_only_actual_proposals) ... ok
+test_fixed_k_rejects_and_rolls_back_to_the_target_prefix (test_bench_decode.BenchDecodeTests.test_fixed_k_rejects_and_rolls_back_to_the_target_prefix) ... ok
+test_policy_uses_online_costs_and_keeps_direct_mode_after_shutdown (test_bench_decode.BenchDecodeTests.test_policy_uses_online_costs_and_keeps_direct_mode_after_shutdown) ... ok
+test_prefill_match_and_direct_path_keep_the_original_forwards (test_bench_decode.BenchDecodeTests.test_prefill_match_and_direct_path_keep_the_original_forwards) ... ERROR
+test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) ... 
+  test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) (k=1, sequence=[0], cap=8) ... ERROR
+  test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) (k=1, sequence=[1], cap=1) ... ERROR
+  test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) (k=2, sequence=[0], cap=8) ... ERROR
+  test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) (k=2, sequence=[1], cap=1) ... ERROR
+  test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) (k=4, sequence=[0], cap=8) ... ERROR
+  test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) (k=4, sequence=[1], cap=1) ... ERROR
+  test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) (k=8, sequence=[0], cap=8) ... ERROR
+  test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) (k=8, sequence=[1], cap=1) ... ERROR
+test_prefill_rejection_skips_forwards_and_replays_only_the_correction (test_bench_decode.BenchDecodeTests.test_prefill_rejection_skips_forwards_and_replays_only_the_correction) ... ERROR
+test_prefill_switch_keeps_adaptive_exploration_semantics (test_bench_decode.BenchDecodeTests.test_prefill_switch_keeps_adaptive_exploration_semantics) ... ERROR
+test_a_rejected_draft_eos_does_not_stop_the_target (test_greedy_speculative.GreedySpeculativeTests.test_a_rejected_draft_eos_does_not_stop_the_target) ... ok
+test_accepted_eos_truncates_candidates_and_suppresses_bonus (test_greedy_speculative.GreedySpeculativeTests.test_accepted_eos_truncates_candidates_and_suppresses_bonus) ... ok
+test_all_accepted_commits_bonus_from_final_block_row (test_greedy_speculative.GreedySpeculativeTests.test_all_accepted_commits_bonus_from_final_block_row) ... ok
+test_bonus_eos_stops_immediately (test_greedy_speculative.GreedySpeculativeTests.test_bonus_eos_stops_immediately) ... ok
+test_consecutive_rollbacks_never_reuse_rejected_tokens (test_greedy_speculative.GreedySpeculativeTests.test_consecutive_rollbacks_never_reuse_rejected_tokens) ... ok
+test_correction_eos_stops_immediately (test_greedy_speculative.GreedySpeculativeTests.test_correction_eos_stops_immediately) ... ok
+test_first_rejection_replays_correction_with_next_block (test_greedy_speculative.GreedySpeculativeTests.test_first_rejection_replays_correction_with_next_block) ... ok
+test_k_one (test_greedy_speculative.GreedySpeculativeTests.test_k_one) ... ok
+test_middle_rejection_retains_only_accepted_prefix (test_greedy_speculative.GreedySpeculativeTests.test_middle_rejection_retains_only_accepted_prefix) ... ok
+test_one_remaining_slot_caps_proposal_and_suppresses_bonus (test_greedy_speculative.GreedySpeculativeTests.test_one_remaining_slot_caps_proposal_and_suppresses_bonus) ... ok
+
+======================================================================
+ERROR: test_prefill_match_and_direct_path_keep_the_original_forwards (test_bench_decode.BenchDecodeTests.test_prefill_match_and_direct_path_keep_the_original_forwards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 191, in test_prefill_match_and_direct_path_keep_the_original_forwards
+    new = run(*models[1], k, 8, diagnostic=True, skip_known_rejection=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 38, in run
+    return decode(target, draft, PROMPT, k=k, max_new_tokens=cap, eos_ids=[EOS], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+TypeError: decode() got an unexpected keyword argument 'skip_known_rejection'
+
+======================================================================
+ERROR: test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) (k=1, sequence=[0], cap=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 180, in test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k
+    new = run(t, d, k, cap, skip_known_rejection=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 38, in run
+    return decode(target, draft, PROMPT, k=k, max_new_tokens=cap, eos_ids=[EOS], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+TypeError: decode() got an unexpected keyword argument 'skip_known_rejection'
+
+======================================================================
+ERROR: test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) (k=1, sequence=[1], cap=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 180, in test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k
+    new = run(t, d, k, cap, skip_known_rejection=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 38, in run
+    return decode(target, draft, PROMPT, k=k, max_new_tokens=cap, eos_ids=[EOS], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+TypeError: decode() got an unexpected keyword argument 'skip_known_rejection'
+
+======================================================================
+ERROR: test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) (k=2, sequence=[0], cap=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 180, in test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k
+    new = run(t, d, k, cap, skip_known_rejection=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 38, in run
+    return decode(target, draft, PROMPT, k=k, max_new_tokens=cap, eos_ids=[EOS], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+TypeError: decode() got an unexpected keyword argument 'skip_known_rejection'
+
+======================================================================
+ERROR: test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) (k=2, sequence=[1], cap=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 180, in test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k
+    new = run(t, d, k, cap, skip_known_rejection=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 38, in run
+    return decode(target, draft, PROMPT, k=k, max_new_tokens=cap, eos_ids=[EOS], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+TypeError: decode() got an unexpected keyword argument 'skip_known_rejection'
+
+======================================================================
+ERROR: test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) (k=4, sequence=[0], cap=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 180, in test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k
+    new = run(t, d, k, cap, skip_known_rejection=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 38, in run
+    return decode(target, draft, PROMPT, k=k, max_new_tokens=cap, eos_ids=[EOS], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+TypeError: decode() got an unexpected keyword argument 'skip_known_rejection'
+
+======================================================================
+ERROR: test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) (k=4, sequence=[1], cap=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 180, in test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k
+    new = run(t, d, k, cap, skip_known_rejection=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 38, in run
+    return decode(target, draft, PROMPT, k=k, max_new_tokens=cap, eos_ids=[EOS], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+TypeError: decode() got an unexpected keyword argument 'skip_known_rejection'
+
+======================================================================
+ERROR: test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) (k=8, sequence=[0], cap=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 180, in test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k
+    new = run(t, d, k, cap, skip_known_rejection=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 38, in run
+    return decode(target, draft, PROMPT, k=k, max_new_tokens=cap, eos_ids=[EOS], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+TypeError: decode() got an unexpected keyword argument 'skip_known_rejection'
+
+======================================================================
+ERROR: test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k (test_bench_decode.BenchDecodeTests.test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k) (k=8, sequence=[1], cap=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 180, in test_prefill_rejection_handles_eos_and_last_output_slot_for_all_k
+    new = run(t, d, k, cap, skip_known_rejection=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 38, in run
+    return decode(target, draft, PROMPT, k=k, max_new_tokens=cap, eos_ids=[EOS], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+TypeError: decode() got an unexpected keyword argument 'skip_known_rejection'
+
+======================================================================
+ERROR: test_prefill_rejection_skips_forwards_and_replays_only_the_correction (test_bench_decode.BenchDecodeTests.test_prefill_rejection_skips_forwards_and_replays_only_the_correction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 161, in test_prefill_rejection_skips_forwards_and_replays_only_the_correction
+    new = run(target_new, draft_new, 4, 10, diagnostic=True, profile=True, skip_known_rejection=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 38, in run
+    return decode(target, draft, PROMPT, k=k, max_new_tokens=cap, eos_ids=[EOS], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+TypeError: decode() got an unexpected keyword argument 'skip_known_rejection'
+
+======================================================================
+ERROR: test_prefill_switch_keeps_adaptive_exploration_semantics (test_bench_decode.BenchDecodeTests.test_prefill_switch_keeps_adaptive_exploration_semantics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 200, in test_prefill_switch_keeps_adaptive_exploration_semantics
+    new = run(t,d,2,8,policy=policy,skip_known_rejection=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tests/test_bench_decode.py", line 38, in run
+    return decode(target, draft, PROMPT, k=k, max_new_tokens=cap, eos_ids=[EOS], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+TypeError: decode() got an unexpected keyword argument 'skip_known_rejection'
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.167s
+
+FAILED (errors=11)

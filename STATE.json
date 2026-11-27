@@ -1,0 +1,809 @@
+{
+  "experiment": "Qwen3-8B speculative decoding, phase 1",
+  "status": "completed",
+  "distribution": "Ubuntu-24.04 (WSL2)",
+  "project_windows": "E:\\AStudyforDoc\\StudyItem\\AIinfra\\InferLab-SpecDecode",
+  "project_wsl": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode",
+  "wsl_vhdx_windows": "E:\\WSL\\Ubuntu-24.04\\ext4.vhdx",
+  "python_wsl": "/home/aiinfra/.venvs/inferlab-specdecode/bin/python",
+  "entrypoint": "run.sh",
+  "draft": {
+    "path_wsl": "/home/aiinfra/AIInfra/models/Qwen3-0.6B",
+    "legacy_project_wsl": "/home/aiinfra/AIInfra/inferlab"
+  },
+  "target": {
+    "repo_id": "Qwen/Qwen3-8B-AWQ",
+    "path_windows": "E:\\AStudyforDoc\\StudyItem\\AIinfra\\InferLab-SpecDecode\\models\\Qwen3-8B-AWQ",
+    "path_wsl": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/models/Qwen3-8B-AWQ",
+    "revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+    "source": "https://huggingface.co/Qwen/Qwen3-8B-AWQ/tree/4da05a8edb55c6046cce958586c33b61da07bb79",
+    "quantization_config": {
+      "backend": "autoawq",
+      "bits": 4,
+      "do_fuse": false,
+      "exllama_config": null,
+      "fuse_max_seq_len": null,
+      "group_size": 128,
+      "modules_to_fuse": null,
+      "modules_to_not_convert": null,
+      "quant_method": "awq",
+      "version": "gemm",
+      "zero_point": true
+    },
+    "downloaded_file_bytes": 6114566665
+  },
+  "completed_at_local": "2026-11-26T11:15:22.3780153+08:00",
+  "storage": {
+    "wsl_mount": "/mnt/e",
+    "windows_mount_source": "E:\\",
+    "cross_read_write_verified": true,
+    "wsl_mount_type": "9p (DrvFs)",
+    "available_bytes_after": 519749197824
+  },
+  "runtime": {
+    "python": "/home/aiinfra/.venvs/inferlab-specdecode/bin/python",
+    "python_version": "3.12.3",
+    "packages": {
+      "torch": "2.8.0+cu128",
+      "transformers": "4.51.3",
+      "autoawq": "0.2.9",
+      "triton": "3.4.0",
+      "accelerate": "1.6.0"
+    },
+    "cuda_runtime": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "compute_capability": [
+      8,
+      6
+    ]
+  },
+  "environment_setup": {
+    "copied_cuda_runtime_from": "/home/aiinfra/AIInfra/.venv",
+    "added_package_index": "https://mirrors.aliyun.com/pypi/simple"
+  },
+  "results": {
+    "model_manifest": "manifests/models.json",
+    "storage_notes": "docs/storage.md",
+    "download_log": "results/download-model.log",
+    "gpu_log": "results/target-smoke.log",
+    "gpu_measurement": "results/target-smoke.json",
+    "full_gpu_success": true,
+    "generated_tokens": 28,
+    "model_allocated_bytes_after_load": 6100595200,
+    "generation_peak_allocated_bytes": 6118457344
+  },
+  "phase2": {
+    "status": "completed",
+    "completed_at_local": "2026-11-26T11:53:25.0700765+08:00",
+    "python_wsl": "/home/aiinfra/.venvs/inferlab-specdecode/bin/python",
+    "entrypoint": "bash run.sh spec",
+    "docs": "docs/phase2.md",
+    "tokenizer_receipt": "results/phase2/tokenizer-compatibility.json",
+    "input_receipt": "results/phase2/input-long.json",
+    "input_tokens": 120,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643,
+    "enable_thinking": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "k": 2,
+    "max_new_tokens": 32,
+    "target_greedy": "results/phase2/baseline-long.json",
+    "simultaneous_load": "results/phase2/dual-long-cuda.json",
+    "assistant_model": "results/phase2/reference-long-cuda.json",
+    "custom_generation": "results/phase2/speculative-long-cuda.json",
+    "trace": "results/phase2/trace-long-cuda.json",
+    "raw_log": "results/phase2/long-cuda.log",
+    "tests": "results/phase2/unit-tests.log",
+    "verification": "results/phase2/verification.log",
+    "matched_output_tokens": 32,
+    "controlled_tests_passed": 10,
+    "rounds": 18,
+    "proposed_tokens": 36,
+    "accepted_draft_tokens": 15,
+    "target_device": "cuda:0",
+    "draft_device": "cuda:0",
+    "target_kv": {
+      "cuda:0/torch.float16": {
+        "tensors": 72,
+        "bytes": 22413312
+      }
+    },
+    "draft_kv": {
+      "cuda:0/torch.bfloat16": {
+        "tensors": 56,
+        "bytes": 17432576
+      }
+    },
+    "cuda_after_both_loads": {
+      "allocated_bytes": 7293234176,
+      "reserved_bytes": 7606370304,
+      "device_used_bytes": 8589410304,
+      "device_free_bytes": 0,
+      "device_total_bytes": 8589410304
+    },
+    "generation_peak_cuda_allocated_bytes": 7345763328,
+    "generation_peak_cuda_reserved_bytes": 7656701952,
+    "windows_shared_gpu_memory_participation": "undetermined; WSL NVML per-process usage reported N/A",
+    "additional_download_bytes": 0
+  },
+  "phase3": {
+    "status": "completed",
+    "entrypoint": "bash run.sh perf",
+    "inputs": "data/phase3/inputs.jsonl",
+    "trials": "results/phase3/trials.jsonl",
+    "draft_int4": "models/Qwen3-0.6B-GPTQ-Int4",
+    "quantized_projection_count": 196,
+    "int4_weight_bytes": 540176056,
+    "quantization_build": "results/phase3/quantization.json",
+    "quantization_reload": "results/phase3/quantization-smoke.json",
+    "pilot_split8": "results/phase3/pilot-split8",
+    "reduction_diagnostic": "results/phase3/awq-reduction-probe.json",
+    "benchmark_awq_triton_split_k_iters": 1,
+    "completed_at_local": "2026-11-26T16:49:51.558429+08:00",
+    "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "target_revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+    "target_and_both_drafts_ran_on": "cuda:0",
+    "additional_download_bytes": 0,
+    "input_counts": {
+      "dev": 9,
+      "holdout": 9
+    },
+    "actual_input_ranges": {
+      "128": [
+        124,
+        131
+      ],
+      "512": [
+        503,
+        516
+      ],
+      "1024": [
+        1007,
+        1033
+      ]
+    },
+    "formal_fixed_tokens": 24,
+    "natural_max_tokens": 48,
+    "natural_nominal_input": 128,
+    "holdout_repetitions": 3,
+    "best_fixed_k_dev": 2,
+    "policy": {
+      "start_k": 2,
+      "window": 4,
+      "explore_rounds": 2,
+      "online_weight": 0.5,
+      "draft_ms": 30.28223909507871,
+      "verify_ms": 66.03199768066406,
+      "target_ms": 67.15980529785156,
+      "margin": -0.08
+    },
+    "scheduled_counts": {
+      "scheduled": 333,
+      "recorded": 333,
+      "missing": [],
+      "unexpected": [],
+      "statuses": {
+        "ok": 311,
+        "divergence": 22
+      },
+      "oracle_files": 21,
+      "diagnosed_differences": {
+        "same-prefix numerical top-two reversal across combinations of KV history and current block": 22
+      },
+      "differences_after_reference_eos": 11
+    },
+    "holdout_outcomes": {
+      "fixed": {
+        "ok": 171,
+        "divergence": 18
+      },
+      "natural": {
+        "ok": 36
+      }
+    },
+    "differing_holdout_inputs": [
+      "holdout-qa-1024",
+      "holdout-qa-128"
+    ],
+    "fixed_holdout_A": {
+      "target": {
+        "matched_trials": 21,
+        "repeat_balanced_inputs": 7,
+        "output_tokens": 504,
+        "total_seconds": 52.16873843399958,
+        "tokens_per_s": 9.660958173976688,
+        "speedup": 1.0,
+        "rep_sd_tps": 0.13643529862204526,
+        "acceptance_rate": null,
+        "proposed": 0,
+        "accepted": 0,
+        "correction": 0,
+        "bonus": 0,
+        "direct": 504,
+        "draft_calls": 0,
+        "verify_calls": 483,
+        "round_count": 504,
+        "commits_per_round": 1.0,
+        "peak_mib": 6148.6044921875
+      },
+      "bf16-k1": {
+        "matched_trials": 21,
+        "repeat_balanced_inputs": 7,
+        "output_tokens": 504,
+        "total_seconds": 49.260236805999966,
+        "tokens_per_s": 10.231375906390529,
+        "speedup": 1.0590435981754223,
+        "rep_sd_tps": 0.1974729910343049,
+        "acceptance_rate": 0.7373737373737373,
+        "proposed": 297,
+        "accepted": 219,
+        "correction": 78,
+        "bonus": 207,
+        "direct": 0,
+        "draft_calls": 276,
+        "verify_calls": 297,
+        "round_count": 297,
+        "commits_per_round": 1.696969696969697,
+        "peak_mib": 7286.06396484375
+      },
+      "bf16-k2": {
+        "matched_trials": 21,
+        "repeat_balanced_inputs": 7,
+        "output_tokens": 504,
+        "total_seconds": 49.99018655400005,
+        "tokens_per_s": 10.081978779086425,
+        "speedup": 1.0435795909192342,
+        "rep_sd_tps": 0.5300499103879718,
+        "acceptance_rate": 0.6712328767123288,
+        "proposed": 438,
+        "accepted": 294,
+        "correction": 93,
+        "bonus": 117,
+        "direct": 0,
+        "draft_calls": 417,
+        "verify_calls": 228,
+        "round_count": 228,
+        "commits_per_round": 2.210526315789474,
+        "peak_mib": 7286.06396484375
+      },
+      "bf16-k4": {
+        "matched_trials": 21,
+        "repeat_balanced_inputs": 7,
+        "output_tokens": 504,
+        "total_seconds": 53.21991083600051,
+        "tokens_per_s": 9.470139879660794,
+        "speedup": 0.9802485125305797,
+        "rep_sd_tps": 0.09258392122617827,
+        "acceptance_rate": 0.48917748917748916,
+        "proposed": 693,
+        "accepted": 339,
+        "correction": 120,
+        "bonus": 45,
+        "direct": 0,
+        "draft_calls": 672,
+        "verify_calls": 183,
+        "round_count": 183,
+        "commits_per_round": 2.7540983606557377,
+        "peak_mib": 7286.06396484375
+      },
+      "bf16-k8": {
+        "matched_trials": 21,
+        "repeat_balanced_inputs": 7,
+        "output_tokens": 504,
+        "total_seconds": 65.26950853600033,
+        "tokens_per_s": 7.7218292477568085,
+        "speedup": 0.799281925115541,
+        "rep_sd_tps": 0.014130251400380144,
+        "acceptance_rate": 0.3235294117647059,
+        "proposed": 1122,
+        "accepted": 363,
+        "correction": 126,
+        "bonus": 15,
+        "direct": 0,
+        "draft_calls": 1101,
+        "verify_calls": 159,
+        "round_count": 159,
+        "commits_per_round": 3.169811320754717,
+        "peak_mib": 7286.06396484375
+      }
+    },
+    "fixed_holdout_B": {
+      "bf16-k2": {
+        "matched_trials": 21,
+        "repeat_balanced_inputs": 7,
+        "output_tokens": 504,
+        "total_seconds": 49.99018655400005,
+        "tokens_per_s": 10.081978779086425,
+        "speedup": 1.0,
+        "rep_sd_tps": 0.5300499103879718,
+        "acceptance_rate": 0.6712328767123288,
+        "proposed": 438,
+        "accepted": 294,
+        "correction": 93,
+        "bonus": 117,
+        "direct": 0,
+        "draft_calls": 417,
+        "verify_calls": 228,
+        "round_count": 228,
+        "commits_per_round": 2.210526315789474,
+        "peak_mib": 7286.06396484375
+      },
+      "int4-k2": {
+        "matched_trials": 21,
+        "repeat_balanced_inputs": 7,
+        "output_tokens": 504,
+        "total_seconds": 62.77487661399937,
+        "tokens_per_s": 8.02868961573719,
+        "speedup": 0.7963406580850496,
+        "rep_sd_tps": 0.3876107873335318,
+        "acceptance_rate": 0.5759493670886076,
+        "proposed": 474,
+        "accepted": 273,
+        "correction": 126,
+        "bonus": 105,
+        "direct": 0,
+        "draft_calls": 453,
+        "verify_calls": 243,
+        "round_count": 243,
+        "commits_per_round": 2.074074074074074,
+        "peak_mib": 6665.57177734375
+      }
+    },
+    "B_separate_profile": {
+      "bf16-k2": {
+        "paired_inputs": 7,
+        "draft_ms_per_request": 599.1160905020578,
+        "draft_ms_per_proposed": 28.72474406516715,
+        "draft_prefill_ms_per_request": 53.49666295732771,
+        "verify_ms_per_request": 701.9730933053153
+      },
+      "int4-k2": {
+        "paired_inputs": 7,
+        "draft_ms_per_request": 1032.2679056440081,
+        "draft_ms_per_proposed": 45.73338822473453,
+        "draft_prefill_ms_per_request": 68.72301755632672,
+        "verify_ms_per_request": 736.6735382080078
+      }
+    },
+    "fixed_holdout_C": {
+      "all": {
+        "target": {
+          "matched_trials": 21,
+          "repeat_balanced_inputs": 7,
+          "output_tokens": 504,
+          "total_seconds": 52.16873843399958,
+          "tokens_per_s": 9.660958173976688,
+          "speedup": 1.0,
+          "rep_sd_tps": 0.13643529862204526,
+          "acceptance_rate": null,
+          "proposed": 0,
+          "accepted": 0,
+          "correction": 0,
+          "bonus": 0,
+          "direct": 504,
+          "draft_calls": 0,
+          "verify_calls": 483,
+          "round_count": 504,
+          "commits_per_round": 1.0,
+          "peak_mib": 6148.6044921875
+        },
+        "bf16-k2": {
+          "matched_trials": 21,
+          "repeat_balanced_inputs": 7,
+          "output_tokens": 504,
+          "total_seconds": 49.99018655400005,
+          "tokens_per_s": 10.081978779086425,
+          "speedup": 1.0435795909192342,
+          "rep_sd_tps": 0.5300499103879718,
+          "acceptance_rate": 0.6712328767123288,
+          "proposed": 438,
+          "accepted": 294,
+          "correction": 93,
+          "bonus": 117,
+          "direct": 0,
+          "draft_calls": 417,
+          "verify_calls": 228,
+          "round_count": 228,
+          "commits_per_round": 2.210526315789474,
+          "peak_mib": 7286.06396484375
+        },
+        "adaptive": {
+          "matched_trials": 21,
+          "repeat_balanced_inputs": 7,
+          "output_tokens": 504,
+          "total_seconds": 51.94384409599979,
+          "tokens_per_s": 9.702785936838533,
+          "speedup": 1.0043295667063867,
+          "rep_sd_tps": 0.404079940441164,
+          "acceptance_rate": 0.6145833333333334,
+          "proposed": 288,
+          "accepted": 177,
+          "correction": 65,
+          "bonus": 98,
+          "direct": 164,
+          "draft_calls": 267,
+          "verify_calls": 327,
+          "round_count": 327,
+          "commits_per_round": 1.5412844036697249,
+          "peak_mib": 7286.06396484375
+        }
+      },
+      "qa": {
+        "target": {
+          "matched_trials": 3,
+          "repeat_balanced_inputs": 1,
+          "output_tokens": 72,
+          "total_seconds": 7.600434197000141,
+          "tokens_per_s": 9.473142998648433,
+          "speedup": 1.0,
+          "rep_sd_tps": 0.32510186661276724,
+          "acceptance_rate": null,
+          "proposed": 0,
+          "accepted": 0,
+          "correction": 0,
+          "bonus": 0,
+          "direct": 72,
+          "draft_calls": 0,
+          "verify_calls": 69,
+          "round_count": 72,
+          "commits_per_round": 1.0,
+          "peak_mib": 5949.42822265625
+        },
+        "bf16-k2": {
+          "matched_trials": 3,
+          "repeat_balanced_inputs": 1,
+          "output_tokens": 72,
+          "total_seconds": 7.535752090999722,
+          "tokens_per_s": 9.554454436736679,
+          "speedup": 1.008583364370183,
+          "rep_sd_tps": 0.4949126755490497,
+          "acceptance_rate": 0.5652173913043478,
+          "proposed": 69,
+          "accepted": 39,
+          "correction": 24,
+          "bonus": 9,
+          "direct": 0,
+          "draft_calls": 66,
+          "verify_calls": 36,
+          "round_count": 36,
+          "commits_per_round": 2.0,
+          "peak_mib": 7192.45068359375
+        },
+        "adaptive": {
+          "matched_trials": 3,
+          "repeat_balanced_inputs": 1,
+          "output_tokens": 72,
+          "total_seconds": 7.446517743999948,
+          "tokens_per_s": 9.668948960474069,
+          "speedup": 1.0206695878921677,
+          "rep_sd_tps": 0.2604627690225668,
+          "acceptance_rate": 0.5365853658536586,
+          "proposed": 41,
+          "accepted": 22,
+          "correction": 15,
+          "bonus": 15,
+          "direct": 20,
+          "draft_calls": 38,
+          "verify_calls": 50,
+          "round_count": 50,
+          "commits_per_round": 1.44,
+          "peak_mib": 7173.40087890625
+        }
+      },
+      "code": {
+        "target": {
+          "matched_trials": 9,
+          "repeat_balanced_inputs": 3,
+          "output_tokens": 216,
+          "total_seconds": 23.089193363999357,
+          "tokens_per_s": 9.355025816397161,
+          "speedup": 1.0,
+          "rep_sd_tps": 0.09608353381537106,
+          "acceptance_rate": null,
+          "proposed": 0,
+          "accepted": 0,
+          "correction": 0,
+          "bonus": 0,
+          "direct": 216,
+          "draft_calls": 0,
+          "verify_calls": 207,
+          "round_count": 216,
+          "commits_per_round": 1.0,
+          "peak_mib": 6074.95361328125
+        },
+        "bf16-k2": {
+          "matched_trials": 9,
+          "repeat_balanced_inputs": 3,
+          "output_tokens": 216,
+          "total_seconds": 21.837394406000612,
+          "tokens_per_s": 9.891289958139247,
+          "speedup": 1.0573236410317692,
+          "rep_sd_tps": 0.21635244502825493,
+          "acceptance_rate": 0.6774193548387096,
+          "proposed": 186,
+          "accepted": 126,
+          "correction": 36,
+          "bonus": 54,
+          "direct": 0,
+          "draft_calls": 177,
+          "verify_calls": 96,
+          "round_count": 96,
+          "commits_per_round": 2.25,
+          "peak_mib": 7246.1591796875
+        },
+        "adaptive": {
+          "matched_trials": 9,
+          "repeat_balanced_inputs": 3,
+          "output_tokens": 216,
+          "total_seconds": 23.18941999699996,
+          "tokens_per_s": 9.314592604211064,
+          "speedup": 0.9956779154884612,
+          "rep_sd_tps": 0.4277918028657989,
+          "acceptance_rate": 0.6324786324786325,
+          "proposed": 117,
+          "accepted": 74,
+          "correction": 27,
+          "bonus": 35,
+          "direct": 80,
+          "draft_calls": 108,
+          "verify_calls": 142,
+          "round_count": 142,
+          "commits_per_round": 1.5211267605633803,
+          "peak_mib": 7246.1591796875
+        }
+      },
+      "structured": {
+        "target": {
+          "matched_trials": 9,
+          "repeat_balanced_inputs": 3,
+          "output_tokens": 216,
+          "total_seconds": 21.47911087300008,
+          "tokens_per_s": 10.056282183985502,
+          "speedup": 1.0,
+          "rep_sd_tps": 0.18931622759573433,
+          "acceptance_rate": null,
+          "proposed": 0,
+          "accepted": 0,
+          "correction": 0,
+          "bonus": 0,
+          "direct": 216,
+          "draft_calls": 0,
+          "verify_calls": 207,
+          "round_count": 216,
+          "commits_per_round": 1.0,
+          "peak_mib": 6148.6044921875
+        },
+        "bf16-k2": {
+          "matched_trials": 9,
+          "repeat_balanced_inputs": 3,
+          "output_tokens": 216,
+          "total_seconds": 20.617040056999713,
+          "tokens_per_s": 10.47677064228556,
+          "speedup": 1.04181351026224,
+          "rep_sd_tps": 1.0657183544183892,
+          "acceptance_rate": 0.7049180327868853,
+          "proposed": 183,
+          "accepted": 129,
+          "correction": 33,
+          "bonus": 54,
+          "direct": 0,
+          "draft_calls": 174,
+          "verify_calls": 96,
+          "round_count": 96,
+          "commits_per_round": 2.25,
+          "peak_mib": 7286.06396484375
+        },
+        "adaptive": {
+          "matched_trials": 9,
+          "repeat_balanced_inputs": 3,
+          "output_tokens": 216,
+          "total_seconds": 21.307906354999886,
+          "tokens_per_s": 10.137082283042592,
+          "speedup": 1.0080347883620213,
+          "rep_sd_tps": 0.5204289157752273,
+          "acceptance_rate": 0.6230769230769231,
+          "proposed": 130,
+          "accepted": 81,
+          "correction": 23,
+          "bonus": 48,
+          "direct": 64,
+          "draft_calls": 121,
+          "verify_calls": 135,
+          "round_count": 135,
+          "commits_per_round": 1.6,
+          "peak_mib": 7286.06396484375
+        }
+      }
+    },
+    "draft_quantization": {
+      "algorithm": "GPTQ",
+      "packing": "AutoAWQ GEMM",
+      "group_size": 128,
+      "calibration_samples": 40,
+      "calibration_tokens": 2715,
+      "build_seconds": 20.01618417100002,
+      "build_peak_allocated_bytes": 1514709504,
+      "source_weight_bytes": 1503300328,
+      "stored_weight_bytes": 540176056,
+      "fresh_reload_output": "There is a tall oak tree outside."
+    },
+    "outputs": {
+      "report": "docs/phase3.md",
+      "raw": "results/phase3/trials.jsonl",
+      "csv": "results/phase3/trials.csv",
+      "summaries": "results/phase3/summary.csv",
+      "paired": "results/phase3/paired-by-experiment.csv",
+      "thresholds": "results/phase3/policy.json",
+      "profiles": "results/phase3/profiles.csv",
+      "divergences": "results/phase3/divergences.csv",
+      "coverage": "results/phase3/coverage.json",
+      "environment": "results/phase3/environment.json",
+      "config": "results/phase3/config.json",
+      "plots": "results/phase3/figures",
+      "plot_script": "scripts/plot_phase3.py"
+    },
+    "memory_scope": "PyTorch CUDA allocated; WSL does not resolve dedicated vs shared Windows GPU memory"
+  },
+  "latest_completed_phase": 4,
+  "phase4": {
+    "status": "completed",
+    "completed_at_local": "2026-11-26T18:19:53+08:00",
+    "entrypoint": "bash run.sh opt",
+    "report": "docs/phase4.md",
+    "source": "src/bench_decode.py",
+    "optimization": {
+      "name": "skip_known_rejection",
+      "default": false,
+      "scope": "first round of fixed-K greedy when the two already-materialized prefill argmax IDs disagree",
+      "pending": "commit target ID immediately and append that pending correction to both caches on the following round if needed"
+    },
+    "runtime": {
+      "wsl": "Ubuntu-24.04 (WSL2)",
+      "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+      "python": "/home/aiinfra/.venvs/inferlab-specdecode/bin/python",
+      "target_revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+      "target": "Qwen3-8B-AWQ, 4-bit GEMM, FP16, AWQ split-K=1",
+      "draft": "Qwen3-0.6B BF16",
+      "speculative_placement": "target/draft weights and both KV caches on cuda:0",
+      "additional_download_bytes": 0
+    },
+    "phase3_audit": {
+      "records": 333,
+      "exact_trials": 311,
+      "divergent_trials": 22,
+      "explained": 22,
+      "oom": 0,
+      "full_counts": "results/phase4/audit/counts.json",
+      "by_configuration": "results/phase4/audit/methods.csv"
+    },
+    "regression": {
+      "cpu_tests_passed": 21,
+      "real_configurations": 18,
+      "old_matches_historical": 18,
+      "new_matches_old": 18,
+      "new_matches_clean_target": 15,
+      "existing_divergences": "holdout-qa-128 fixed K1/K2 and holdout-qa-1024 fixed K2"
+    },
+    "formal": {
+      "corpus": "data/phase4/final-inputs.jsonl",
+      "prompts": 12,
+      "repeats": 6,
+      "timed_requests": 216,
+      "conditions": "batch 1, fixed K=2, natural EOS, cap 32, balanced six method orders",
+      "complete_output_ids": {
+        "target": {
+          "prompts": 12,
+          "prompts_all_repetitions_exact": 12,
+          "repeats": 6,
+          "trials": 72,
+          "exact_trials": 72,
+          "divergent_trials": 0,
+          "oom_trials": 0,
+          "trial_id_match_rate": 1.0
+        },
+        "old": {
+          "prompts": 12,
+          "prompts_all_repetitions_exact": 12,
+          "repeats": 6,
+          "trials": 72,
+          "exact_trials": 72,
+          "divergent_trials": 0,
+          "oom_trials": 0,
+          "trial_id_match_rate": 1.0
+        },
+        "new": {
+          "prompts": 12,
+          "prompts_all_repetitions_exact": 12,
+          "repeats": 6,
+          "trials": 72,
+          "exact_trials": 72,
+          "divergent_trials": 0,
+          "oom_trials": 0,
+          "trial_id_match_rate": 1.0
+        }
+      },
+      "output_tokens_per_arm": 1650,
+      "first_rejection_prompts": 9,
+      "old_equals_new_pairs": 72,
+      "avoided_draft_forwards": 54,
+      "avoided_target_verify_blocks": 54,
+      "tokens_per_s": {
+        "target": 10.263817836497813,
+        "old": 10.175793795281201,
+        "new": 10.96608554903025
+      },
+      "mean_request_ms": {
+        "target": 2232.7624117777814,
+        "old": 2252.0765581250043,
+        "new": 2089.7763895972184
+      },
+      "measured_peak_allocated_MiB": {
+        "target": 6161.54052734375,
+        "old": 7300.0390625,
+        "new": 7300.0390625
+      },
+      "clean_target_peak_MiB": 6163.28271484375,
+      "new_vs_old": {
+        "mean_ms_saved": 162.3001685277864,
+        "ms_saved_95pct": [
+          -0.3352510670223978,
+          324.9355881225952
+        ],
+        "latency_reduction_pct": 7.206689663468257,
+        "throughput_ratio": 1.077663892335901
+      },
+      "new_vs_target": {
+        "mean_ms_saved": 142.98602218056328,
+        "ms_saved_95pct": [
+          -70.9830748801241,
+          356.95511924125066
+        ],
+        "latency_reduction_pct": 6.403996297425751,
+        "throughput_ratio": 1.0684216851584403
+      },
+      "interpretation": "Both whole-corpus paired 95% intervals for mean latency saved include zero on this machine."
+    },
+    "short_natural_qa": {
+      "input_id": "holdout-qa-128",
+      "output_ids": [
+        108036,
+        151645
+      ],
+      "repetitions": 6,
+      "mean_ms": {
+        "target": 279.89984866665435,
+        "old": 474.8156925000444,
+        "new": 358.588733333382
+      },
+      "mean_ms_saved_old_to_new": 116.22695916666241,
+      "ms_saved_95pct": [
+        88.21288733766697,
+        144.24103099565784
+      ],
+      "latency_reduction_pct": 24.478331487886017,
+      "first_round_kineto_kernels_old_new": [
+        4131,
+        0
+      ]
+    },
+    "artifacts": {
+      "inputs_notes": "data/phase4/inputs-notes.md",
+      "protocol": "results/phase4/protocol.json",
+      "trials": "results/phase4/timings.jsonl",
+      "per_prompt": "results/phase4/per-prompt.csv",
+      "summary": "results/phase4/summary.json",
+      "representative_wall": "results/phase4/paired-examples.jsonl",
+      "profile": "results/phase4/profile-summary.json",
+      "figure": "results/phase4/timelines/before-after.png",
+      "raw_timelines": "results/phase4/timelines",
+      "clean_reference": "results/phase4/oracle",
+      "real_regression": "results/phase4/regression.json",
+      "tests": "results/phase4/tests.log",
+      "environment": "results/phase4/preflight.log"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "input_tokens": 120,
+  "k": 2,
+  "max_new_tokens": 32,
+  "target_device": "cuda:0",
+  "draft_device": "cuda:0",
+  "draft_dtype": "torch.bfloat16",
+  "cache": "DynamicCache",
+  "target": {
+    "weights": {
+      "parameters": {
+        "cuda:0/torch.float16": {
+          "tensors": 147,
+          "bytes": 2489935872
+        }
+      },
+      "buffers": {
+        "cuda:0/torch.int32": {
+          "tensors": 504,
+          "bytes": 3500015616
+        },
+        "cuda:0/torch.float16": {
+          "tensors": 252,
+          "bytes": 108527616
+        },
+        "cuda:0/torch.float32": {
+          "tensors": 1,
+          "bytes": 256
+        }
+      },
+      "device_map": {
+        "": "cuda:0"
+      }
+    },
+    "cuda_after_load": {
+      "allocated_bytes": 6100595200,
+      "reserved_bytes": 7365197824,
+      "device_used_bytes": 8513912832,
+      "device_free_bytes": 75497472,
+      "device_total_bytes": 8589410304
+    },
+    "cuda_after_releasing_unused_allocator_blocks": {
+      "allocated_bytes": 6100595200,
+      "reserved_bytes": 6119489536,
+      "device_used_bytes": 7268204544,
+      "device_free_bytes": 1321205760,
+      "device_total_bytes": 8589410304
+    }
+  },
+  "status": "loaded",
+  "draft_weights": {
+    "parameters": {
+      "cuda:0/torch.bfloat16": {
+        "tensors": 310,
+        "bytes": 1192099840
+      }
+    },
+    "buffers": {
+      "cuda:0/torch.float32": {
+        "tensors": 1,
+        "bytes": 256
+      }
+    },
+    "device_map": {
+      "": "cuda:0"
+    }
+  },
+  "cuda_after_both_loads": {
+    "allocated_bytes": 7293234176,
+    "reserved_bytes": 7606370304,
+    "device_used_bytes": 8589410304,
+    "device_free_bytes": 0,
+    "device_total_bytes": 8589410304
+  },
+  "wsl_nvml_compute_processes": {
+    "output": "pid, used_gpu_memory [MiB]\n466, [N/A]\n",
+    "error": "",
+    "exit_code": 0
+  }
+}

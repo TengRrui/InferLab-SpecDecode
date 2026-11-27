@@ -1,0 +1,38 @@
+2026-11-26T16:47:21+08:00
+test_all_accepted_replays_last_candidate_and_bonus_in_one_draft_call (test_bench_decode.BenchDecodeTests.test_all_accepted_replays_last_candidate_and_bonus_in_one_draft_call) ... ok
+test_diagnostic_replays_a_measured_adaptive_schedule (test_bench_decode.BenchDecodeTests.test_diagnostic_replays_a_measured_adaptive_schedule) ... ok
+test_direct_uses_prefill_then_one_target_forward_per_token (test_bench_decode.BenchDecodeTests.test_direct_uses_prefill_then_one_target_forward_per_token) ... ok
+test_disabling_after_correction_or_bonus_reuses_the_target_cache (test_bench_decode.BenchDecodeTests.test_disabling_after_correction_or_bonus_reuses_the_target_cache) ... ok
+test_eos_and_remaining_budget_count_only_actual_proposals (test_bench_decode.BenchDecodeTests.test_eos_and_remaining_budget_count_only_actual_proposals) ... ok
+test_fixed_k_rejects_and_rolls_back_to_the_target_prefix (test_bench_decode.BenchDecodeTests.test_fixed_k_rejects_and_rolls_back_to_the_target_prefix) ... ok
+test_policy_uses_online_costs_and_keeps_direct_mode_after_shutdown (test_bench_decode.BenchDecodeTests.test_policy_uses_online_costs_and_keeps_direct_mode_after_shutdown) ... ok
+test_a_rejected_draft_eos_does_not_stop_the_target (test_greedy_speculative.GreedySpeculativeTests.test_a_rejected_draft_eos_does_not_stop_the_target) ... ok
+test_accepted_eos_truncates_candidates_and_suppresses_bonus (test_greedy_speculative.GreedySpeculativeTests.test_accepted_eos_truncates_candidates_and_suppresses_bonus) ... ok
+test_all_accepted_commits_bonus_from_final_block_row (test_greedy_speculative.GreedySpeculativeTests.test_all_accepted_commits_bonus_from_final_block_row) ... ok
+test_bonus_eos_stops_immediately (test_greedy_speculative.GreedySpeculativeTests.test_bonus_eos_stops_immediately) ... ok
+test_consecutive_rollbacks_never_reuse_rejected_tokens (test_greedy_speculative.GreedySpeculativeTests.test_consecutive_rollbacks_never_reuse_rejected_tokens) ... ok
+test_correction_eos_stops_immediately (test_greedy_speculative.GreedySpeculativeTests.test_correction_eos_stops_immediately) ... ok
+test_first_rejection_replays_correction_with_next_block (test_greedy_speculative.GreedySpeculativeTests.test_first_rejection_replays_correction_with_next_block) ... ok
+test_k_one (test_greedy_speculative.GreedySpeculativeTests.test_k_one) ... ok
+test_middle_rejection_retains_only_accepted_prefix (test_greedy_speculative.GreedySpeculativeTests.test_middle_rejection_retains_only_accepted_prefix) ... ok
+test_one_remaining_slot_caps_proposal_and_suppresses_bonus (test_greedy_speculative.GreedySpeculativeTests.test_one_remaining_slot_caps_proposal_and_suppresses_bonus) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.023s
+
+OK
+holdout-code-128 48 Here's the completed function with proper indentation:
+
+```python
+# Readings arrive in collection order.
+morning = [7, 7, 3, 7]
+
+# The morning starts with a pair, even though 7 occurs
+holdout-qa-128 2 夜晚
+holdout-structured-128 48 Here are the next three tickets, printed one per line:
+
+Ticket 08 :: oat loaf :: collect at counter  
+Ticket 09 :: oat loaf :: collect at counter  
+Ticket 10 :: oat loaf :: collect at counter
+references 21 paired profiles 14
+phase3 final: status=completed, 333 scheduled records, 21 pure-target receipts, 6 figures verified, 30 report links resolve, 225 holdout timings, 18 diagnosed holdout divergences, zero CUDA OOM.

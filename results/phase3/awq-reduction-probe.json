@@ -1,0 +1,1874 @@
+{
+  "time": "2026-11-26T08:11:54.805614+00:00",
+  "case": "holdout-qa-128",
+  "prefix_ids": [
+    151644,
+    872,
+    198,
+    99467,
+    108202,
+    104602,
+    99682,
+    9370,
+    20726,
+    52853,
+    104141,
+    112129,
+    5122,
+    109288,
+    45861,
+    106691,
+    104325,
+    18493,
+    100003,
+    53938,
+    106576,
+    1773,
+    110183,
+    114816,
+    105077,
+    102709,
+    3837,
+    107818,
+    36667,
+    104141,
+    9370,
+    20726,
+    52853,
+    22418,
+    67071,
+    32664,
+    99913,
+    99232,
+    71416,
+    30540,
+    35551,
+    3837,
+    107424,
+    99218,
+    91680,
+    50009,
+    104655,
+    8997,
+    30709,
+    100029,
+    9370,
+    45861,
+    106691,
+    36667,
+    104141,
+    3837,
+    99517,
+    94237,
+    52801,
+    110183,
+    113205,
+    8997,
+    99517,
+    104465,
+    34187,
+    104141,
+    13343,
+    100172,
+    101373,
+    102184,
+    8997,
+    105077,
+    106341,
+    3837,
+    104722,
+    104019,
+    114158,
+    26939,
+    112018,
+    8997,
+    105350,
+    104602,
+    99682,
+    102005,
+    100566,
+    8997,
+    108622,
+    20742,
+    17447,
+    61443,
+    30858,
+    99232,
+    71416,
+    110183,
+    112961,
+    108420,
+    8997,
+    104602,
+    100054,
+    73670,
+    113767,
+    87256,
+    11622,
+    8997,
+    30709,
+    100029,
+    110183,
+    18158,
+    106691,
+    75882,
+    26939,
+    103474,
+    71416,
+    11319,
+    112672,
+    71416,
+    13072,
+    104180,
+    1773,
+    151645,
+    198,
+    151644,
+    77091,
+    198,
+    151667,
+    271,
+    151668,
+    271
+  ],
+  "cache_before": 0,
+  "original_failed_run": {
+    "input_id": "holdout-qa-128",
+    "input_ids": [
+      151644,
+      872,
+      198,
+      99467,
+      108202,
+      104602,
+      99682,
+      9370,
+      20726,
+      52853,
+      104141,
+      112129,
+      5122,
+      109288,
+      45861,
+      106691,
+      104325,
+      18493,
+      100003,
+      53938,
+      106576,
+      1773,
+      110183,
+      114816,
+      105077,
+      102709,
+      3837,
+      107818,
+      36667,
+      104141,
+      9370,
+      20726,
+      52853,
+      22418,
+      67071,
+      32664,
+      99913,
+      99232,
+      71416,
+      30540,
+      35551,
+      3837,
+      107424,
+      99218,
+      91680,
+      50009,
+      104655,
+      8997,
+      30709,
+      100029,
+      9370,
+      45861,
+      106691,
+      36667,
+      104141,
+      3837,
+      99517,
+      94237,
+      52801,
+      110183,
+      113205,
+      8997,
+      99517,
+      104465,
+      34187,
+      104141,
+      13343,
+      100172,
+      101373,
+      102184,
+      8997,
+      105077,
+      106341,
+      3837,
+      104722,
+      104019,
+      114158,
+      26939,
+      112018,
+      8997,
+      105350,
+      104602,
+      99682,
+      102005,
+      100566,
+      8997,
+      108622,
+      20742,
+      17447,
+      61443,
+      30858,
+      99232,
+      71416,
+      110183,
+      112961,
+      108420,
+      8997,
+      104602,
+      100054,
+      73670,
+      113767,
+      87256,
+      11622,
+      8997,
+      30709,
+      100029,
+      110183,
+      18158,
+      106691,
+      75882,
+      26939,
+      103474,
+      71416,
+      11319,
+      112672,
+      71416,
+      13072,
+      104180,
+      1773,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      151667,
+      271,
+      151668,
+      271
+    ],
+    "input_tokens": 128,
+    "mode": "natural",
+    "pid": 387,
+    "draft_loaded": false,
+    "output_ids": [
+      99232,
+      71416,
+      151645
+    ],
+    "direct_ids": [
+      30709,
+      100029,
+      110183,
+      18158,
+      106691,
+      75882,
+      26939,
+      3070,
+      99232,
+      71416,
+      334,
+      1773,
+      151645
+    ],
+    "seconds": 1.122208592999982,
+    "status": "divergence",
+    "peak_bytes": 6143655424,
+    "reserved_bytes": 6169821184
+  },
+  "implementations": [
+    "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/modules/linear/gemm.py",
+    "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/modules/triton/gemm.py"
+  ],
+  "runtime": {
+    "native_extension": false,
+    "triton": true
+  },
+  "runs": {
+    "8": {
+      "counts": {
+        "direct": {
+          "99232": 15,
+          "30709": 1
+        },
+        "hf_natural": {
+          "99232": 13,
+          "30709": 3
+        },
+        "full_no_cache": {
+          "99232": 16
+        }
+      },
+      "observations": [
+        {
+          "route": "direct",
+          "repeat": 0,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.53125,
+            34.5
+          ],
+          "top2_margin": 0.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 0,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.625,
+            34.5
+          ],
+          "top2_margin": 0.125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 0,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.5625,
+            34.5
+          ],
+          "top2_margin": 0.0625
+        },
+        {
+          "route": "direct",
+          "repeat": 1,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.6875,
+            34.40625
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 1,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.65625,
+            34.53125
+          ],
+          "top2_margin": 0.125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 1,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.625,
+            34.40625
+          ],
+          "top2_margin": 0.21875
+        },
+        {
+          "route": "direct",
+          "repeat": 2,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.71875,
+            34.40625
+          ],
+          "top2_margin": 0.3125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 2,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.6875,
+            34.40625
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 2,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.75,
+            34.34375
+          ],
+          "top2_margin": 0.40625
+        },
+        {
+          "route": "direct",
+          "repeat": 3,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.71875,
+            34.4375
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 3,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.65625,
+            34.40625
+          ],
+          "top2_margin": 0.25
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 3,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.75,
+            34.46875
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "direct",
+          "repeat": 4,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.6875,
+            34.40625
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 4,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.53125,
+            34.46875
+          ],
+          "top2_margin": 0.0625
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 4,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.59375,
+            34.4375
+          ],
+          "top2_margin": 0.15625
+        },
+        {
+          "route": "direct",
+          "repeat": 5,
+          "cache_length": 128,
+          "token_text": "小",
+          "argmax": 30709,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.53125,
+            34.53125
+          ],
+          "top2_margin": 0.0
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 5,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.6875,
+            34.40625
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 5,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.6875,
+            34.40625
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "direct",
+          "repeat": 6,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.8125,
+            34.53125
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 6,
+          "cache_length": 128,
+          "token_text": "小",
+          "argmax": 30709,
+          "top2_ids": [
+            30709,
+            99232
+          ],
+          "top2_logits": [
+            34.59375,
+            34.5
+          ],
+          "top2_margin": 0.09375
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 6,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.65625,
+            34.40625
+          ],
+          "top2_margin": 0.25
+        },
+        {
+          "route": "direct",
+          "repeat": 7,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.65625,
+            34.4375
+          ],
+          "top2_margin": 0.21875
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 7,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.5,
+            34.28125
+          ],
+          "top2_margin": 0.21875
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 7,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.625,
+            34.40625
+          ],
+          "top2_margin": 0.21875
+        },
+        {
+          "route": "direct",
+          "repeat": 8,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.6875,
+            34.40625
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 8,
+          "cache_length": 128,
+          "token_text": "小",
+          "argmax": 30709,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.46875,
+            34.46875
+          ],
+          "top2_margin": 0.0
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 8,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.65625,
+            34.53125
+          ],
+          "top2_margin": 0.125
+        },
+        {
+          "route": "direct",
+          "repeat": 9,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.6875,
+            34.40625
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 9,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.6875,
+            34.40625
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 9,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.53125,
+            34.40625
+          ],
+          "top2_margin": 0.125
+        },
+        {
+          "route": "direct",
+          "repeat": 10,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.6875,
+            34.40625
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 10,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.65625,
+            34.40625
+          ],
+          "top2_margin": 0.25
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 10,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.6875,
+            34.40625
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "direct",
+          "repeat": 11,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.71875,
+            34.5625
+          ],
+          "top2_margin": 0.15625
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 11,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.6875,
+            34.40625
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 11,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.78125,
+            34.53125
+          ],
+          "top2_margin": 0.25
+        },
+        {
+          "route": "direct",
+          "repeat": 12,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.59375,
+            34.4375
+          ],
+          "top2_margin": 0.15625
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 12,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.6875,
+            34.40625
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 12,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.71875,
+            34.46875
+          ],
+          "top2_margin": 0.25
+        },
+        {
+          "route": "direct",
+          "repeat": 13,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.71875,
+            34.4375
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 13,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.6875,
+            34.40625
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 13,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.65625,
+            34.4375
+          ],
+          "top2_margin": 0.21875
+        },
+        {
+          "route": "direct",
+          "repeat": 14,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.6875,
+            34.40625
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 14,
+          "cache_length": 128,
+          "token_text": "小",
+          "argmax": 30709,
+          "top2_ids": [
+            30709,
+            99232
+          ],
+          "top2_logits": [
+            34.59375,
+            34.5
+          ],
+          "top2_margin": 0.09375
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 14,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.625,
+            34.4375
+          ],
+          "top2_margin": 0.1875
+        },
+        {
+          "route": "direct",
+          "repeat": 15,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.9375,
+            34.40625
+          ],
+          "top2_margin": 0.53125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 15,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.71875,
+            34.4375
+          ],
+          "top2_margin": 0.28125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 15,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            34.6875,
+            34.40625
+          ],
+          "top2_margin": 0.28125
+        }
+      ]
+    },
+    "1": {
+      "counts": {
+        "direct": {
+          "99232": 16
+        },
+        "hf_natural": {
+          "99232": 16
+        },
+        "full_no_cache": {
+          "99232": 16
+        }
+      },
+      "observations": [
+        {
+          "route": "direct",
+          "repeat": 0,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 0,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 0,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "direct",
+          "repeat": 1,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 1,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 1,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "direct",
+          "repeat": 2,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 2,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 2,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "direct",
+          "repeat": 3,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 3,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 3,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "direct",
+          "repeat": 4,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 4,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 4,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "direct",
+          "repeat": 5,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 5,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 5,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "direct",
+          "repeat": 6,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 6,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 6,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "direct",
+          "repeat": 7,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 7,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 7,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "direct",
+          "repeat": 8,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 8,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 8,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "direct",
+          "repeat": 9,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 9,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 9,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "direct",
+          "repeat": 10,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 10,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 10,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "direct",
+          "repeat": 11,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 11,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 11,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "direct",
+          "repeat": 12,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 12,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 12,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "direct",
+          "repeat": 13,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 13,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 13,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "direct",
+          "repeat": 14,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 14,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 14,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "direct",
+          "repeat": 15,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "hf_natural",
+          "repeat": 15,
+          "cache_length": 128,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "route": "full_no_cache",
+          "repeat": 15,
+          "cache_length": 0,
+          "token_text": "花",
+          "argmax": 99232,
+          "top2_ids": [
+            99232,
+            30709
+          ],
+          "top2_logits": [
+            35.375,
+            34.34375
+          ],
+          "top2_margin": 1.03125
+        }
+      ]
+    }
+  }
+}

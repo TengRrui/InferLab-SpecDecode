@@ -1,0 +1,89 @@
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。
+
+Legacy workspace activation and configuration
+source "$HOME/AIInfra/env.sh"
+source "$HOME/AIInfra/.venv/bin/activate"
+export AIINFRA_HOME="$HOME/AIInfra"
+export XDG_CACHE_HOME="$AIINFRA_HOME/cache"
+export HF_HOME="$AIINFRA_HOME/cache/huggingface"
+export HF_HUB_CACHE="$HF_HOME/hub"
+export HF_DATASETS_CACHE="$HF_HOME/datasets"
+export PIP_CACHE_DIR="$AIINFRA_HOME/cache/pip"
+export TORCH_HOME="$AIINFRA_HOME/cache/torch"
+export TRITON_CACHE_DIR="$AIINFRA_HOME/cache/triton"
+export CUDA_CACHE_PATH="$AIINFRA_HOME/cache/cuda"
+export TMPDIR="$AIINFRA_HOME/tmp"
+
+Virtual environments and saved wheel files
+/home/aiinfra/AIInfra/inferlab/.venv-analysis/pyvenv.cfg	206
+/home/aiinfra/AIInfra/.venv/pyvenv.cfg	166
+
+Existing runtime, wrappers and compiler
+/usr/bin/gcc
+/usr/bin/git
+pip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.12)
+48:WSL2 Ubuntu24.04，Python3.12.3，Qwen3-0.6B，RTX3070 **Laptop** 8GB，Windows NVIDIA576.52，torch2.8.0+cu128（运行时12.8），Triton3.4.0，FlashAttention2.8.3，transformers4.57.1。上游固定`bb823b3`；模型revision `c1899de289a04d12100db370d81485cdf75e47ca`。
+58:export INFERLAB_MODEL="$HOME/AIInfra/models/Qwen3-0.6B"
+120:本机FlashAttention来自[官方v2.8.3发行包](https://github.com/Dao-AILab/flash-attention/releases/tag/v2.8.3)：`flash_attn-2.8.3+cu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl`，须匹配Python、torch、C++ ABI及平台。普通源码pip安装不等于此预编译组合；本机无nvcc和Linux显示驱动。模型来自[Qwen固定快照](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca)，已有权重直接指定目录。完整跨机安装尚未验证。
+
+DrvFs POSIX mode probe
+777 /mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp/mode-probe
+
+HTTPS host probes
+curl: (7) Failed to connect to huggingface.co port 443 after 25 ms: Couldn't connect to server
+000 0.025079 https://huggingface.co/api/models/Qwen/Qwen3-8B-AWQ
+200 0.680747 https://download.pytorch.org/whl/cu124/torch/
+200 2.915301 https://pypi.org/simple/huggingface-hub/
+
+Network default route
+default via [private gateway omitted] dev eth0 proto kernel onlink 
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。
+Unsourced Python temp directory: /tmp
+Unsourced pip cache directory: /home/aiinfra/.cache/pip
+200 0.845068s via existing proxy
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。
+Existing venv configuration
+home = /usr/bin
+include-system-site-packages = false
+version = 3.12.3
+executable = /usr/bin/python3.12
+command = /usr/bin/python3 -m venv /home/aiinfra/AIInfra/.venv
+
+Existing distributions for the requested runtime
+torch 2.8.0+cu128 /home/aiinfra/AIInfra/.venv/lib/python3.12/site-packages
+triton 3.4.0 /home/aiinfra/AIInfra/.venv/lib/python3.12/site-packages
+transformers 4.57.1 /home/aiinfra/AIInfra/.venv/lib/python3.12/site-packages
+accelerate missing
+huggingface_hub 0.36.2 /home/aiinfra/AIInfra/.venv/lib/python3.12/site-packages
+hf-xet 1.7.0 /home/aiinfra/AIInfra/.venv/lib/python3.12/site-packages
+autoawq missing
+datasets missing
+packaging 26.3 /home/aiinfra/AIInfra/.venv/lib/python3.12/site-packages
+safetensors 0.8.0 /home/aiinfra/AIInfra/.venv/lib/python3.12/site-packages
+requests 2.34.2 /home/aiinfra/AIInfra/.venv/lib/python3.12/site-packages
+pip 24.0 /home/aiinfra/AIInfra/.venv/lib/python3.12/site-packages
+gcc missing
+Installed packages: 60
+draft_safetensors {"path": "/home/aiinfra/AIInfra/models/Qwen3-0.6B/model.safetensors", "bytes": 1503300328, "tensors": 311, "header_and_file_bounds": "verified"}
+draft_embedding_dtype BF16
+
+Existing environment disk usage
+7.6G	/home/aiinfra/AIInfra/.venv/lib/python3.12/site-packages
+
+Default file host with the existing proxy
+wheel_http=206 bytes=16384 speed=14463 bytes/s
+Package index connectivity from WSL
+200 0.247523s https://mirrors.aliyun.com/pypi/simple
+200 0.596375s https://pypi.tuna.tsinghua.edu.cn/simple
+200 1.149979s https://pypi.org/simple
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。
+time=2026-11-26T11:03:52+08:00
+venv_mount=/dev/sdd ext4
+venv_disk_usage=6.8G	/home/aiinfra/.venvs/inferlab-specdecode
+legacy versions and paths
+/home/aiinfra/AIInfra/.venv 2.8.0+cu128 4.57.1
+isolated environment versions and paths
+/home/aiinfra/.venvs/inferlab-specdecode 2.8.0+cu128 4.51.3 0.2.9 3.4.0
+tokenizer_file_identical=tokenizer.json
+tokenizer_file_identical=merges.txt
+tokenizer_file_identical=vocab.json

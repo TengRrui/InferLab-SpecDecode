@@ -1,0 +1,3980 @@
+{
+  "units": {
+    "time": "milliseconds except where named otherwise; Chrome X dur is microseconds",
+    "d2h": "explicit token-ID reads via trace.readback, separate from framework-level CUPTI memcpy",
+    "first_round": "median of per-request first draft_ms + verify_ms from CUDA events, excluding prefill; divide by mean of independent uninstrumented wall requests for the same case and version",
+    "kineto": "CPU op durations are inclusive and nested; GPU is joined to innermost host marker by External id",
+    "placement": "tensor device, dtype and storage observed by PyTorch; WSL/CUDA device location is logical"
+  },
+  "sources": [
+    "results/phase4/events-old.jsonl",
+    "results/phase4/events-new.jsonl",
+    "results/phase4/discovery-wall.jsonl",
+    "results/phase4/paired-examples.jsonl"
+  ],
+  "model_placement": {
+    "reference_trace": "results/phase4/timelines/old-faster.json",
+    "observed_models": {
+      "target": {
+        "class": "Qwen3ForCausalLM",
+        "device": "cuda:0",
+        "device_map": {
+          "": "cuda:0"
+        },
+        "parameters": {
+          "cuda:0/torch.float16": {
+            "tensors": 147,
+            "logical_bytes": 2489935872,
+            "storage_bytes": 2489935872
+          }
+        },
+        "buffers": {
+          "cuda:0/torch.int32": {
+            "tensors": 504,
+            "logical_bytes": 3500015616,
+            "storage_bytes": 3500015616
+          },
+          "cuda:0/torch.float16": {
+            "tensors": 252,
+            "logical_bytes": 108527616,
+            "storage_bytes": 108527616
+          },
+          "cuda:0/torch.float32": {
+            "tensors": 1,
+            "logical_bytes": 256,
+            "storage_bytes": 256
+          }
+        }
+      },
+      "draft": {
+        "class": "Qwen3ForCausalLM",
+        "device": "cuda:0",
+        "device_map": {
+          "": "cuda:0"
+        },
+        "parameters": {
+          "cuda:0/torch.bfloat16": {
+            "tensors": 310,
+            "logical_bytes": 1192099840,
+            "storage_bytes": 1192099840
+          }
+        },
+        "buffers": {
+          "cuda:0/torch.float32": {
+            "tensors": 1,
+            "logical_bytes": 256,
+            "storage_bytes": 256
+          }
+        }
+      }
+    },
+    "parameter_and_buffer_devices": {
+      "target": [
+        "cuda:0"
+      ],
+      "draft": [
+        "cuda:0"
+      ]
+    },
+    "observed_kv_device_and_dtype": {
+      "target": [
+        "cuda:0/torch.float16"
+      ],
+      "draft": [
+        "cuda:0/torch.bfloat16"
+      ]
+    },
+    "differing_layouts": {},
+    "sampled_traces": [
+      "old-faster",
+      "old-similar",
+      "old-slower",
+      "old-longer-request",
+      "old-policy",
+      "new-faster",
+      "new-similar",
+      "new-slower",
+      "new-longer-request",
+      "new-policy"
+    ]
+  },
+  "totals_five_examples": {
+    "old": {
+      "example_count": 5,
+      "exact": 5,
+      "output_tokens": 98,
+      "token_d2h": {
+        "target_prefill": 5,
+        "draft_prefill": 5,
+        "draft": 66,
+        "verify": 59
+      },
+      "model_hook_calls": {
+        "target": 64,
+        "draft": 71
+      },
+      "all_hook_counts_equal_adapter_forwards": true,
+      "speculative_verify_calls": 37,
+      "speculative_verify_readbacks": 37,
+      "direct_verify_calls": 22,
+      "direct_verify_readbacks": 22,
+      "verify_or_draft_readback_issue_rounds": 0,
+      "crops_by_role": {
+        "target": {
+          "calls": 18,
+          "length_reduced_to_keep": 18,
+          "unchanged_backing_storage_calls": 18,
+          "tensor_comparisons": 1296,
+          "known_hook_counts": 18,
+          "model_calls_inside": 0,
+          "cpu_call_ms_sum": 4.183331
+        },
+        "draft": {
+          "calls": 10,
+          "length_reduced_to_keep": 10,
+          "unchanged_backing_storage_calls": 10,
+          "tensor_comparisons": 560,
+          "known_hook_counts": 10,
+          "model_calls_inside": 0,
+          "cpu_call_ms_sum": 1.6394620000000002
+        }
+      }
+    },
+    "new": {
+      "example_count": 5,
+      "exact": 5,
+      "output_tokens": 98,
+      "token_d2h": {
+        "target_prefill": 5,
+        "draft_prefill": 5,
+        "draft": 64,
+        "verify": 57
+      },
+      "model_hook_calls": {
+        "target": 62,
+        "draft": 69
+      },
+      "all_hook_counts_equal_adapter_forwards": true,
+      "speculative_verify_calls": 35,
+      "speculative_verify_readbacks": 35,
+      "direct_verify_calls": 22,
+      "direct_verify_readbacks": 22,
+      "verify_or_draft_readback_issue_rounds": 0,
+      "crops_by_role": {
+        "target": {
+          "calls": 16,
+          "length_reduced_to_keep": 16,
+          "unchanged_backing_storage_calls": 16,
+          "tensor_comparisons": 1152,
+          "known_hook_counts": 16,
+          "model_calls_inside": 0,
+          "cpu_call_ms_sum": 3.5670610000000007
+        },
+        "draft": {
+          "calls": 8,
+          "length_reduced_to_keep": 8,
+          "unchanged_backing_storage_calls": 8,
+          "tensor_comparisons": 448,
+          "known_hook_counts": 8,
+          "model_calls_inside": 0,
+          "cpu_call_ms_sum": 1.075891
+        }
+      }
+    }
+  },
+  "traces": {
+    "old": {
+      "faster": {
+        "file": "results/phase4/timelines/old-faster.json",
+        "receipt": "results/phase4/timelines/old-faster-receipt.json",
+        "oracle": "results/phase3/oracle/holdout-code-128-fixed.json",
+        "input_id": "holdout-code-128",
+        "mode": "fixed",
+        "input_tokens": 128,
+        "output_tokens": 24,
+        "exact_ids_and_prompt": true,
+        "rounds": 9,
+        "instrumented_request_ms": 2596.404312,
+        "span_totals": {
+          "target_prefill": {
+            "calls": 1,
+            "cpu_ms": 381.766141,
+            "cuda_stream_ms": 354.636962890625
+          },
+          "draft_prefill": {
+            "calls": 1,
+            "cpu_ms": 56.547935,
+            "cuda_stream_ms": 51.88278579711914
+          },
+          "draft": {
+            "calls": 9,
+            "cpu_ms": 1013.910938,
+            "cuda_stream_ms": 941.6981353759766
+          },
+          "verify": {
+            "calls": 9,
+            "cpu_ms": 1134.209444,
+            "cuda_stream_ms": 1054.9489364624023
+          },
+          "commit": {
+            "calls": 9,
+            "cpu_ms": 1.876883,
+            "cuda_stream_ms": 2.095200000796467
+          },
+          "rollback": {
+            "calls": 2,
+            "cpu_ms": 1.291787,
+            "cuda_stream_ms": 2.0735679864883423
+          }
+        },
+        "model_hook_counts": {
+          "target": 10,
+          "draft": 18
+        },
+        "adapter_forward_counts": {
+          "target": 10,
+          "draft": 18
+        },
+        "hooks_equal_adapter_forwards": true,
+        "d2h": {
+          "by_stage": {
+            "target_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft": {
+              "calls": 17,
+              "elements": 17,
+              "bytes": 136,
+              "methods": {
+                "item": 17
+              },
+              "elements_per_call": {
+                "1": 17
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "verify": {
+              "calls": 9,
+              "elements": 26,
+              "bytes": 208,
+              "methods": {
+                "tolist": 9
+              },
+              "elements_per_call": {
+                "2": 1,
+                "3": 8
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            }
+          },
+          "speculative_verify_calls": 9,
+          "speculative_verify_readbacks": 9,
+          "direct_verify_calls": 0,
+          "direct_verify_readbacks": 0,
+          "verify_shape_or_count_issue_rounds": [],
+          "draft_shape_or_count_issue_rounds": []
+        },
+        "crops": {
+          "target": {
+            "calls": 2,
+            "length_reduced_to_keep": 2,
+            "unchanged_backing_storage_calls": 2,
+            "tensor_comparisons": 144,
+            "tensor_counts_per_call": {
+              "72": 2
+            },
+            "known_hook_counts": 2,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0.608772,
+            "cpu_call_ms_median": 0.304386,
+            "example": {
+              "round": 1,
+              "before_length": 130,
+              "keep": 129,
+              "after_length": 129,
+              "example_tensor": "0.key_cache",
+              "example_storage_before": [
+                "cuda:0",
+                26791643136,
+                266240
+              ],
+              "example_storage_after": [
+                "cuda:0",
+                26791643136,
+                266240
+              ],
+              "model_calls_during_crop": 0
+            }
+          },
+          "draft": {
+            "calls": 0,
+            "length_reduced_to_keep": 0,
+            "unchanged_backing_storage_calls": 0,
+            "tensor_comparisons": 0,
+            "tensor_counts_per_call": {},
+            "known_hook_counts": 0,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0,
+            "cpu_call_ms_median": null,
+            "example": null
+          }
+        },
+        "first_round": {
+          "target_first": 8420,
+          "draft_first": 8420,
+          "proposed": 2,
+          "accepted": 1,
+          "candidates": [
+            8420,
+            374
+          ],
+          "verification_input_ids": [
+            8420,
+            374
+          ],
+          "committed": [
+            8420,
+            594
+          ],
+          "draft_calls": 1,
+          "verify_calls": 1,
+          "cache_before": {
+            "target": 128,
+            "draft": 128
+          },
+          "cache_after": {
+            "target": 129,
+            "draft": 129
+          },
+          "prefill_rejection": false
+        },
+        "policy": null,
+        "kv_snapshots": [
+          {
+            "point": "after_prefill",
+            "round": 0,
+            "target": {
+              "class": "DynamicCache",
+              "length": 128,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 18874368,
+                  "storage_bytes": 18874368
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 128,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 14680064,
+                  "storage_bytes": 14680064
+                }
+              }
+            }
+          },
+          {
+            "point": "request_end",
+            "round": 9,
+            "target": {
+              "class": "DynamicCache",
+              "length": 152,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 22413312,
+                  "storage_bytes": 22413312
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 151,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 17317888,
+                  "storage_bytes": 17317888
+                }
+              }
+            }
+          }
+        ]
+      },
+      "similar": {
+        "file": "results/phase4/timelines/old-similar.json",
+        "receipt": "results/phase4/timelines/old-similar-receipt.json",
+        "oracle": "results/phase3/oracle/holdout-qa-512-fixed.json",
+        "input_id": "holdout-qa-512",
+        "mode": "fixed",
+        "input_tokens": 507,
+        "output_tokens": 24,
+        "exact_ids_and_prompt": true,
+        "rounds": 12,
+        "instrumented_request_ms": 3900.278156,
+        "span_totals": {
+          "target_prefill": {
+            "calls": 1,
+            "cpu_ms": 1500.373796,
+            "cuda_stream_ms": 1468.5712890625
+          },
+          "draft_prefill": {
+            "calls": 1,
+            "cpu_ms": 70.076573,
+            "cuda_stream_ms": 69.21593475341797
+          },
+          "draft": {
+            "calls": 12,
+            "cpu_ms": 947.8984370000001,
+            "cuda_stream_ms": 929.8568572998047
+          },
+          "verify": {
+            "calls": 12,
+            "cpu_ms": 1371.275857,
+            "cuda_stream_ms": 1345.4074783325195
+          },
+          "commit": {
+            "calls": 12,
+            "cpu_ms": 4.877699,
+            "cuda_stream_ms": 3.3992001130245626
+          },
+          "rollback": {
+            "calls": 8,
+            "cpu_ms": 4.271473,
+            "cuda_stream_ms": 3.341984013444744
+          }
+        },
+        "model_hook_counts": {
+          "target": 13,
+          "draft": 23
+        },
+        "adapter_forward_counts": {
+          "target": 13,
+          "draft": 23
+        },
+        "hooks_equal_adapter_forwards": true,
+        "d2h": {
+          "by_stage": {
+            "target_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft": {
+              "calls": 22,
+              "elements": 22,
+              "bytes": 176,
+              "methods": {
+                "item": 22
+              },
+              "elements_per_call": {
+                "1": 22
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "verify": {
+              "calls": 12,
+              "elements": 34,
+              "bytes": 272,
+              "methods": {
+                "tolist": 12
+              },
+              "elements_per_call": {
+                "2": 2,
+                "3": 10
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            }
+          },
+          "speculative_verify_calls": 12,
+          "speculative_verify_readbacks": 12,
+          "direct_verify_calls": 0,
+          "direct_verify_readbacks": 0,
+          "verify_shape_or_count_issue_rounds": [],
+          "draft_shape_or_count_issue_rounds": []
+        },
+        "crops": {
+          "target": {
+            "calls": 8,
+            "length_reduced_to_keep": 8,
+            "unchanged_backing_storage_calls": 8,
+            "tensor_comparisons": 576,
+            "tensor_counts_per_call": {
+              "72": 8
+            },
+            "known_hook_counts": 8,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 1.675338,
+            "cpu_call_ms_median": 0.213955,
+            "example": {
+              "round": 1,
+              "before_length": 509,
+              "keep": 508,
+              "after_length": 508,
+              "example_tensor": "0.key_cache",
+              "example_storage_before": [
+                "cuda:0",
+                26752311296,
+                1042432
+              ],
+              "example_storage_after": [
+                "cuda:0",
+                26752311296,
+                1042432
+              ],
+              "model_calls_during_crop": 0
+            }
+          },
+          "draft": {
+            "calls": 2,
+            "length_reduced_to_keep": 2,
+            "unchanged_backing_storage_calls": 2,
+            "tensor_comparisons": 112,
+            "tensor_counts_per_call": {
+              "56": 2
+            },
+            "known_hook_counts": 2,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0.248861,
+            "cpu_call_ms_median": 0.1244305,
+            "example": {
+              "round": 3,
+              "before_length": 512,
+              "keep": 511,
+              "after_length": 511,
+              "example_tensor": "0.key_cache",
+              "example_storage_before": [
+                "cuda:0",
+                26884438016,
+                1048576
+              ],
+              "example_storage_after": [
+                "cuda:0",
+                26884438016,
+                1048576
+              ],
+              "model_calls_during_crop": 0
+            }
+          }
+        },
+        "first_round": {
+          "target_first": 100345,
+          "draft_first": 100345,
+          "proposed": 2,
+          "accepted": 1,
+          "candidates": [
+            100345,
+            106367
+          ],
+          "verification_input_ids": [
+            100345,
+            106367
+          ],
+          "committed": [
+            100345,
+            56568
+          ],
+          "draft_calls": 1,
+          "verify_calls": 1,
+          "cache_before": {
+            "target": 507,
+            "draft": 507
+          },
+          "cache_after": {
+            "target": 508,
+            "draft": 508
+          },
+          "prefill_rejection": false
+        },
+        "policy": null,
+        "kv_snapshots": [
+          {
+            "point": "after_prefill",
+            "round": 0,
+            "target": {
+              "class": "DynamicCache",
+              "length": 507,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 74760192,
+                  "storage_bytes": 74760192
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 507,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 58146816,
+                  "storage_bytes": 58146816
+                }
+              }
+            }
+          },
+          {
+            "point": "request_end",
+            "round": 12,
+            "target": {
+              "class": "DynamicCache",
+              "length": 531,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 78299136,
+                  "storage_bytes": 78299136
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 530,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 60784640,
+                  "storage_bytes": 60784640
+                }
+              }
+            }
+          }
+        ]
+      },
+      "slower": {
+        "file": "results/phase4/timelines/old-slower.json",
+        "receipt": "results/phase4/timelines/old-slower-receipt.json",
+        "oracle": "results/phase3/oracle/holdout-qa-128-natural.json",
+        "input_id": "holdout-qa-128",
+        "mode": "natural",
+        "input_tokens": 125,
+        "output_tokens": 2,
+        "exact_ids_and_prompt": true,
+        "rounds": 2,
+        "instrumented_request_ms": 718.671445,
+        "span_totals": {
+          "target_prefill": {
+            "calls": 1,
+            "cpu_ms": 364.147525,
+            "cuda_stream_ms": 356.3795471191406
+          },
+          "draft_prefill": {
+            "calls": 1,
+            "cpu_ms": 45.327475,
+            "cuda_stream_ms": 44.80806350708008
+          },
+          "draft": {
+            "calls": 2,
+            "cpu_ms": 75.71214499999999,
+            "cuda_stream_ms": 74.57632064819336
+          },
+          "verify": {
+            "calls": 2,
+            "cpu_ms": 230.72324700000001,
+            "cuda_stream_ms": 225.8057632446289
+          },
+          "commit": {
+            "calls": 2,
+            "cpu_ms": 0.7734800000000001,
+            "cuda_stream_ms": 1.0397120135603473
+          },
+          "rollback": {
+            "calls": 1,
+            "cpu_ms": 0.690428,
+            "cuda_stream_ms": 0.0019199999514967203
+          }
+        },
+        "model_hook_counts": {
+          "target": 3,
+          "draft": 3
+        },
+        "adapter_forward_counts": {
+          "target": 3,
+          "draft": 3
+        },
+        "hooks_equal_adapter_forwards": true,
+        "d2h": {
+          "by_stage": {
+            "target_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft": {
+              "calls": 2,
+              "elements": 2,
+              "bytes": 16,
+              "methods": {
+                "item": 2
+              },
+              "elements_per_call": {
+                "1": 2
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "verify": {
+              "calls": 2,
+              "elements": 4,
+              "bytes": 32,
+              "methods": {
+                "tolist": 2
+              },
+              "elements_per_call": {
+                "2": 2
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            }
+          },
+          "speculative_verify_calls": 2,
+          "speculative_verify_readbacks": 2,
+          "direct_verify_calls": 0,
+          "direct_verify_readbacks": 0,
+          "verify_shape_or_count_issue_rounds": [],
+          "draft_shape_or_count_issue_rounds": []
+        },
+        "crops": {
+          "target": {
+            "calls": 1,
+            "length_reduced_to_keep": 1,
+            "unchanged_backing_storage_calls": 1,
+            "tensor_comparisons": 72,
+            "tensor_counts_per_call": {
+              "72": 1
+            },
+            "known_hook_counts": 1,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0.189867,
+            "cpu_call_ms_median": 0.189867,
+            "example": {
+              "round": 1,
+              "before_length": 127,
+              "keep": 125,
+              "after_length": 125,
+              "example_tensor": "0.key_cache",
+              "example_storage_before": [
+                "cuda:0",
+                26486751232,
+                260096
+              ],
+              "example_storage_after": [
+                "cuda:0",
+                26486751232,
+                260096
+              ],
+              "model_calls_during_crop": 0
+            }
+          },
+          "draft": {
+            "calls": 1,
+            "length_reduced_to_keep": 1,
+            "unchanged_backing_storage_calls": 1,
+            "tensor_comparisons": 56,
+            "tensor_counts_per_call": {
+              "56": 1
+            },
+            "known_hook_counts": 1,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0.109878,
+            "cpu_call_ms_median": 0.109878,
+            "example": {
+              "round": 1,
+              "before_length": 126,
+              "keep": 125,
+              "after_length": 125,
+              "example_tensor": "0.key_cache",
+              "example_storage_before": [
+                "cuda:0",
+                26771937280,
+                258048
+              ],
+              "example_storage_after": [
+                "cuda:0",
+                26771937280,
+                258048
+              ],
+              "model_calls_during_crop": 0
+            }
+          }
+        },
+        "first_round": {
+          "target_first": 108036,
+          "draft_first": 34324,
+          "proposed": 2,
+          "accepted": 0,
+          "candidates": [
+            34324,
+            151645
+          ],
+          "verification_input_ids": [
+            34324,
+            151645
+          ],
+          "committed": [
+            108036
+          ],
+          "draft_calls": 1,
+          "verify_calls": 1,
+          "cache_before": {
+            "target": 125,
+            "draft": 125
+          },
+          "cache_after": {
+            "target": 125,
+            "draft": 125
+          },
+          "prefill_rejection": false
+        },
+        "policy": null,
+        "kv_snapshots": [
+          {
+            "point": "after_prefill",
+            "round": 0,
+            "target": {
+              "class": "DynamicCache",
+              "length": 125,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 18432000,
+                  "storage_bytes": 18432000
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 125,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 14336000,
+                  "storage_bytes": 14336000
+                }
+              }
+            }
+          },
+          {
+            "point": "request_end",
+            "round": 2,
+            "target": {
+              "class": "DynamicCache",
+              "length": 127,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 18726912,
+                  "storage_bytes": 18726912
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 126,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 14450688,
+                  "storage_bytes": 14450688
+                }
+              }
+            }
+          }
+        ]
+      },
+      "longer-request": {
+        "file": "results/phase4/timelines/old-longer-request.json",
+        "receipt": "results/phase4/timelines/old-longer-request-receipt.json",
+        "oracle": "results/phase3/oracle/holdout-code-512-fixed.json",
+        "input_id": "holdout-code-512",
+        "mode": "fixed",
+        "input_tokens": 505,
+        "output_tokens": 24,
+        "exact_ids_and_prompt": true,
+        "rounds": 12,
+        "instrumented_request_ms": 3555.207911,
+        "span_totals": {
+          "target_prefill": {
+            "calls": 1,
+            "cpu_ms": 1324.337497,
+            "cuda_stream_ms": 1444.771728515625
+          },
+          "draft_prefill": {
+            "calls": 1,
+            "cpu_ms": 71.951841,
+            "cuda_stream_ms": 78.75897979736328
+          },
+          "draft": {
+            "calls": 12,
+            "cpu_ms": 908.164963,
+            "cuda_stream_ms": 988.5126571655273
+          },
+          "verify": {
+            "calls": 12,
+            "cpu_ms": 1241.345398,
+            "cuda_stream_ms": 1357.5859985351562
+          },
+          "commit": {
+            "calls": 12,
+            "cpu_ms": 4.264081,
+            "cuda_stream_ms": 5.447711998713203
+          },
+          "rollback": {
+            "calls": 5,
+            "cpu_ms": 3.802588,
+            "cuda_stream_ms": 5.395040035247803
+          }
+        },
+        "model_hook_counts": {
+          "target": 13,
+          "draft": 23
+        },
+        "adapter_forward_counts": {
+          "target": 13,
+          "draft": 23
+        },
+        "hooks_equal_adapter_forwards": true,
+        "d2h": {
+          "by_stage": {
+            "target_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft": {
+              "calls": 22,
+              "elements": 22,
+              "bytes": 176,
+              "methods": {
+                "item": 22
+              },
+              "elements_per_call": {
+                "1": 22
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "verify": {
+              "calls": 12,
+              "elements": 34,
+              "bytes": 272,
+              "methods": {
+                "tolist": 12
+              },
+              "elements_per_call": {
+                "2": 2,
+                "3": 10
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            }
+          },
+          "speculative_verify_calls": 12,
+          "speculative_verify_readbacks": 12,
+          "direct_verify_calls": 0,
+          "direct_verify_readbacks": 0,
+          "verify_shape_or_count_issue_rounds": [],
+          "draft_shape_or_count_issue_rounds": []
+        },
+        "crops": {
+          "target": {
+            "calls": 5,
+            "length_reduced_to_keep": 5,
+            "unchanged_backing_storage_calls": 5,
+            "tensor_comparisons": 360,
+            "tensor_counts_per_call": {
+              "72": 5
+            },
+            "known_hook_counts": 5,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 1.0327609999999998,
+            "cpu_call_ms_median": 0.207068,
+            "example": {
+              "round": 1,
+              "before_length": 507,
+              "keep": 505,
+              "after_length": 505,
+              "example_tensor": "0.key_cache",
+              "example_storage_before": [
+                "cuda:0",
+                26752307200,
+                1038336
+              ],
+              "example_storage_after": [
+                "cuda:0",
+                26752307200,
+                1038336
+              ],
+              "model_calls_during_crop": 0
+            }
+          },
+          "draft": {
+            "calls": 5,
+            "length_reduced_to_keep": 5,
+            "unchanged_backing_storage_calls": 5,
+            "tensor_comparisons": 280,
+            "tensor_counts_per_call": {
+              "56": 5
+            },
+            "known_hook_counts": 5,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0.7581260000000001,
+            "cpu_call_ms_median": 0.12162,
+            "example": {
+              "round": 1,
+              "before_length": 506,
+              "keep": 505,
+              "after_length": 505,
+              "example_tensor": "0.key_cache",
+              "example_storage_before": [
+                "cuda:0",
+                26750208000,
+                1036288
+              ],
+              "example_storage_after": [
+                "cuda:0",
+                26750208000,
+                1036288
+              ],
+              "model_calls_during_crop": 0
+            }
+          }
+        },
+        "first_round": {
+          "target_first": 262,
+          "draft_first": 73594,
+          "proposed": 2,
+          "accepted": 0,
+          "candidates": [
+            73594,
+            12669
+          ],
+          "verification_input_ids": [
+            73594,
+            12669
+          ],
+          "committed": [
+            262
+          ],
+          "draft_calls": 1,
+          "verify_calls": 1,
+          "cache_before": {
+            "target": 505,
+            "draft": 505
+          },
+          "cache_after": {
+            "target": 505,
+            "draft": 505
+          },
+          "prefill_rejection": false
+        },
+        "policy": null,
+        "kv_snapshots": [
+          {
+            "point": "after_prefill",
+            "round": 0,
+            "target": {
+              "class": "DynamicCache",
+              "length": 505,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 74465280,
+                  "storage_bytes": 74465280
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 505,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 57917440,
+                  "storage_bytes": 57917440
+                }
+              }
+            }
+          },
+          {
+            "point": "request_end",
+            "round": 12,
+            "target": {
+              "class": "DynamicCache",
+              "length": 529,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 78004224,
+                  "storage_bytes": 78004224
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 528,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 60555264,
+                  "storage_bytes": 60555264
+                }
+              }
+            }
+          }
+        ]
+      },
+      "policy": {
+        "file": "results/phase4/timelines/old-policy.json",
+        "receipt": "results/phase4/timelines/old-policy-receipt.json",
+        "oracle": "results/phase3/oracle/holdout-code-512-fixed.json",
+        "input_id": "holdout-code-512",
+        "mode": "fixed",
+        "input_tokens": 505,
+        "output_tokens": 24,
+        "exact_ids_and_prompt": true,
+        "rounds": 24,
+        "instrumented_request_ms": 4551.573191,
+        "span_totals": {
+          "target_prefill": {
+            "calls": 1,
+            "cpu_ms": 1307.596834,
+            "cuda_stream_ms": 1351.1220703125
+          },
+          "draft_prefill": {
+            "calls": 1,
+            "cpu_ms": 66.806953,
+            "cuda_stream_ms": 69.28034973144531
+          },
+          "draft": {
+            "calls": 2,
+            "cpu_ms": 218.950501,
+            "cuda_stream_ms": 223.46380615234375
+          },
+          "verify": {
+            "calls": 24,
+            "cpu_ms": 2935.01891,
+            "cuda_stream_ms": 2942.661933898926
+          },
+          "commit": {
+            "calls": 24,
+            "cpu_ms": 3.0799460000000005,
+            "cuda_stream_ms": 2.1333759371191263
+          },
+          "rollback": {
+            "calls": 2,
+            "cpu_ms": 2.515923,
+            "cuda_stream_ms": 2.0723520517349243
+          },
+          "policy_decision": {
+            "calls": 2,
+            "cpu_ms": 0.038714,
+            "cuda_stream_ms": null
+          },
+          "policy_switch": {
+            "calls": 1,
+            "cpu_ms": 0.0,
+            "cuda_stream_ms": null
+          }
+        },
+        "model_hook_counts": {
+          "target": 25,
+          "draft": 4
+        },
+        "adapter_forward_counts": {
+          "target": 25,
+          "draft": 4
+        },
+        "hooks_equal_adapter_forwards": true,
+        "d2h": {
+          "by_stage": {
+            "target_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft": {
+              "calls": 3,
+              "elements": 3,
+              "bytes": 24,
+              "methods": {
+                "item": 3
+              },
+              "elements_per_call": {
+                "1": 3
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "verify": {
+              "calls": 24,
+              "elements": 27,
+              "bytes": 216,
+              "methods": {
+                "tolist": 24
+              },
+              "elements_per_call": {
+                "2": 1,
+                "3": 1,
+                "1": 22
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            }
+          },
+          "speculative_verify_calls": 2,
+          "speculative_verify_readbacks": 2,
+          "direct_verify_calls": 22,
+          "direct_verify_readbacks": 22,
+          "verify_shape_or_count_issue_rounds": [],
+          "draft_shape_or_count_issue_rounds": []
+        },
+        "crops": {
+          "target": {
+            "calls": 2,
+            "length_reduced_to_keep": 2,
+            "unchanged_backing_storage_calls": 2,
+            "tensor_comparisons": 144,
+            "tensor_counts_per_call": {
+              "72": 2
+            },
+            "known_hook_counts": 2,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0.676593,
+            "cpu_call_ms_median": 0.3382965,
+            "example": {
+              "round": 1,
+              "before_length": 507,
+              "keep": 505,
+              "after_length": 505,
+              "example_tensor": "0.key_cache",
+              "example_storage_before": [
+                "cuda:0",
+                26752307200,
+                1038336
+              ],
+              "example_storage_after": [
+                "cuda:0",
+                26752307200,
+                1038336
+              ],
+              "model_calls_during_crop": 0
+            }
+          },
+          "draft": {
+            "calls": 2,
+            "length_reduced_to_keep": 2,
+            "unchanged_backing_storage_calls": 2,
+            "tensor_comparisons": 112,
+            "tensor_counts_per_call": {
+              "56": 2
+            },
+            "known_hook_counts": 2,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0.522597,
+            "cpu_call_ms_median": 0.2612985,
+            "example": {
+              "round": 1,
+              "before_length": 506,
+              "keep": 505,
+              "after_length": 505,
+              "example_tensor": "0.key_cache",
+              "example_storage_before": [
+                "cuda:0",
+                26750208000,
+                1036288
+              ],
+              "example_storage_after": [
+                "cuda:0",
+                26750208000,
+                1036288
+              ],
+              "model_calls_during_crop": 0
+            }
+          }
+        },
+        "first_round": {
+          "target_first": 262,
+          "draft_first": 73594,
+          "proposed": 2,
+          "accepted": 0,
+          "candidates": [
+            73594,
+            12669
+          ],
+          "verification_input_ids": [
+            73594,
+            12669
+          ],
+          "committed": [
+            262
+          ],
+          "draft_calls": 1,
+          "verify_calls": 1,
+          "cache_before": {
+            "target": 505,
+            "draft": 505
+          },
+          "cache_after": {
+            "target": 505,
+            "draft": 505
+          },
+          "prefill_rejection": false
+        },
+        "policy": {
+          "transitions": [
+            {
+              "round": 3,
+              "from_k": 2,
+              "to_k": 0
+            }
+          ],
+          "direct_rounds": 22,
+          "all_remaining_k_zero": true,
+          "switch_pending": 421,
+          "deferred_draft_ids_at_switch": [
+            421
+          ],
+          "switch_cache_before": {
+            "target": 506,
+            "draft": 506
+          },
+          "switch_cache_after": {
+            "target": 507,
+            "draft": null
+          },
+          "end_cache_after": {
+            "target": 528,
+            "draft": null
+          },
+          "draft_forwards": 0,
+          "draft_d2h": 0,
+          "prefill_calls": 0,
+          "target_forward_calls": 22,
+          "non_pending_or_recomputed_target_rounds": [],
+          "draft_weight_device_at_transition": "cuda:0"
+        },
+        "kv_snapshots": [
+          {
+            "point": "after_prefill",
+            "round": 0,
+            "target": {
+              "class": "DynamicCache",
+              "length": 505,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 74465280,
+                  "storage_bytes": 74465280
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 505,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 57917440,
+                  "storage_bytes": 57917440
+                }
+              }
+            }
+          },
+          {
+            "point": "before_direct",
+            "round": 3,
+            "target": {
+              "class": "DynamicCache",
+              "length": 506,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 74612736,
+                  "storage_bytes": 74907648
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 506,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 58032128,
+                  "storage_bytes": 58146816
+                }
+              }
+            }
+          },
+          {
+            "point": "request_end",
+            "round": 24,
+            "target": {
+              "class": "DynamicCache",
+              "length": 528,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 77856768,
+                  "storage_bytes": 77856768
+                }
+              }
+            },
+            "draft": null
+          }
+        ]
+      }
+    },
+    "new": {
+      "faster": {
+        "file": "results/phase4/timelines/new-faster.json",
+        "receipt": "results/phase4/timelines/new-faster-receipt.json",
+        "oracle": "results/phase3/oracle/holdout-code-128-fixed.json",
+        "input_id": "holdout-code-128",
+        "mode": "fixed",
+        "input_tokens": 128,
+        "output_tokens": 24,
+        "exact_ids_and_prompt": true,
+        "rounds": 9,
+        "instrumented_request_ms": 1869.371023,
+        "span_totals": {
+          "target_prefill": {
+            "calls": 1,
+            "cpu_ms": 293.291887,
+            "cuda_stream_ms": 270.83221435546875
+          },
+          "draft_prefill": {
+            "calls": 1,
+            "cpu_ms": 31.519425,
+            "cuda_stream_ms": 29.102399826049805
+          },
+          "draft": {
+            "calls": 9,
+            "cpu_ms": 680.35902,
+            "cuda_stream_ms": 627.5638084411621
+          },
+          "verify": {
+            "calls": 9,
+            "cpu_ms": 859.158413,
+            "cuda_stream_ms": 795.4884872436523
+          },
+          "commit": {
+            "calls": 9,
+            "cpu_ms": 0.9792660000000001,
+            "cuda_stream_ms": 0.8863360012182966
+          },
+          "rollback": {
+            "calls": 2,
+            "cpu_ms": 0.7456579999999999,
+            "cuda_stream_ms": 0.7550079822540283
+          }
+        },
+        "model_hook_counts": {
+          "target": 10,
+          "draft": 18
+        },
+        "adapter_forward_counts": {
+          "target": 10,
+          "draft": 18
+        },
+        "hooks_equal_adapter_forwards": true,
+        "d2h": {
+          "by_stage": {
+            "target_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft": {
+              "calls": 17,
+              "elements": 17,
+              "bytes": 136,
+              "methods": {
+                "item": 17
+              },
+              "elements_per_call": {
+                "1": 17
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "verify": {
+              "calls": 9,
+              "elements": 26,
+              "bytes": 208,
+              "methods": {
+                "tolist": 9
+              },
+              "elements_per_call": {
+                "2": 1,
+                "3": 8
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            }
+          },
+          "speculative_verify_calls": 9,
+          "speculative_verify_readbacks": 9,
+          "direct_verify_calls": 0,
+          "direct_verify_readbacks": 0,
+          "verify_shape_or_count_issue_rounds": [],
+          "draft_shape_or_count_issue_rounds": []
+        },
+        "crops": {
+          "target": {
+            "calls": 2,
+            "length_reduced_to_keep": 2,
+            "unchanged_backing_storage_calls": 2,
+            "tensor_comparisons": 144,
+            "tensor_counts_per_call": {
+              "72": 2
+            },
+            "known_hook_counts": 2,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0.31997600000000004,
+            "cpu_call_ms_median": 0.15998800000000002,
+            "example": {
+              "round": 1,
+              "before_length": 130,
+              "keep": 129,
+              "after_length": 129,
+              "example_tensor": "0.key_cache",
+              "example_storage_before": [
+                "cuda:0",
+                29304031232,
+                266240
+              ],
+              "example_storage_after": [
+                "cuda:0",
+                29304031232,
+                266240
+              ],
+              "model_calls_during_crop": 0
+            }
+          },
+          "draft": {
+            "calls": 0,
+            "length_reduced_to_keep": 0,
+            "unchanged_backing_storage_calls": 0,
+            "tensor_comparisons": 0,
+            "tensor_counts_per_call": {},
+            "known_hook_counts": 0,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0,
+            "cpu_call_ms_median": null,
+            "example": null
+          }
+        },
+        "first_round": {
+          "target_first": 8420,
+          "draft_first": 8420,
+          "proposed": 2,
+          "accepted": 1,
+          "candidates": [
+            8420,
+            374
+          ],
+          "verification_input_ids": [
+            8420,
+            374
+          ],
+          "committed": [
+            8420,
+            594
+          ],
+          "draft_calls": 1,
+          "verify_calls": 1,
+          "cache_before": {
+            "target": 128,
+            "draft": 128
+          },
+          "cache_after": {
+            "target": 129,
+            "draft": 129
+          },
+          "prefill_rejection": false
+        },
+        "policy": null,
+        "kv_snapshots": [
+          {
+            "point": "after_prefill",
+            "round": 0,
+            "target": {
+              "class": "DynamicCache",
+              "length": 128,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 18874368,
+                  "storage_bytes": 18874368
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 128,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 14680064,
+                  "storage_bytes": 14680064
+                }
+              }
+            }
+          },
+          {
+            "point": "request_end",
+            "round": 9,
+            "target": {
+              "class": "DynamicCache",
+              "length": 152,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 22413312,
+                  "storage_bytes": 22413312
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 151,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 17317888,
+                  "storage_bytes": 17317888
+                }
+              }
+            }
+          }
+        ]
+      },
+      "similar": {
+        "file": "results/phase4/timelines/new-similar.json",
+        "receipt": "results/phase4/timelines/new-similar-receipt.json",
+        "oracle": "results/phase3/oracle/holdout-qa-512-fixed.json",
+        "input_id": "holdout-qa-512",
+        "mode": "fixed",
+        "input_tokens": 507,
+        "output_tokens": 24,
+        "exact_ids_and_prompt": true,
+        "rounds": 12,
+        "instrumented_request_ms": 3891.585115,
+        "span_totals": {
+          "target_prefill": {
+            "calls": 1,
+            "cpu_ms": 1432.334185,
+            "cuda_stream_ms": 1322.2916259765625
+          },
+          "draft_prefill": {
+            "calls": 1,
+            "cpu_ms": 83.37048,
+            "cuda_stream_ms": 77.82669067382812
+          },
+          "draft": {
+            "calls": 12,
+            "cpu_ms": 952.362753,
+            "cuda_stream_ms": 876.5520095825195
+          },
+          "verify": {
+            "calls": 12,
+            "cpu_ms": 1412.881747,
+            "cuda_stream_ms": 1304.9150390625
+          },
+          "commit": {
+            "calls": 12,
+            "cpu_ms": 5.037752,
+            "cuda_stream_ms": 4.9587520400527865
+          },
+          "rollback": {
+            "calls": 8,
+            "cpu_ms": 4.415989,
+            "cuda_stream_ms": 3.790111987153068
+          }
+        },
+        "model_hook_counts": {
+          "target": 13,
+          "draft": 23
+        },
+        "adapter_forward_counts": {
+          "target": 13,
+          "draft": 23
+        },
+        "hooks_equal_adapter_forwards": true,
+        "d2h": {
+          "by_stage": {
+            "target_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft": {
+              "calls": 22,
+              "elements": 22,
+              "bytes": 176,
+              "methods": {
+                "item": 22
+              },
+              "elements_per_call": {
+                "1": 22
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "verify": {
+              "calls": 12,
+              "elements": 34,
+              "bytes": 272,
+              "methods": {
+                "tolist": 12
+              },
+              "elements_per_call": {
+                "2": 2,
+                "3": 10
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            }
+          },
+          "speculative_verify_calls": 12,
+          "speculative_verify_readbacks": 12,
+          "direct_verify_calls": 0,
+          "direct_verify_readbacks": 0,
+          "verify_shape_or_count_issue_rounds": [],
+          "draft_shape_or_count_issue_rounds": []
+        },
+        "crops": {
+          "target": {
+            "calls": 8,
+            "length_reduced_to_keep": 8,
+            "unchanged_backing_storage_calls": 8,
+            "tensor_comparisons": 576,
+            "tensor_counts_per_call": {
+              "72": 8
+            },
+            "known_hook_counts": 8,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 1.8882550000000002,
+            "cpu_call_ms_median": 0.19729950000000002,
+            "example": {
+              "round": 1,
+              "before_length": 509,
+              "keep": 508,
+              "after_length": 508,
+              "example_tensor": "0.key_cache",
+              "example_storage_before": [
+                "cuda:0",
+                29264699392,
+                1042432
+              ],
+              "example_storage_after": [
+                "cuda:0",
+                29264699392,
+                1042432
+              ],
+              "model_calls_during_crop": 0
+            }
+          },
+          "draft": {
+            "calls": 2,
+            "length_reduced_to_keep": 2,
+            "unchanged_backing_storage_calls": 2,
+            "tensor_comparisons": 112,
+            "tensor_counts_per_call": {
+              "56": 2
+            },
+            "known_hook_counts": 2,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0.229387,
+            "cpu_call_ms_median": 0.1146935,
+            "example": {
+              "round": 3,
+              "before_length": 512,
+              "keep": 511,
+              "after_length": 511,
+              "example_tensor": "0.key_cache",
+              "example_storage_before": [
+                "cuda:0",
+                29396826112,
+                1048576
+              ],
+              "example_storage_after": [
+                "cuda:0",
+                29396826112,
+                1048576
+              ],
+              "model_calls_during_crop": 0
+            }
+          }
+        },
+        "first_round": {
+          "target_first": 100345,
+          "draft_first": 100345,
+          "proposed": 2,
+          "accepted": 1,
+          "candidates": [
+            100345,
+            106367
+          ],
+          "verification_input_ids": [
+            100345,
+            106367
+          ],
+          "committed": [
+            100345,
+            56568
+          ],
+          "draft_calls": 1,
+          "verify_calls": 1,
+          "cache_before": {
+            "target": 507,
+            "draft": 507
+          },
+          "cache_after": {
+            "target": 508,
+            "draft": 508
+          },
+          "prefill_rejection": false
+        },
+        "policy": null,
+        "kv_snapshots": [
+          {
+            "point": "after_prefill",
+            "round": 0,
+            "target": {
+              "class": "DynamicCache",
+              "length": 507,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 74760192,
+                  "storage_bytes": 74760192
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 507,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 58146816,
+                  "storage_bytes": 58146816
+                }
+              }
+            }
+          },
+          {
+            "point": "request_end",
+            "round": 12,
+            "target": {
+              "class": "DynamicCache",
+              "length": 531,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 78299136,
+                  "storage_bytes": 78299136
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 530,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 60784640,
+                  "storage_bytes": 60784640
+                }
+              }
+            }
+          }
+        ]
+      },
+      "slower": {
+        "file": "results/phase4/timelines/new-slower.json",
+        "receipt": "results/phase4/timelines/new-slower-receipt.json",
+        "oracle": "results/phase3/oracle/holdout-qa-128-natural.json",
+        "input_id": "holdout-qa-128",
+        "mode": "natural",
+        "input_tokens": 125,
+        "output_tokens": 2,
+        "exact_ids_and_prompt": true,
+        "rounds": 2,
+        "instrumented_request_ms": 622.350165,
+        "span_totals": {
+          "target_prefill": {
+            "calls": 1,
+            "cpu_ms": 296.789182,
+            "cuda_stream_ms": 274.0813903808594
+          },
+          "draft_prefill": {
+            "calls": 1,
+            "cpu_ms": 80.130378,
+            "cuda_stream_ms": 74.07433319091797
+          },
+          "commit": {
+            "calls": 2,
+            "cpu_ms": 0.06522800000000001,
+            "cuda_stream_ms": 0.04777599824592471
+          },
+          "draft": {
+            "calls": 1,
+            "cpu_ms": 64.785281,
+            "cuda_stream_ms": 59.36975860595703
+          },
+          "verify": {
+            "calls": 1,
+            "cpu_ms": 176.893098,
+            "cuda_stream_ms": 163.50863647460938
+          }
+        },
+        "model_hook_counts": {
+          "target": 2,
+          "draft": 2
+        },
+        "adapter_forward_counts": {
+          "target": 2,
+          "draft": 2
+        },
+        "hooks_equal_adapter_forwards": true,
+        "d2h": {
+          "by_stage": {
+            "target_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "verify": {
+              "calls": 1,
+              "elements": 2,
+              "bytes": 16,
+              "methods": {
+                "tolist": 1
+              },
+              "elements_per_call": {
+                "2": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            }
+          },
+          "speculative_verify_calls": 1,
+          "speculative_verify_readbacks": 1,
+          "direct_verify_calls": 0,
+          "direct_verify_readbacks": 0,
+          "verify_shape_or_count_issue_rounds": [],
+          "draft_shape_or_count_issue_rounds": []
+        },
+        "crops": {
+          "target": {
+            "calls": 0,
+            "length_reduced_to_keep": 0,
+            "unchanged_backing_storage_calls": 0,
+            "tensor_comparisons": 0,
+            "tensor_counts_per_call": {},
+            "known_hook_counts": 0,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0,
+            "cpu_call_ms_median": null,
+            "example": null
+          },
+          "draft": {
+            "calls": 0,
+            "length_reduced_to_keep": 0,
+            "unchanged_backing_storage_calls": 0,
+            "tensor_comparisons": 0,
+            "tensor_counts_per_call": {},
+            "known_hook_counts": 0,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0,
+            "cpu_call_ms_median": null,
+            "example": null
+          }
+        },
+        "first_round": {
+          "target_first": 108036,
+          "draft_first": 34324,
+          "proposed": 1,
+          "accepted": 0,
+          "candidates": [
+            34324
+          ],
+          "verification_input_ids": [],
+          "committed": [
+            108036
+          ],
+          "draft_calls": 0,
+          "verify_calls": 0,
+          "cache_before": {
+            "target": 125,
+            "draft": 125
+          },
+          "cache_after": {
+            "target": 125,
+            "draft": 125
+          },
+          "prefill_rejection": true
+        },
+        "policy": null,
+        "kv_snapshots": [
+          {
+            "point": "after_prefill",
+            "round": 0,
+            "target": {
+              "class": "DynamicCache",
+              "length": 125,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 18432000,
+                  "storage_bytes": 18432000
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 125,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 14336000,
+                  "storage_bytes": 14336000
+                }
+              }
+            }
+          },
+          {
+            "point": "request_end",
+            "round": 2,
+            "target": {
+              "class": "DynamicCache",
+              "length": 127,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 18726912,
+                  "storage_bytes": 18726912
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 126,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 14450688,
+                  "storage_bytes": 14450688
+                }
+              }
+            }
+          }
+        ]
+      },
+      "longer-request": {
+        "file": "results/phase4/timelines/new-longer-request.json",
+        "receipt": "results/phase4/timelines/new-longer-request-receipt.json",
+        "oracle": "results/phase3/oracle/holdout-code-512-fixed.json",
+        "input_id": "holdout-code-512",
+        "mode": "fixed",
+        "input_tokens": 505,
+        "output_tokens": 24,
+        "exact_ids_and_prompt": true,
+        "rounds": 12,
+        "instrumented_request_ms": 3398.845211,
+        "span_totals": {
+          "target_prefill": {
+            "calls": 1,
+            "cpu_ms": 1334.297672,
+            "cuda_stream_ms": 1231.8079833984375
+          },
+          "draft_prefill": {
+            "calls": 1,
+            "cpu_ms": 71.562792,
+            "cuda_stream_ms": 66.12332916259766
+          },
+          "commit": {
+            "calls": 12,
+            "cpu_ms": 3.4383220000000003,
+            "cuda_stream_ms": 4.2337919836863875
+          },
+          "draft": {
+            "calls": 11,
+            "cpu_ms": 952.960249,
+            "cuda_stream_ms": 875.7150421142578
+          },
+          "verify": {
+            "calls": 11,
+            "cpu_ms": 1030.2972570000002,
+            "cuda_stream_ms": 954.4854431152344
+          },
+          "rollback": {
+            "calls": 4,
+            "cpu_ms": 2.9652760000000002,
+            "cuda_stream_ms": 3.987712004338391
+          }
+        },
+        "model_hook_counts": {
+          "target": 12,
+          "draft": 22
+        },
+        "adapter_forward_counts": {
+          "target": 12,
+          "draft": 22
+        },
+        "hooks_equal_adapter_forwards": true,
+        "d2h": {
+          "by_stage": {
+            "target_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft": {
+              "calls": 21,
+              "elements": 21,
+              "bytes": 168,
+              "methods": {
+                "item": 21
+              },
+              "elements_per_call": {
+                "1": 21
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "verify": {
+              "calls": 11,
+              "elements": 32,
+              "bytes": 256,
+              "methods": {
+                "tolist": 11
+              },
+              "elements_per_call": {
+                "3": 10,
+                "2": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            }
+          },
+          "speculative_verify_calls": 11,
+          "speculative_verify_readbacks": 11,
+          "direct_verify_calls": 0,
+          "direct_verify_readbacks": 0,
+          "verify_shape_or_count_issue_rounds": [],
+          "draft_shape_or_count_issue_rounds": []
+        },
+        "crops": {
+          "target": {
+            "calls": 4,
+            "length_reduced_to_keep": 4,
+            "unchanged_backing_storage_calls": 4,
+            "tensor_comparisons": 288,
+            "tensor_counts_per_call": {
+              "72": 4
+            },
+            "known_hook_counts": 4,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0.879672,
+            "cpu_call_ms_median": 0.2218815,
+            "example": {
+              "round": 2,
+              "before_length": 508,
+              "keep": 506,
+              "after_length": 506,
+              "example_tensor": "0.key_cache",
+              "example_storage_before": [
+                "cuda:0",
+                29354874880,
+                1040384
+              ],
+              "example_storage_after": [
+                "cuda:0",
+                29354874880,
+                1040384
+              ],
+              "model_calls_during_crop": 0
+            }
+          },
+          "draft": {
+            "calls": 4,
+            "length_reduced_to_keep": 4,
+            "unchanged_backing_storage_calls": 4,
+            "tensor_comparisons": 224,
+            "tensor_counts_per_call": {
+              "56": 4
+            },
+            "known_hook_counts": 4,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0.5368759999999999,
+            "cpu_call_ms_median": 0.13469599999999998,
+            "example": {
+              "round": 2,
+              "before_length": 507,
+              "keep": 506,
+              "after_length": 506,
+              "example_tensor": "0.key_cache",
+              "example_storage_before": [
+                "cuda:0",
+                29264695296,
+                1038336
+              ],
+              "example_storage_after": [
+                "cuda:0",
+                29264695296,
+                1038336
+              ],
+              "model_calls_during_crop": 0
+            }
+          }
+        },
+        "first_round": {
+          "target_first": 262,
+          "draft_first": 73594,
+          "proposed": 1,
+          "accepted": 0,
+          "candidates": [
+            73594
+          ],
+          "verification_input_ids": [],
+          "committed": [
+            262
+          ],
+          "draft_calls": 0,
+          "verify_calls": 0,
+          "cache_before": {
+            "target": 505,
+            "draft": 505
+          },
+          "cache_after": {
+            "target": 505,
+            "draft": 505
+          },
+          "prefill_rejection": true
+        },
+        "policy": null,
+        "kv_snapshots": [
+          {
+            "point": "after_prefill",
+            "round": 0,
+            "target": {
+              "class": "DynamicCache",
+              "length": 505,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 74465280,
+                  "storage_bytes": 74465280
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 505,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 57917440,
+                  "storage_bytes": 57917440
+                }
+              }
+            }
+          },
+          {
+            "point": "request_end",
+            "round": 12,
+            "target": {
+              "class": "DynamicCache",
+              "length": 529,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 78004224,
+                  "storage_bytes": 78004224
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 528,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 60555264,
+                  "storage_bytes": 60555264
+                }
+              }
+            }
+          }
+        ]
+      },
+      "policy": {
+        "file": "results/phase4/timelines/new-policy.json",
+        "receipt": "results/phase4/timelines/new-policy-receipt.json",
+        "oracle": "results/phase3/oracle/holdout-code-512-fixed.json",
+        "input_id": "holdout-code-512",
+        "mode": "fixed",
+        "input_tokens": 505,
+        "output_tokens": 24,
+        "exact_ids_and_prompt": true,
+        "rounds": 24,
+        "instrumented_request_ms": 4644.818135,
+        "span_totals": {
+          "target_prefill": {
+            "calls": 1,
+            "cpu_ms": 1519.775088,
+            "cuda_stream_ms": 1403.7528076171875
+          },
+          "draft_prefill": {
+            "calls": 1,
+            "cpu_ms": 88.690894,
+            "cuda_stream_ms": 81.41574096679688
+          },
+          "draft": {
+            "calls": 2,
+            "cpu_ms": 176.332638,
+            "cuda_stream_ms": 162.21490859985352
+          },
+          "verify": {
+            "calls": 24,
+            "cpu_ms": 2842.642098,
+            "cuda_stream_ms": 2629.282295227051
+          },
+          "commit": {
+            "calls": 24,
+            "cpu_ms": 2.0609679999999995,
+            "cuda_stream_ms": 1.431680043344386
+          },
+          "rollback": {
+            "calls": 2,
+            "cpu_ms": 1.6717270000000002,
+            "cuda_stream_ms": 0.2908159886719659
+          },
+          "policy_decision": {
+            "calls": 2,
+            "cpu_ms": 0.032521,
+            "cuda_stream_ms": null
+          },
+          "policy_switch": {
+            "calls": 1,
+            "cpu_ms": 0.0,
+            "cuda_stream_ms": null
+          }
+        },
+        "model_hook_counts": {
+          "target": 25,
+          "draft": 4
+        },
+        "adapter_forward_counts": {
+          "target": 25,
+          "draft": 4
+        },
+        "hooks_equal_adapter_forwards": true,
+        "d2h": {
+          "by_stage": {
+            "target_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft_prefill": {
+              "calls": 1,
+              "elements": 1,
+              "bytes": 8,
+              "methods": {
+                "item": 1
+              },
+              "elements_per_call": {
+                "1": 1
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "draft": {
+              "calls": 3,
+              "elements": 3,
+              "bytes": 24,
+              "methods": {
+                "item": 3
+              },
+              "elements_per_call": {
+                "1": 3
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            },
+            "verify": {
+              "calls": 24,
+              "elements": 27,
+              "bytes": 216,
+              "methods": {
+                "tolist": 24
+              },
+              "elements_per_call": {
+                "2": 1,
+                "3": 1,
+                "1": 22
+              },
+              "devices": [
+                "cuda:0"
+              ]
+            }
+          },
+          "speculative_verify_calls": 2,
+          "speculative_verify_readbacks": 2,
+          "direct_verify_calls": 22,
+          "direct_verify_readbacks": 22,
+          "verify_shape_or_count_issue_rounds": [],
+          "draft_shape_or_count_issue_rounds": []
+        },
+        "crops": {
+          "target": {
+            "calls": 2,
+            "length_reduced_to_keep": 2,
+            "unchanged_backing_storage_calls": 2,
+            "tensor_comparisons": 144,
+            "tensor_counts_per_call": {
+              "72": 2
+            },
+            "known_hook_counts": 2,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0.479158,
+            "cpu_call_ms_median": 0.239579,
+            "example": {
+              "round": 1,
+              "before_length": 507,
+              "keep": 505,
+              "after_length": 505,
+              "example_tensor": "0.key_cache",
+              "example_storage_before": [
+                "cuda:0",
+                29264695296,
+                1038336
+              ],
+              "example_storage_after": [
+                "cuda:0",
+                29264695296,
+                1038336
+              ],
+              "model_calls_during_crop": 0
+            }
+          },
+          "draft": {
+            "calls": 2,
+            "length_reduced_to_keep": 2,
+            "unchanged_backing_storage_calls": 2,
+            "tensor_comparisons": 112,
+            "tensor_counts_per_call": {
+              "56": 2
+            },
+            "known_hook_counts": 2,
+            "model_calls_inside": 0,
+            "cpu_call_ms_sum": 0.309628,
+            "cpu_call_ms_median": 0.154814,
+            "example": {
+              "round": 1,
+              "before_length": 506,
+              "keep": 505,
+              "after_length": 505,
+              "example_tensor": "0.key_cache",
+              "example_storage_before": [
+                "cuda:0",
+                29262596096,
+                1036288
+              ],
+              "example_storage_after": [
+                "cuda:0",
+                29262596096,
+                1036288
+              ],
+              "model_calls_during_crop": 0
+            }
+          }
+        },
+        "first_round": {
+          "target_first": 262,
+          "draft_first": 73594,
+          "proposed": 2,
+          "accepted": 0,
+          "candidates": [
+            73594,
+            12669
+          ],
+          "verification_input_ids": [
+            73594,
+            12669
+          ],
+          "committed": [
+            262
+          ],
+          "draft_calls": 1,
+          "verify_calls": 1,
+          "cache_before": {
+            "target": 505,
+            "draft": 505
+          },
+          "cache_after": {
+            "target": 505,
+            "draft": 505
+          },
+          "prefill_rejection": false
+        },
+        "policy": {
+          "transitions": [
+            {
+              "round": 3,
+              "from_k": 2,
+              "to_k": 0
+            }
+          ],
+          "direct_rounds": 22,
+          "all_remaining_k_zero": true,
+          "switch_pending": 421,
+          "deferred_draft_ids_at_switch": [
+            421
+          ],
+          "switch_cache_before": {
+            "target": 506,
+            "draft": 506
+          },
+          "switch_cache_after": {
+            "target": 507,
+            "draft": null
+          },
+          "end_cache_after": {
+            "target": 528,
+            "draft": null
+          },
+          "draft_forwards": 0,
+          "draft_d2h": 0,
+          "prefill_calls": 0,
+          "target_forward_calls": 22,
+          "non_pending_or_recomputed_target_rounds": [],
+          "draft_weight_device_at_transition": "cuda:0"
+        },
+        "kv_snapshots": [
+          {
+            "point": "after_prefill",
+            "round": 0,
+            "target": {
+              "class": "DynamicCache",
+              "length": 505,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 74465280,
+                  "storage_bytes": 74465280
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 505,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 57917440,
+                  "storage_bytes": 57917440
+                }
+              }
+            }
+          },
+          {
+            "point": "before_direct",
+            "round": 3,
+            "target": {
+              "class": "DynamicCache",
+              "length": 506,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 74612736,
+                  "storage_bytes": 74907648
+                }
+              }
+            },
+            "draft": {
+              "class": "DynamicCache",
+              "length": 506,
+              "by_device_dtype": {
+                "cuda:0/torch.bfloat16": {
+                  "tensors": 56,
+                  "logical_bytes": 58032128,
+                  "storage_bytes": 58146816
+                }
+              }
+            }
+          },
+          {
+            "point": "request_end",
+            "round": 24,
+            "target": {
+              "class": "DynamicCache",
+              "length": 528,
+              "by_device_dtype": {
+                "cuda:0/torch.float16": {
+                  "tensors": 72,
+                  "logical_bytes": 77856768,
+                  "storage_bytes": 77856768
+                }
+              }
+            },
+            "draft": null
+          }
+        ]
+      }
+    }
+  },
+  "first_round": {
+    "faster": {
+      "wall": {
+        "target": {
+          "attempts": 3,
+          "valid_repeats": [
+            1,
+            2,
+            3
+          ],
+          "request_ms": [
+            1965.8469640000008,
+            2080.354086,
+            1924.8152169999885
+          ],
+          "mean_request_ms": 1990.338755666663,
+          "pooled_tps": 12.058248844157793
+        },
+        "old": {
+          "attempts": 3,
+          "valid_repeats": [
+            1,
+            2,
+            3
+          ],
+          "request_ms": [
+            1718.9772360000006,
+            1575.6680880000004,
+            1999.1846129999972
+          ],
+          "mean_request_ms": 1764.6099789999994,
+          "pooled_tps": 13.60073913534182
+        }
+      },
+      "first_round_events": {
+        "old": {
+          "attempts": 3,
+          "samples": [
+            {
+              "repeat": 1,
+              "draft_ms": 27.483360290527344,
+              "verify_ms": 70.97440338134766,
+              "sum_ms": 98.457763671875,
+              "draft_calls": 1,
+              "verify_calls": 1
+            },
+            {
+              "repeat": 2,
+              "draft_ms": 25.24985694885254,
+              "verify_ms": 81.65408325195312,
+              "sum_ms": 106.90394020080566,
+              "draft_calls": 1,
+              "verify_calls": 1
+            },
+            {
+              "repeat": 3,
+              "draft_ms": 37.0428466796875,
+              "verify_ms": 57.96144104003906,
+              "sum_ms": 95.00428771972656,
+              "draft_calls": 1,
+              "verify_calls": 1
+            }
+          ],
+          "median_first_draft_plus_verify_ms": 98.457763671875,
+          "same_variant_unprofiled_mean_request_ms": 1764.6099789999994,
+          "fraction_of_same_variant_unprofiled_request": 0.05579576498126277
+        },
+        "new": {
+          "attempts": 3,
+          "samples": [
+            {
+              "repeat": 1,
+              "draft_ms": 30.181119918823242,
+              "verify_ms": 77.44297790527344,
+              "sum_ms": 107.62409782409668,
+              "draft_calls": 1,
+              "verify_calls": 1
+            },
+            {
+              "repeat": 2,
+              "draft_ms": 32.23660659790039,
+              "verify_ms": 68.49929809570312,
+              "sum_ms": 100.73590469360352,
+              "draft_calls": 1,
+              "verify_calls": 1
+            },
+            {
+              "repeat": 3,
+              "draft_ms": 30.810495376586914,
+              "verify_ms": 74.72825622558594,
+              "sum_ms": 105.53875160217285,
+              "draft_calls": 1,
+              "verify_calls": 1
+            }
+          ],
+          "median_first_draft_plus_verify_ms": 105.53875160217285,
+          "same_variant_unprofiled_mean_request_ms": null,
+          "fraction_of_same_variant_unprofiled_request": null
+        }
+      },
+      "discovery_paired_repeats": [
+        1,
+        2,
+        3
+      ],
+      "discovery_old_over_target_tps_ratio": 1.1279199252826302
+    },
+    "similar": {
+      "wall": {
+        "old": {
+          "attempts": 3,
+          "valid_repeats": [
+            1,
+            2,
+            3
+          ],
+          "request_ms": [
+            2659.252355000007,
+            2276.96897700001,
+            2454.259004999997
+          ],
+          "mean_request_ms": 2463.4934456666715,
+          "pooled_tps": 9.74226257521262
+        },
+        "target": {
+          "attempts": 3,
+          "valid_repeats": [
+            1,
+            2,
+            3
+          ],
+          "request_ms": [
+            2493.0139920000015,
+            2550.3383329999992,
+            2240.6460250000036
+          ],
+          "mean_request_ms": 2427.9994500000016,
+          "pooled_tps": 9.884680987057054
+        }
+      },
+      "first_round_events": {
+        "old": {
+          "attempts": 3,
+          "samples": [
+            {
+              "repeat": 1,
+              "draft_ms": 30.086463928222656,
+              "verify_ms": 63.49039840698242,
+              "sum_ms": 93.57686233520508,
+              "draft_calls": 1,
+              "verify_calls": 1
+            },
+            {
+              "repeat": 2,
+              "draft_ms": 32.014305114746094,
+              "verify_ms": 69.69145965576172,
+              "sum_ms": 101.70576477050781,
+              "draft_calls": 1,
+              "verify_calls": 1
+            },
+            {
+              "repeat": 3,
+              "draft_ms": 31.64735984802246,
+              "verify_ms": 77.8552017211914,
+              "sum_ms": 109.50256156921387,
+              "draft_calls": 1,
+              "verify_calls": 1
+            }
+          ],
+          "median_first_draft_plus_verify_ms": 101.70576477050781,
+          "same_variant_unprofiled_mean_request_ms": 2463.4934456666715,
+          "fraction_of_same_variant_unprofiled_request": 0.04128517774196235
+        },
+        "new": {
+          "attempts": 3,
+          "samples": [
+            {
+              "repeat": 1,
+              "draft_ms": 33.51030349731445,
+              "verify_ms": 76.39513397216797,
+              "sum_ms": 109.90543746948242,
+              "draft_calls": 1,
+              "verify_calls": 1
+            },
+            {
+              "repeat": 2,
+              "draft_ms": 60.593345642089844,
+              "verify_ms": 104.07977294921875,
+              "sum_ms": 164.6731185913086,
+              "draft_calls": 1,
+              "verify_calls": 1
+            },
+            {
+              "repeat": 3,
+              "draft_ms": 35.69385528564453,
+              "verify_ms": 83.32025909423828,
+              "sum_ms": 119.01411437988281,
+              "draft_calls": 1,
+              "verify_calls": 1
+            }
+          ],
+          "median_first_draft_plus_verify_ms": 119.01411437988281,
+          "same_variant_unprofiled_mean_request_ms": null,
+          "fraction_of_same_variant_unprofiled_request": null
+        }
+      },
+      "discovery_paired_repeats": [
+        1,
+        2,
+        3
+      ],
+      "discovery_old_over_target_tps_ratio": 0.9855920072654935
+    },
+    "slower": {
+      "wall": {
+        "target": {
+          "attempts": 3,
+          "valid_repeats": [
+            1,
+            2,
+            3
+          ],
+          "request_ms": [
+            241.2277109999934,
+            263.9239079999953,
+            258.89335099999755
+          ],
+          "mean_request_ms": 254.6816566666621,
+          "pooled_tps": 7.852940907392019
+        },
+        "old": {
+          "attempts": 3,
+          "valid_repeats": [
+            1,
+            2,
+            3
+          ],
+          "request_ms": [
+            421.4517230000041,
+            378.71714999999995,
+            363.1305119999979
+          ],
+          "mean_request_ms": 387.76646166666734,
+          "pooled_tps": 5.157743636217937
+        }
+      },
+      "first_round_events": {
+        "old": {
+          "attempts": 3,
+          "samples": [
+            {
+              "repeat": 1,
+              "draft_ms": 26.818143844604492,
+              "verify_ms": 63.9892463684082,
+              "sum_ms": 90.8073902130127,
+              "draft_calls": 1,
+              "verify_calls": 1
+            },
+            {
+              "repeat": 2,
+              "draft_ms": 30.44976043701172,
+              "verify_ms": 63.43699264526367,
+              "sum_ms": 93.88675308227539,
+              "draft_calls": 1,
+              "verify_calls": 1
+            },
+            {
+              "repeat": 3,
+              "draft_ms": 37.19398498535156,
+              "verify_ms": 73.36029052734375,
+              "sum_ms": 110.55427551269531,
+              "draft_calls": 1,
+              "verify_calls": 1
+            }
+          ],
+          "median_first_draft_plus_verify_ms": 93.88675308227539,
+          "same_variant_unprofiled_mean_request_ms": 387.76646166666734,
+          "fraction_of_same_variant_unprofiled_request": 0.24212190161763533
+        },
+        "new": {
+          "attempts": 3,
+          "samples": [
+            {
+              "repeat": 1,
+              "draft_ms": 0.0,
+              "verify_ms": 0.0,
+              "sum_ms": 0.0,
+              "draft_calls": 0,
+              "verify_calls": 0
+            },
+            {
+              "repeat": 2,
+              "draft_ms": 0.0,
+              "verify_ms": 0.0,
+              "sum_ms": 0.0,
+              "draft_calls": 0,
+              "verify_calls": 0
+            },
+            {
+              "repeat": 3,
+              "draft_ms": 0.0,
+              "verify_ms": 0.0,
+              "sum_ms": 0.0,
+              "draft_calls": 0,
+              "verify_calls": 0
+            }
+          ],
+          "median_first_draft_plus_verify_ms": 0.0,
+          "same_variant_unprofiled_mean_request_ms": null,
+          "fraction_of_same_variant_unprofiled_request": null
+        }
+      },
+      "discovery_paired_repeats": [
+        1,
+        2,
+        3
+      ],
+      "discovery_old_over_target_tps_ratio": 0.656791346966959
+    },
+    "longer-request": {
+      "wall": {
+        "old": {
+          "attempts": 3,
+          "valid_repeats": [
+            1,
+            2,
+            3
+          ],
+          "request_ms": [
+            2246.814028000003,
+            2700.426605000004,
+            2451.5538880000067
+          ],
+          "mean_request_ms": 2466.264840333338,
+          "pooled_tps": 9.731314985926728
+        },
+        "target": {
+          "attempts": 3,
+          "valid_repeats": [
+            1,
+            2,
+            3
+          ],
+          "request_ms": [
+            2354.798518999999,
+            2472.80250899999,
+            2453.988396999989
+          ],
+          "mean_request_ms": 2427.196474999993,
+          "pooled_tps": 9.887951077384484
+        }
+      },
+      "first_round_events": {
+        "old": {
+          "attempts": 3,
+          "samples": [
+            {
+              "repeat": 1,
+              "draft_ms": 28.505695343017578,
+              "verify_ms": 59.13804626464844,
+              "sum_ms": 87.64374160766602,
+              "draft_calls": 1,
+              "verify_calls": 1
+            },
+            {
+              "repeat": 2,
+              "draft_ms": 27.826847076416016,
+              "verify_ms": 63.837791442871094,
+              "sum_ms": 91.66463851928711,
+              "draft_calls": 1,
+              "verify_calls": 1
+            },
+            {
+              "repeat": 3,
+              "draft_ms": 30.154495239257812,
+              "verify_ms": 60.83699035644531,
+              "sum_ms": 90.99148559570312,
+              "draft_calls": 1,
+              "verify_calls": 1
+            }
+          ],
+          "median_first_draft_plus_verify_ms": 90.99148559570312,
+          "same_variant_unprofiled_mean_request_ms": 2466.264840333338,
+          "fraction_of_same_variant_unprofiled_request": 0.036894450307050075
+        },
+        "new": {
+          "attempts": 3,
+          "samples": [
+            {
+              "repeat": 1,
+              "draft_ms": 0.0,
+              "verify_ms": 0.0,
+              "sum_ms": 0.0,
+              "draft_calls": 0,
+              "verify_calls": 0
+            },
+            {
+              "repeat": 2,
+              "draft_ms": 0.0,
+              "verify_ms": 0.0,
+              "sum_ms": 0.0,
+              "draft_calls": 0,
+              "verify_calls": 0
+            },
+            {
+              "repeat": 3,
+              "draft_ms": 0.0,
+              "verify_ms": 0.0,
+              "sum_ms": 0.0,
+              "draft_calls": 0,
+              "verify_calls": 0
+            }
+          ],
+          "median_first_draft_plus_verify_ms": 0.0,
+          "same_variant_unprofiled_mean_request_ms": null,
+          "fraction_of_same_variant_unprofiled_request": null
+        }
+      },
+      "discovery_paired_repeats": [
+        1,
+        2,
+        3
+      ],
+      "discovery_old_over_target_tps_ratio": 0.9841588929564984
+    },
+    "policy": {
+      "wall": {
+        "target": {
+          "attempts": 3,
+          "valid_repeats": [
+            1,
+            2,
+            3
+          ],
+          "request_ms": [
+            2248.115218999999,
+            2360.176738000007,
+            2375.029832999985
+          ],
+          "mean_request_ms": 2327.773929999997,
+          "pooled_tps": 10.310279572552835
+        },
+        "old": {
+          "attempts": 3,
+          "valid_repeats": [
+            1,
+            2,
+            3
+          ],
+          "request_ms": [
+            2566.4534290000065,
+            2428.8466779999853,
+            2651.7207619999963
+          ],
+          "mean_request_ms": 2549.0069563333295,
+          "pooled_tps": 9.41543134685018
+        }
+      },
+      "first_round_events": {
+        "old": {
+          "attempts": 3,
+          "samples": [
+            {
+              "repeat": 1,
+              "draft_ms": 29.49942398071289,
+              "verify_ms": 64.38368225097656,
+              "sum_ms": 93.88310623168945,
+              "draft_calls": 1,
+              "verify_calls": 1
+            },
+            {
+              "repeat": 2,
+              "draft_ms": 30.338272094726562,
+              "verify_ms": 59.714752197265625,
+              "sum_ms": 90.05302429199219,
+              "draft_calls": 1,
+              "verify_calls": 1
+            },
+            {
+              "repeat": 3,
+              "draft_ms": 31.940351486206055,
+              "verify_ms": 79.95887756347656,
+              "sum_ms": 111.89922904968262,
+              "draft_calls": 1,
+              "verify_calls": 1
+            }
+          ],
+          "median_first_draft_plus_verify_ms": 93.88310623168945,
+          "same_variant_unprofiled_mean_request_ms": 2549.0069563333295,
+          "fraction_of_same_variant_unprofiled_request": 0.03683124755639643
+        },
+        "new": {
+          "attempts": 3,
+          "samples": [
+            {
+              "repeat": 1,
+              "draft_ms": 30.056608200073242,
+              "verify_ms": 68.87833404541016,
+              "sum_ms": 98.9349422454834,
+              "draft_calls": 1,
+              "verify_calls": 1
+            },
+            {
+              "repeat": 2,
+              "draft_ms": 64.54048156738281,
+              "verify_ms": 75.6296615600586,
+              "sum_ms": 140.1701431274414,
+              "draft_calls": 1,
+              "verify_calls": 1
+            },
+            {
+              "repeat": 3,
+              "draft_ms": 32.047454833984375,
+              "verify_ms": 68.7001953125,
+              "sum_ms": 100.74765014648438,
+              "draft_calls": 1,
+              "verify_calls": 1
+            }
+          ],
+          "median_first_draft_plus_verify_ms": 100.74765014648438,
+          "same_variant_unprofiled_mean_request_ms": null,
+          "fraction_of_same_variant_unprofiled_request": null
+        }
+      },
+      "discovery_paired_repeats": [
+        1,
+        2,
+        3
+      ],
+      "discovery_old_over_target_tps_ratio": 0.9132081512042755
+    }
+  },
+  "paired_examples": {
+    "slower": {
+      "attempts": 18,
+      "complete_exact_triples": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "unpaired_repeats": [],
+      "arms": {
+        "target": {
+          "mean_request_ms": 279.89984866665435,
+          "request_ms": [
+            253.33471800001917,
+            313.36687799989704,
+            273.50944599993454,
+            270.0244830000429,
+            260.2111109999896,
+            308.95245600004273
+          ],
+          "order": [
+            3,
+            2,
+            3,
+            2,
+            1,
+            1
+          ],
+          "pooled_tps": 7.145412937975156,
+          "first_draft_plus_verify_event_median_ms": null,
+          "event_median_over_paired_mean_wall": null
+        },
+        "old": {
+          "mean_request_ms": 474.8156925000444,
+          "request_ms": [
+            441.0042910000129,
+            454.529963999903,
+            536.5814289998525,
+            465.6392860001688,
+            479.77556700016066,
+            471.3636180001686
+          ],
+          "order": [
+            1,
+            1,
+            2,
+            3,
+            2,
+            3
+          ],
+          "pooled_tps": 4.212160700648732,
+          "first_draft_plus_verify_event_median_ms": 93.88675308227539,
+          "event_median_over_paired_mean_wall": 0.1977330458223358
+        },
+        "new": {
+          "mean_request_ms": 358.588733333382,
+          "request_ms": [
+            325.1198639999302,
+            375.08659600007377,
+            437.70303600012994,
+            318.14344899999014,
+            333.75450800008366,
+            361.7249470000843
+          ],
+          "order": [
+            2,
+            3,
+            1,
+            1,
+            3,
+            2
+          ],
+          "pooled_tps": 5.577420075104782,
+          "first_draft_plus_verify_event_median_ms": 0.0,
+          "event_median_over_paired_mean_wall": 0.0
+        }
+      },
+      "new_over_old_tps": 1.3241232876622635,
+      "new_over_target_tps": 0.7805595174860942,
+      "old_minus_new_ms_by_repeat": {
+        "1": 115.88442700008272,
+        "2": 79.4433679998292,
+        "3": 98.87839299972256,
+        "4": 147.49583700017865,
+        "5": 146.021059000077,
+        "6": 109.63867100008429
+      },
+      "new_faster_repeats": 6,
+      "mean_old_minus_new_ms": 116.22695916666241
+    },
+    "longer-request": {
+      "attempts": 18,
+      "complete_exact_triples": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "unpaired_repeats": [],
+      "arms": {
+        "target": {
+          "mean_request_ms": 2599.1303875000162,
+          "request_ms": [
+            2514.7819189999154,
+            2732.005608999998,
+            2755.367965000005,
+            2506.09065499998,
+            2420.315076000179,
+            2666.221101000019
+          ],
+          "order": [
+            2,
+            3,
+            2,
+            1,
+            1,
+            3
+          ],
+          "pooled_tps": 9.233857645396734,
+          "first_draft_plus_verify_event_median_ms": null,
+          "event_median_over_paired_mean_wall": null
+        },
+        "old": {
+          "mean_request_ms": 2831.50346583335,
+          "request_ms": [
+            3376.8135239999992,
+            2628.475084000115,
+            2550.2632790000916,
+            2649.663337999982,
+            2998.79921999991,
+            2785.0063500000033
+          ],
+          "order": [
+            1,
+            2,
+            3,
+            2,
+            3,
+            1
+          ],
+          "pooled_tps": 8.4760623780259,
+          "first_draft_plus_verify_event_median_ms": 90.99148559570312,
+          "event_median_over_paired_mean_wall": 0.03213539615743436
+        },
+        "new": {
+          "mean_request_ms": 2542.3573453333197,
+          "request_ms": [
+            2530.5406749999975,
+            2469.6509760000254,
+            2605.994292999867,
+            2358.4810140000627,
+            2406.207658000085,
+            2883.26945599988
+          ],
+          "order": [
+            3,
+            1,
+            1,
+            3,
+            2,
+            2
+          ],
+          "pooled_tps": 9.440057686640209,
+          "first_draft_plus_verify_event_median_ms": 0.0,
+          "event_median_over_paired_mean_wall": 0.0
+        }
+      },
+      "new_over_old_tps": 1.1137315023911878,
+      "new_over_target_tps": 1.022330866379153,
+      "old_minus_new_ms_by_repeat": {
+        "1": 846.2728490000018,
+        "2": 158.82410800008984,
+        "3": -55.731013999775314,
+        "4": 291.1823239999194,
+        "5": 592.591561999825,
+        "6": -98.26310599987664
+      },
+      "new_faster_repeats": 4,
+      "mean_old_minus_new_ms": 289.1461205000307
+    }
+  },
+  "kineto": {
+    "old": {
+      "file": "results/phase4/timelines/old-slower-ops.kineto.json.gz",
+      "captured_round": 1,
+      "full_request_matches_reference": true,
+      "model_forwards_in_captured_round": {
+        "draft": 1,
+        "target": 1
+      },
+      "devices": [
+        "NVIDIA GeForce RTX 3070 Laptop GPU"
+      ],
+      "activities": [
+        "CPU",
+        "CUDA"
+      ],
+      "complete_event_categories": {
+        "kernel": {
+          "count": 4131,
+          "summed_inclusive_ms": 79.51167200000016
+        },
+        "gpu_memcpy": {
+          "count": 9,
+          "summed_inclusive_ms": 0.013893
+        },
+        "gpu_memset": {
+          "count": 2,
+          "summed_inclusive_ms": 0.0030060000000000004
+        },
+        "cpu_op": {
+          "count": 16468,
+          "summed_inclusive_ms": 312.5551670000021
+        },
+        "cuda_runtime": {
+          "count": 4097,
+          "summed_inclusive_ms": 61.41764499999996
+        },
+        "cuda_driver": {
+          "count": 308,
+          "summed_inclusive_ms": 4.454910999999997
+        }
+      },
+      "markers": {
+        "phase4/round_1/rollback": 1.2768979999999999,
+        "phase4/round_1/commit": 1.570653,
+        "phase4/round_1/draft": 92.32732700000001,
+        "phase4/round_1/verify": 143.653272
+      },
+      "categories_by_innermost_marker": {
+        "phase4/round_1/rollback": {
+          "kernel": {
+            "count": 0,
+            "summed_inclusive_ms": 0.0
+          },
+          "gpu_memcpy": {
+            "count": 0,
+            "summed_inclusive_ms": 0.0
+          },
+          "gpu_memset": {
+            "count": 0,
+            "summed_inclusive_ms": 0.0
+          },
+          "cpu_op": {
+            "count": 512,
+            "summed_inclusive_ms": 0.2890780000000001
+          },
+          "cpu_op_names": {
+            "aten::slice": 256,
+            "aten::as_strided": 256
+          }
+        },
+        "phase4/round_1/commit": {
+          "kernel": {
+            "count": 0,
+            "summed_inclusive_ms": 0.0
+          },
+          "gpu_memcpy": {
+            "count": 0,
+            "summed_inclusive_ms": 0.0
+          },
+          "gpu_memset": {
+            "count": 0,
+            "summed_inclusive_ms": 0.0
+          },
+          "cpu_op": {
+            "count": 0,
+            "summed_inclusive_ms": 0.0
+          }
+        },
+        "phase4/round_1/draft": {
+          "kernel": {
+            "count": 1648,
+            "summed_inclusive_ms": 7.5389209999999975
+          },
+          "gpu_memcpy": {
+            "count": 3,
+            "summed_inclusive_ms": 0.005490999999999999
+          },
+          "gpu_memset": {
+            "count": 1,
+            "summed_inclusive_ms": 0.00183
+          },
+          "cpu_op": {
+            "count": 6306,
+            "summed_inclusive_ms": 122.79238999999947
+          }
+        },
+        "phase4/round_1/verify": {
+          "kernel": {
+            "count": 2483,
+            "summed_inclusive_ms": 71.97275099999992
+          },
+          "gpu_memcpy": {
+            "count": 6,
+            "summed_inclusive_ms": 0.008402
+          },
+          "gpu_memset": {
+            "count": 1,
+            "summed_inclusive_ms": 0.001176
+          },
+          "cpu_op": {
+            "count": 9650,
+            "summed_inclusive_ms": 189.47369900000024
+          }
+        }
+      },
+      "memcpy_by_raw_name": {
+        "Memcpy HtoD (Pageable -> Device)": {
+          "count": 2,
+          "summed_inclusive_ms": 0.0025830000000000002,
+          "bytes": 24
+        },
+        "Memcpy DtoH (Device -> Pinned)": {
+          "count": 3,
+          "summed_inclusive_ms": 0.0056549999999999994,
+          "bytes": 10
+        },
+        "Memcpy DtoD (Device -> Device)": {
+          "count": 3,
+          "summed_inclusive_ms": 0.003759,
+          "bytes": 1524
+        },
+        "Memcpy DtoH (Device -> Pageable)": {
+          "count": 1,
+          "summed_inclusive_ms": 0.001896,
+          "bytes": 16
+        }
+      },
+      "cuda_runtime_calls_by_name": {
+        "cudaStreamIsCapturing": 44,
+        "cudaEventRecordWithFlags": 8,
+        "cudaLaunchKernel": 3823,
+        "cudaMemcpyAsync": 9,
+        "cudaStreamSynchronize": 6,
+        "cudaOccupancyMaxActiveBlocksPerMultiprocessor": 28,
+        "cudaDeviceGetAttribute": 112,
+        "cudaFuncSetAttribute": 64,
+        "cudaMemsetAsync": 2,
+        "cudaDeviceSynchronize": 1
+      }
+    },
+    "new": {
+      "file": "results/phase4/timelines/new-slower-ops.kineto.json.gz",
+      "captured_round": 2,
+      "full_request_matches_reference": true,
+      "model_forwards_in_captured_round": {
+        "draft": 1,
+        "target": 1
+      },
+      "devices": [
+        "NVIDIA GeForce RTX 3070 Laptop GPU"
+      ],
+      "activities": [
+        "CPU",
+        "CUDA"
+      ],
+      "complete_event_categories": {
+        "kernel": {
+          "count": 4131,
+          "summed_inclusive_ms": 64.23728899999998
+        },
+        "gpu_memcpy": {
+          "count": 9,
+          "summed_inclusive_ms": 0.013626000000000001
+        },
+        "gpu_memset": {
+          "count": 2,
+          "summed_inclusive_ms": 0.001907
+        },
+        "cpu_op": {
+          "count": 15956,
+          "summed_inclusive_ms": 622.088499
+        },
+        "cuda_runtime": {
+          "count": 4093,
+          "summed_inclusive_ms": 114.83761300000006
+        },
+        "cuda_driver": {
+          "count": 308,
+          "summed_inclusive_ms": 9.144162000000005
+        }
+      },
+      "markers": {
+        "phase4/round_2/commit": 0.295405,
+        "phase4/round_2/draft": 204.31493400000002,
+        "phase4/round_2/verify": 281.38553
+      },
+      "categories_by_innermost_marker": {
+        "phase4/round_2/commit": {
+          "kernel": {
+            "count": 0,
+            "summed_inclusive_ms": 0.0
+          },
+          "gpu_memcpy": {
+            "count": 0,
+            "summed_inclusive_ms": 0.0
+          },
+          "gpu_memset": {
+            "count": 0,
+            "summed_inclusive_ms": 0.0
+          },
+          "cpu_op": {
+            "count": 0,
+            "summed_inclusive_ms": 0.0
+          }
+        },
+        "phase4/round_2/draft": {
+          "kernel": {
+            "count": 1648,
+            "summed_inclusive_ms": 7.315953999999974
+          },
+          "gpu_memcpy": {
+            "count": 3,
+            "summed_inclusive_ms": 0.003884
+          },
+          "gpu_memset": {
+            "count": 1,
+            "summed_inclusive_ms": 0.000694
+          },
+          "cpu_op": {
+            "count": 6306,
+            "summed_inclusive_ms": 267.55728200000107
+          }
+        },
+        "phase4/round_2/verify": {
+          "kernel": {
+            "count": 2483,
+            "summed_inclusive_ms": 56.921334999999985
+          },
+          "gpu_memcpy": {
+            "count": 6,
+            "summed_inclusive_ms": 0.009742
+          },
+          "gpu_memset": {
+            "count": 1,
+            "summed_inclusive_ms": 0.001213
+          },
+          "cpu_op": {
+            "count": 9650,
+            "summed_inclusive_ms": 354.5312169999997
+          }
+        }
+      },
+      "memcpy_by_raw_name": {
+        "Memcpy HtoD (Pageable -> Device)": {
+          "count": 2,
+          "summed_inclusive_ms": 0.000797,
+          "bytes": 24
+        },
+        "Memcpy DtoH (Device -> Pinned)": {
+          "count": 3,
+          "summed_inclusive_ms": 0.004612,
+          "bytes": 10
+        },
+        "Memcpy DtoD (Device -> Device)": {
+          "count": 3,
+          "summed_inclusive_ms": 0.0033979999999999995,
+          "bytes": 1524
+        },
+        "Memcpy DtoH (Device -> Pageable)": {
+          "count": 1,
+          "summed_inclusive_ms": 0.004819,
+          "bytes": 16
+        }
+      },
+      "cuda_runtime_calls_by_name": {
+        "cudaStreamIsCapturing": 42,
+        "cudaEventRecordWithFlags": 6,
+        "cudaLaunchKernel": 3823,
+        "cudaMemcpyAsync": 9,
+        "cudaStreamSynchronize": 6,
+        "cudaOccupancyMaxActiveBlocksPerMultiprocessor": 28,
+        "cudaDeviceGetAttribute": 112,
+        "cudaFuncSetAttribute": 64,
+        "cudaMemsetAsync": 2,
+        "cudaDeviceSynchronize": 1
+      }
+    },
+    "new_same_first_round": {
+      "file": "results/phase4/timelines/new-slower-first-ops.kineto.json.gz",
+      "captured_round": 1,
+      "full_request_matches_reference": true,
+      "model_forwards_in_captured_round": {
+        "draft": 0,
+        "target": 0
+      },
+      "devices": [
+        "NVIDIA GeForce RTX 3070 Laptop GPU"
+      ],
+      "activities": [
+        "CPU",
+        "CUDA"
+      ],
+      "complete_event_categories": {
+        "kernel": {
+          "count": 0,
+          "summed_inclusive_ms": 0.0
+        },
+        "gpu_memcpy": {
+          "count": 0,
+          "summed_inclusive_ms": 0.0
+        },
+        "gpu_memset": {
+          "count": 0,
+          "summed_inclusive_ms": 0.0
+        },
+        "cpu_op": {
+          "count": 0,
+          "summed_inclusive_ms": 0.0
+        },
+        "cuda_runtime": {
+          "count": 5,
+          "summed_inclusive_ms": 0.10684499999999997
+        },
+        "cuda_driver": {
+          "count": 0,
+          "summed_inclusive_ms": 0.0
+        }
+      },
+      "markers": {
+        "phase4/round_1/commit": 2.419664
+      },
+      "categories_by_innermost_marker": {
+        "phase4/round_1/commit": {
+          "kernel": {
+            "count": 0,
+            "summed_inclusive_ms": 0.0
+          },
+          "gpu_memcpy": {
+            "count": 0,
+            "summed_inclusive_ms": 0.0
+          },
+          "gpu_memset": {
+            "count": 0,
+            "summed_inclusive_ms": 0.0
+          },
+          "cpu_op": {
+            "count": 0,
+            "summed_inclusive_ms": 0.0
+          }
+        }
+      },
+      "memcpy_by_raw_name": {},
+      "cuda_runtime_calls_by_name": {
+        "cudaStreamIsCapturing": 2,
+        "cudaEventRecordWithFlags": 2,
+        "cudaDeviceSynchronize": 1
+      }
+    }
+  }
+}

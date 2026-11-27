@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 189, in _run_module_as_main
+  File "<frozen runpy>", line 159, in _get_module_details
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1187, in get_data
+OSError: [Errno 61] No data available
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:49<00:49, 49.86s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:59<00:00, 25.92s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:59<00:00, 29.51s/it]
+faster 1 first draft+verify ms 107.62 request s 1.538
+faster 2 first draft+verify ms 100.74 request s 1.519
+faster 3 first draft+verify ms 105.54 request s 1.48
+similar 1 first draft+verify ms 109.91 request s 2.727
+similar 2 first draft+verify ms 164.67 request s 3.041
+similar 3 first draft+verify ms 119.01 request s 2.457
+slower 1 first draft+verify ms 0.0 request s 0.334
+slower 2 first draft+verify ms 0.0 request s 0.335
+slower 3 first draft+verify ms 0.0 request s 0.323
+longer-request 1 first draft+verify ms 0.0 request s 2.514
+longer-request 2 first draft+verify ms 0.0 request s 2.347
+longer-request 3 first draft+verify ms 0.0 request s 2.347
+policy 1 first draft+verify ms 98.93 request s 2.736
+policy 2 first draft+verify ms 140.17 request s 2.832
+policy 3 first draft+verify ms 100.75 request s 2.715

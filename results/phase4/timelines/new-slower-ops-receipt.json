@@ -1,0 +1,15 @@
+{
+  "example": "slower",
+  "variant": "new",
+  "case_id": "holdout-qa-128",
+  "mode": "natural",
+  "limit": 48,
+  "kineto": true,
+  "input_tokens": 125,
+  "output_ids": [
+    108036,
+    151645
+  ],
+  "matched_reference": true,
+  "rounds": 2
+}

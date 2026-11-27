@@ -1,0 +1,40 @@
+{
+  "template_model": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/models/Qwen3-8B-AWQ",
+  "enable_thinking": false,
+  "prompt": "请用一句话说明投机解码为何能加速大模型推理。",
+  "rendered": "<|im_start|>user\n请用一句话说明投机解码为何能加速大模型推理。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "input_token_ids": [
+    151644,
+    872,
+    198,
+    14880,
+    11622,
+    105321,
+    66394,
+    111677,
+    49238,
+    16476,
+    104499,
+    26232,
+    104293,
+    26288,
+    104949,
+    113272,
+    1773,
+    151645,
+    198,
+    151644,
+    77091,
+    198,
+    151667,
+    271,
+    151668,
+    271
+  ],
+  "input_token_count": 26,
+  "eos_token_ids": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643
+}

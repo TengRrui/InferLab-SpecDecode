@@ -1,0 +1,28 @@
+Phase 4 request-trace self-check 2026-11-26T10:05:55.986076+00:00
+Python 3.12.3 torch 2.8.0+cu128 transformers 4.51.3 CPU-only verification, CUDA_VISIBLE_DEVICES=-1
+CPU fixture uses the real Transformers DynamicCache and controlled next-token logits. Columns record fixture, rounds, observed forwards, crop calls and Kineto window/status.
+accept 2 7 0 None
+reject 5 26 10 None
+switch 5 8 2 None
+direct 5 5 0 {'round': 2, 'status': 'unavailable', 'reason': 'Request has no active CUDA model for kernel/memcpy capture.'}
+empty 0 0 0 {'status': 'no_decode_window'}
+skip 4 10 5 {'round': 2, 'status': 'unavailable', 'reason': 'Request has no active CUDA model for kernel/memcpy capture.'}
+skip_first 4 10 5 {'round': 1, 'status': 'unavailable', 'reason': 'Request has no active CUDA model for kernel/memcpy capture.'}
+CPU integration passed
+
+GPU artifact verification (existing files only, no model loads or profiling performed in this check)
+new-faster: rounds=9, cpu_stages=31, cuda_stages=31, draft_scalar_d2h=17, verify_block_d2h=9, crops=2, reference=match
+new-longer-request: rounds=12, cpu_stages=40, cuda_stages=40, draft_scalar_d2h=21, verify_block_d2h=11, crops=8, reference=match
+new-policy: rounds=24, cpu_stages=57, cuda_stages=54, draft_scalar_d2h=3, verify_block_d2h=24, crops=4, reference=match
+new-similar: rounds=12, cpu_stages=46, cuda_stages=46, draft_scalar_d2h=22, verify_block_d2h=12, crops=10, reference=match
+new-slower-ops: rounds=2, cpu_stages=6, cuda_stages=6, draft_scalar_d2h=1, verify_block_d2h=1, crops=0, reference=match
+  Kineto new-slower-ops.kineto.json.gz: round=2, kernels=4131, memcpy={'Memcpy HtoD (Pageable -> Device)': 2, 'Memcpy DtoH (Device -> Pinned)': 3, 'Memcpy DtoD (Device -> Device)': 3, 'Memcpy DtoH (Device -> Pageable)': 1}, annotations=['phase4/round_2/draft', 'phase4/round_2/verify', 'phase4/round_2/commit']
+new-slower: rounds=2, cpu_stages=6, cuda_stages=6, draft_scalar_d2h=1, verify_block_d2h=1, crops=0, reference=match
+old-faster: rounds=9, cpu_stages=31, cuda_stages=31, draft_scalar_d2h=17, verify_block_d2h=9, crops=2, reference=match
+old-longer-request: rounds=12, cpu_stages=43, cuda_stages=43, draft_scalar_d2h=22, verify_block_d2h=12, crops=10, reference=match
+old-policy: rounds=24, cpu_stages=57, cuda_stages=54, draft_scalar_d2h=3, verify_block_d2h=24, crops=4, reference=match
+old-similar: rounds=12, cpu_stages=46, cuda_stages=46, draft_scalar_d2h=22, verify_block_d2h=12, crops=10, reference=match
+old-slower-ops: rounds=2, cpu_stages=9, cuda_stages=9, draft_scalar_d2h=2, verify_block_d2h=2, crops=2, reference=match
+  Kineto old-slower-ops.kineto.json.gz: round=1, kernels=4131, memcpy={'Memcpy HtoD (Pageable -> Device)': 2, 'Memcpy DtoH (Device -> Pinned)': 3, 'Memcpy DtoD (Device -> Device)': 3, 'Memcpy DtoH (Device -> Pageable)': 1}, annotations=['phase4/round_1/draft', 'phase4/round_1/verify', 'phase4/round_1/commit', 'phase4/round_1/rollback']
+old-slower: rounds=2, cpu_stages=9, cuda_stages=9, draft_scalar_d2h=2, verify_block_d2h=2, crops=2, reference=match
+GPU artifact checks passed: reports=12, rounds=122, crops_with_same_storage_and_zero_model_calls=54

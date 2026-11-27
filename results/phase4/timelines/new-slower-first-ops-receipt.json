@@ -1,0 +1,17 @@
+{
+  "case_id": "holdout-qa-128",
+  "output_ids": [
+    108036,
+    151645
+  ],
+  "matched_reference": true,
+  "kineto": {
+    "round": 1,
+    "status": "exported",
+    "activities_requested": [
+      "CPU",
+      "CUDA"
+    ],
+    "file": "new-slower-first-ops.kineto.json.gz"
+  }
+}

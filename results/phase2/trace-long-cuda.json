@@ -1,0 +1,1982 @@
+{
+  "input_token_ids": [
+    151644,
+    872,
+    198,
+    18493,
+    26288,
+    102064,
+    104949,
+    9370,
+    35926,
+    105162,
+    113272,
+    15946,
+    3837,
+    72448,
+    100062,
+    18947,
+    43959,
+    3950,
+    1773,
+    104191,
+    102428,
+    103263,
+    112774,
+    5122,
+    30709,
+    104949,
+    60726,
+    104005,
+    109736,
+    100204,
+    111015,
+    3950,
+    3837,
+    26288,
+    104949,
+    57553,
+    18158,
+    102700,
+    37474,
+    24562,
+    103630,
+    3837,
+    99796,
+    24562,
+    69041,
+    107485,
+    103991,
+    81812,
+    9370,
+    104317,
+    1773,
+    106188,
+    9370,
+    111015,
+    73670,
+    100018,
+    71971,
+    3837,
+    105992,
+    16530,
+    106188,
+    104473,
+    22418,
+    11622,
+    26288,
+    104949,
+    9370,
+    104538,
+    3837,
+    105463,
+    111015,
+    107931,
+    19403,
+    99857,
+    1773,
+    73157,
+    103144,
+    104187,
+    23031,
+    26288,
+    104949,
+    105340,
+    108843,
+    3837,
+    103941,
+    101051,
+    57218,
+    100062,
+    3950,
+    55980,
+    220,
+    43959,
+    102486,
+    105369,
+    1773,
+    14880,
+    99360,
+    107083,
+    103263,
+    109193,
+    12857,
+    105321,
+    3837,
+    45181,
+    12881,
+    99808,
+    82832,
+    104949,
+    10429,
+    55286,
+    1773,
+    151645,
+    198,
+    151644,
+    77091,
+    198,
+    151667,
+    271,
+    151668,
+    271
+  ],
+  "eos_token_ids": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "output_token_ids": [
+    99808,
+    82832,
+    104949,
+    60726,
+    104005,
+    109736,
+    101213,
+    111015,
+    3950,
+    3837,
+    26288,
+    104949,
+    46448,
+    18493,
+    73157,
+    99724,
+    101041,
+    107485,
+    104317,
+    3837,
+    106188,
+    9370,
+    111015,
+    30440,
+    71971,
+    3837,
+    16530,
+    106188,
+    13343,
+    22418,
+    11622,
+    26288
+  ],
+  "stop_reason": "budget",
+  "rounds": [
+    {
+      "round": 1,
+      "committed_before": 0,
+      "prefix_length": 120,
+      "first_candidate_score_position": 119,
+      "pending_at_start": null,
+      "cache_before": {
+        "draft": 120,
+        "target": 120
+      },
+      "candidates": [
+        99808,
+        82832
+      ],
+      "verification_input_ids": [
+        99808,
+        82832
+      ],
+      "target_argmax": [
+        99808,
+        82832,
+        104949
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 99808,
+          "top2_ids": [
+            99808,
+            12881
+          ],
+          "top2_logits": [
+            52.78125,
+            42.78125
+          ],
+          "top2_margin": 10.0
+        },
+        {
+          "argmax": 82832,
+          "top2_ids": [
+            82832,
+            41406
+          ],
+          "top2_logits": [
+            39.65625,
+            22.3125
+          ],
+          "top2_margin": 17.34375
+        },
+        {
+          "argmax": 104949,
+          "top2_ids": [
+            104949,
+            53772
+          ],
+          "top2_logits": [
+            60.8125,
+            38.5625
+          ],
+          "top2_margin": 22.25
+        }
+      ],
+      "matched": 2,
+      "correction_token": null,
+      "bonus_token": 104949,
+      "committed": [
+        99808,
+        82832,
+        104949
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949
+      ],
+      "cache_after_forward": {
+        "draft": 122,
+        "target": 122
+      },
+      "cache_after_crop": {
+        "draft": 122,
+        "target": 122
+      },
+      "pending_at_end": 104949,
+      "candidate_text": "草稿",
+      "committed_text": "草稿模型"
+    },
+    {
+      "round": 2,
+      "committed_before": 3,
+      "prefix_length": 123,
+      "first_candidate_score_position": 122,
+      "pending_at_start": 104949,
+      "cache_before": {
+        "draft": 122,
+        "target": 122
+      },
+      "candidates": [
+        60726,
+        104005
+      ],
+      "verification_input_ids": [
+        104949,
+        60726,
+        104005
+      ],
+      "target_argmax": [
+        60726,
+        104005,
+        109736
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 60726,
+          "top2_ids": [
+            60726,
+            104005
+          ],
+          "top2_logits": [
+            51.53125,
+            44.15625
+          ],
+          "top2_margin": 7.375
+        },
+        {
+          "argmax": 104005,
+          "top2_ids": [
+            104005,
+            109736
+          ],
+          "top2_logits": [
+            46.65625,
+            43.34375
+          ],
+          "top2_margin": 3.3125
+        },
+        {
+          "argmax": 109736,
+          "top2_ids": [
+            109736,
+            43959
+          ],
+          "top2_logits": [
+            59.0,
+            41.6875
+          ],
+          "top2_margin": 17.3125
+        }
+      ],
+      "matched": 2,
+      "correction_token": null,
+      "bonus_token": 109736,
+      "committed": [
+        60726,
+        104005,
+        109736
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736
+      ],
+      "cache_after_forward": {
+        "draft": 125,
+        "target": 125
+      },
+      "cache_after_crop": {
+        "draft": 125,
+        "target": 125
+      },
+      "pending_at_end": 109736,
+      "candidate_text": "先连续",
+      "committed_text": "先连续猜测"
+    },
+    {
+      "round": 3,
+      "committed_before": 6,
+      "prefix_length": 126,
+      "first_candidate_score_position": 125,
+      "pending_at_start": 109736,
+      "cache_before": {
+        "draft": 125,
+        "target": 125
+      },
+      "candidates": [
+        111015,
+        3950
+      ],
+      "verification_input_ids": [
+        109736,
+        111015,
+        3950
+      ],
+      "target_argmax": [
+        101213,
+        3950,
+        3837
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 101213,
+          "top2_ids": [
+            101213,
+            100204
+          ],
+          "top2_logits": [
+            55.3125,
+            52.40625
+          ],
+          "top2_margin": 2.90625
+        },
+        {
+          "argmax": 3950,
+          "top2_ids": [
+            3950,
+            5839
+          ],
+          "top2_logits": [
+            54.8125,
+            51.4375
+          ],
+          "top2_margin": 3.375
+        },
+        {
+          "argmax": 3837,
+          "top2_ids": [
+            3837,
+            41175
+          ],
+          "top2_logits": [
+            54.84375,
+            30.0
+          ],
+          "top2_margin": 24.84375
+        }
+      ],
+      "matched": 0,
+      "correction_token": 101213,
+      "bonus_token": null,
+      "committed": [
+        101213
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736,
+        101213
+      ],
+      "cache_after_forward": {
+        "draft": 128,
+        "target": 128
+      },
+      "cache_after_crop": {
+        "draft": 126,
+        "target": 126
+      },
+      "pending_at_end": 101213,
+      "candidate_text": "候选 token",
+      "committed_text": "多个"
+    },
+    {
+      "round": 4,
+      "committed_before": 7,
+      "prefix_length": 127,
+      "first_candidate_score_position": 126,
+      "pending_at_start": 101213,
+      "cache_before": {
+        "draft": 126,
+        "target": 126
+      },
+      "candidates": [
+        111015,
+        3950
+      ],
+      "verification_input_ids": [
+        101213,
+        111015,
+        3950
+      ],
+      "target_argmax": [
+        111015,
+        3950,
+        3837
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 111015,
+          "top2_ids": [
+            111015,
+            99383
+          ],
+          "top2_logits": [
+            64.0625,
+            40.6875
+          ],
+          "top2_margin": 23.375
+        },
+        {
+          "argmax": 3950,
+          "top2_ids": [
+            3950,
+            5839
+          ],
+          "top2_logits": [
+            53.53125,
+            50.3125
+          ],
+          "top2_margin": 3.21875
+        },
+        {
+          "argmax": 3837,
+          "top2_ids": [
+            3837,
+            68785
+          ],
+          "top2_logits": [
+            54.8125,
+            30.21875
+          ],
+          "top2_margin": 24.59375
+        }
+      ],
+      "matched": 2,
+      "correction_token": null,
+      "bonus_token": 3837,
+      "committed": [
+        111015,
+        3950,
+        3837
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736,
+        101213,
+        111015,
+        3950,
+        3837
+      ],
+      "cache_after_forward": {
+        "draft": 129,
+        "target": 129
+      },
+      "cache_after_crop": {
+        "draft": 129,
+        "target": 129
+      },
+      "pending_at_end": 3837,
+      "candidate_text": "候选 token",
+      "committed_text": "候选 token，"
+    },
+    {
+      "round": 5,
+      "committed_before": 10,
+      "prefix_length": 130,
+      "first_candidate_score_position": 129,
+      "pending_at_start": 3837,
+      "cache_before": {
+        "draft": 129,
+        "target": 129
+      },
+      "candidates": [
+        26288,
+        104949
+      ],
+      "verification_input_ids": [
+        3837,
+        26288,
+        104949
+      ],
+      "target_argmax": [
+        26288,
+        104949,
+        46448
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 26288,
+          "top2_ids": [
+            26288,
+            68536
+          ],
+          "top2_logits": [
+            54.5625,
+            50.71875
+          ],
+          "top2_margin": 3.84375
+        },
+        {
+          "argmax": 104949,
+          "top2_ids": [
+            104949,
+            1614
+          ],
+          "top2_logits": [
+            54.875,
+            34.03125
+          ],
+          "top2_margin": 20.84375
+        },
+        {
+          "argmax": 46448,
+          "top2_ids": [
+            46448,
+            18493
+          ],
+          "top2_logits": [
+            46.03125,
+            39.34375
+          ],
+          "top2_margin": 6.6875
+        }
+      ],
+      "matched": 2,
+      "correction_token": null,
+      "bonus_token": 46448,
+      "committed": [
+        26288,
+        104949,
+        46448
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736,
+        101213,
+        111015,
+        3950,
+        3837,
+        26288,
+        104949,
+        46448
+      ],
+      "cache_after_forward": {
+        "draft": 132,
+        "target": 132
+      },
+      "cache_after_crop": {
+        "draft": 132,
+        "target": 132
+      },
+      "pending_at_end": 46448,
+      "candidate_text": "大模型",
+      "committed_text": "大模型则"
+    },
+    {
+      "round": 6,
+      "committed_before": 13,
+      "prefix_length": 133,
+      "first_candidate_score_position": 132,
+      "pending_at_start": 46448,
+      "cache_before": {
+        "draft": 132,
+        "target": 132
+      },
+      "candidates": [
+        57553,
+        18158
+      ],
+      "verification_input_ids": [
+        46448,
+        57553,
+        18158
+      ],
+      "target_argmax": [
+        18493,
+        18158,
+        24562
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 18493,
+          "top2_ids": [
+            18493,
+            100062
+          ],
+          "top2_logits": [
+            42.3125,
+            41.5
+          ],
+          "top2_margin": 0.8125
+        },
+        {
+          "argmax": 18158,
+          "top2_ids": [
+            18158,
+            109918
+          ],
+          "top2_logits": [
+            47.375,
+            27.9375
+          ],
+          "top2_margin": 19.4375
+        },
+        {
+          "argmax": 24562,
+          "top2_ids": [
+            24562,
+            102700
+          ],
+          "top2_logits": [
+            53.78125,
+            50.75
+          ],
+          "top2_margin": 3.03125
+        }
+      ],
+      "matched": 0,
+      "correction_token": 18493,
+      "bonus_token": null,
+      "committed": [
+        18493
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736,
+        101213,
+        111015,
+        3950,
+        3837,
+        26288,
+        104949,
+        46448,
+        18493
+      ],
+      "cache_after_forward": {
+        "draft": 135,
+        "target": 135
+      },
+      "cache_after_crop": {
+        "draft": 133,
+        "target": 133
+      },
+      "pending_at_end": 18493,
+      "candidate_text": "读取",
+      "committed_text": "在"
+    },
+    {
+      "round": 7,
+      "committed_before": 14,
+      "prefix_length": 134,
+      "first_candidate_score_position": 133,
+      "pending_at_start": 18493,
+      "cache_before": {
+        "draft": 133,
+        "target": 133
+      },
+      "candidates": [
+        57553,
+        18158
+      ],
+      "verification_input_ids": [
+        18493,
+        57553,
+        18158
+      ],
+      "target_argmax": [
+        73157,
+        18158,
+        102486
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 73157,
+          "top2_ids": [
+            73157,
+            102486
+          ],
+          "top2_logits": [
+            40.28125,
+            39.40625
+          ],
+          "top2_margin": 0.875
+        },
+        {
+          "argmax": 18158,
+          "top2_ids": [
+            18158,
+            46306
+          ],
+          "top2_logits": [
+            45.96875,
+            29.6875
+          ],
+          "top2_margin": 16.28125
+        },
+        {
+          "argmax": 102486,
+          "top2_ids": [
+            102486,
+            102700
+          ],
+          "top2_logits": [
+            52.78125,
+            51.625
+          ],
+          "top2_margin": 1.15625
+        }
+      ],
+      "matched": 0,
+      "correction_token": 73157,
+      "bonus_token": null,
+      "committed": [
+        73157
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736,
+        101213,
+        111015,
+        3950,
+        3837,
+        26288,
+        104949,
+        46448,
+        18493,
+        73157
+      ],
+      "cache_after_forward": {
+        "draft": 136,
+        "target": 136
+      },
+      "cache_after_crop": {
+        "draft": 134,
+        "target": 134
+      },
+      "pending_at_end": 73157,
+      "candidate_text": "读取",
+      "committed_text": "每"
+    },
+    {
+      "round": 8,
+      "committed_before": 15,
+      "prefix_length": 135,
+      "first_candidate_score_position": 134,
+      "pending_at_start": 73157,
+      "cache_before": {
+        "draft": 134,
+        "target": 134
+      },
+      "candidates": [
+        103144,
+        15946
+      ],
+      "verification_input_ids": [
+        73157,
+        103144,
+        15946
+      ],
+      "target_argmax": [
+        99724,
+        15946,
+        100345
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 99724,
+          "top2_ids": [
+            99724,
+            103144
+          ],
+          "top2_logits": [
+            42.625,
+            39.8125
+          ],
+          "top2_margin": 2.8125
+        },
+        {
+          "argmax": 15946,
+          "top2_ids": [
+            15946,
+            100345
+          ],
+          "top2_logits": [
+            41.625,
+            39.25
+          ],
+          "top2_margin": 2.375
+        },
+        {
+          "argmax": 100345,
+          "top2_ids": [
+            100345,
+            57553
+          ],
+          "top2_logits": [
+            43.03125,
+            42.9375
+          ],
+          "top2_margin": 0.09375
+        }
+      ],
+      "matched": 0,
+      "correction_token": 99724,
+      "bonus_token": null,
+      "committed": [
+        99724
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736,
+        101213,
+        111015,
+        3950,
+        3837,
+        26288,
+        104949,
+        46448,
+        18493,
+        73157,
+        99724
+      ],
+      "cache_after_forward": {
+        "draft": 137,
+        "target": 137
+      },
+      "cache_after_crop": {
+        "draft": 135,
+        "target": 135
+      },
+      "pending_at_end": 99724,
+      "candidate_text": "一轮中",
+      "committed_text": "一步"
+    },
+    {
+      "round": 9,
+      "committed_before": 16,
+      "prefix_length": 136,
+      "first_candidate_score_position": 135,
+      "pending_at_start": 99724,
+      "cache_before": {
+        "draft": 135,
+        "target": 135
+      },
+      "candidates": [
+        57553,
+        18158
+      ],
+      "verification_input_ids": [
+        99724,
+        57553,
+        18158
+      ],
+      "target_argmax": [
+        101041,
+        18158,
+        24562
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 101041,
+          "top2_ids": [
+            101041,
+            100345
+          ],
+          "top2_logits": [
+            40.65625,
+            39.4375
+          ],
+          "top2_margin": 1.21875
+        },
+        {
+          "argmax": 18158,
+          "top2_ids": [
+            18158,
+            50350
+          ],
+          "top2_logits": [
+            47.90625,
+            29.0625
+          ],
+          "top2_margin": 18.84375
+        },
+        {
+          "argmax": 24562,
+          "top2_ids": [
+            24562,
+            67949
+          ],
+          "top2_logits": [
+            55.3125,
+            48.5
+          ],
+          "top2_margin": 6.8125
+        }
+      ],
+      "matched": 0,
+      "correction_token": 101041,
+      "bonus_token": null,
+      "committed": [
+        101041
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736,
+        101213,
+        111015,
+        3950,
+        3837,
+        26288,
+        104949,
+        46448,
+        18493,
+        73157,
+        99724,
+        101041
+      ],
+      "cache_after_forward": {
+        "draft": 138,
+        "target": 138
+      },
+      "cache_after_crop": {
+        "draft": 136,
+        "target": 136
+      },
+      "pending_at_end": 101041,
+      "candidate_text": "读取",
+      "committed_text": "直接"
+    },
+    {
+      "round": 10,
+      "committed_before": 17,
+      "prefix_length": 137,
+      "first_candidate_score_position": 136,
+      "pending_at_start": 101041,
+      "cache_before": {
+        "draft": 136,
+        "target": 136
+      },
+      "candidates": [
+        43959,
+        3837
+      ],
+      "verification_input_ids": [
+        101041,
+        43959,
+        3837
+      ],
+      "target_argmax": [
+        107485,
+        104317,
+        103941
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 107485,
+          "top2_ids": [
+            107485,
+            104317
+          ],
+          "top2_logits": [
+            45.21875,
+            44.3125
+          ],
+          "top2_margin": 0.90625
+        },
+        {
+          "argmax": 104317,
+          "top2_ids": [
+            104317,
+            67949
+          ],
+          "top2_logits": [
+            43.96875,
+            40.40625
+          ],
+          "top2_margin": 3.5625
+        },
+        {
+          "argmax": 103941,
+          "top2_ids": [
+            103941,
+            106188
+          ],
+          "top2_logits": [
+            40.90625,
+            40.4375
+          ],
+          "top2_margin": 0.46875
+        }
+      ],
+      "matched": 0,
+      "correction_token": 107485,
+      "bonus_token": null,
+      "committed": [
+        107485
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736,
+        101213,
+        111015,
+        3950,
+        3837,
+        26288,
+        104949,
+        46448,
+        18493,
+        73157,
+        99724,
+        101041,
+        107485
+      ],
+      "cache_after_forward": {
+        "draft": 139,
+        "target": 139
+      },
+      "cache_after_crop": {
+        "draft": 137,
+        "target": 137
+      },
+      "pending_at_end": 107485,
+      "candidate_text": "生成，",
+      "committed_text": "给出"
+    },
+    {
+      "round": 11,
+      "committed_before": 18,
+      "prefix_length": 138,
+      "first_candidate_score_position": 137,
+      "pending_at_start": 107485,
+      "cache_before": {
+        "draft": 137,
+        "target": 137
+      },
+      "candidates": [
+        104538,
+        59151
+      ],
+      "verification_input_ids": [
+        107485,
+        104538,
+        59151
+      ],
+      "target_argmax": [
+        104317,
+        3837,
+        3837
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 104317,
+          "top2_ids": [
+            104317,
+            103991
+          ],
+          "top2_logits": [
+            45.6875,
+            40.875
+          ],
+          "top2_margin": 4.8125
+        },
+        {
+          "argmax": 3837,
+          "top2_ids": [
+            3837,
+            59151
+          ],
+          "top2_logits": [
+            54.28125,
+            45.40625
+          ],
+          "top2_margin": 8.875
+        },
+        {
+          "argmax": 3837,
+          "top2_ids": [
+            3837,
+            90395
+          ],
+          "top2_logits": [
+            55.4375,
+            42.375
+          ],
+          "top2_margin": 13.0625
+        }
+      ],
+      "matched": 0,
+      "correction_token": 104317,
+      "bonus_token": null,
+      "committed": [
+        104317
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736,
+        101213,
+        111015,
+        3950,
+        3837,
+        26288,
+        104949,
+        46448,
+        18493,
+        73157,
+        99724,
+        101041,
+        107485,
+        104317
+      ],
+      "cache_after_forward": {
+        "draft": 140,
+        "target": 140
+      },
+      "cache_after_crop": {
+        "draft": 138,
+        "target": 138
+      },
+      "pending_at_end": 104317,
+      "candidate_text": "预测结果",
+      "committed_text": "判断"
+    },
+    {
+      "round": 12,
+      "committed_before": 19,
+      "prefix_length": 139,
+      "first_candidate_score_position": 138,
+      "pending_at_start": 104317,
+      "cache_before": {
+        "draft": 138,
+        "target": 138
+      },
+      "candidates": [
+        3837,
+        103941
+      ],
+      "verification_input_ids": [
+        104317,
+        3837,
+        103941
+      ],
+      "target_argmax": [
+        3837,
+        106188,
+        23031
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 3837,
+          "top2_ids": [
+            3837,
+            90395
+          ],
+          "top2_logits": [
+            55.40625,
+            37.90625
+          ],
+          "top2_margin": 17.5
+        },
+        {
+          "argmax": 106188,
+          "top2_ids": [
+            106188,
+            103941
+          ],
+          "top2_logits": [
+            44.1875,
+            43.15625
+          ],
+          "top2_margin": 1.03125
+        },
+        {
+          "argmax": 23031,
+          "top2_ids": [
+            23031,
+            59151
+          ],
+          "top2_logits": [
+            47.5625,
+            43.96875
+          ],
+          "top2_margin": 3.59375
+        }
+      ],
+      "matched": 1,
+      "correction_token": 106188,
+      "bonus_token": null,
+      "committed": [
+        3837,
+        106188
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736,
+        101213,
+        111015,
+        3950,
+        3837,
+        26288,
+        104949,
+        46448,
+        18493,
+        73157,
+        99724,
+        101041,
+        107485,
+        104317,
+        3837,
+        106188
+      ],
+      "cache_after_forward": {
+        "draft": 141,
+        "target": 141
+      },
+      "cache_after_crop": {
+        "draft": 140,
+        "target": 140
+      },
+      "pending_at_end": 106188,
+      "candidate_text": "，最终",
+      "committed_text": "，匹配"
+    },
+    {
+      "round": 13,
+      "committed_before": 21,
+      "prefix_length": 141,
+      "first_candidate_score_position": 140,
+      "pending_at_start": 106188,
+      "cache_before": {
+        "draft": 140,
+        "target": 140
+      },
+      "candidates": [
+        9370,
+        111015
+      ],
+      "verification_input_ids": [
+        106188,
+        9370,
+        111015
+      ],
+      "target_argmax": [
+        9370,
+        111015,
+        30440
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 9370,
+          "top2_ids": [
+            9370,
+            13343
+          ],
+          "top2_logits": [
+            43.8125,
+            41.0
+          ],
+          "top2_margin": 2.8125
+        },
+        {
+          "argmax": 111015,
+          "top2_ids": [
+            111015,
+            99383
+          ],
+          "top2_logits": [
+            51.5,
+            33.71875
+          ],
+          "top2_margin": 17.78125
+        },
+        {
+          "argmax": 30440,
+          "top2_ids": [
+            30440,
+            71971
+          ],
+          "top2_logits": [
+            42.3125,
+            39.6875
+          ],
+          "top2_margin": 2.625
+        }
+      ],
+      "matched": 2,
+      "correction_token": null,
+      "bonus_token": 30440,
+      "committed": [
+        9370,
+        111015,
+        30440
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736,
+        101213,
+        111015,
+        3950,
+        3837,
+        26288,
+        104949,
+        46448,
+        18493,
+        73157,
+        99724,
+        101041,
+        107485,
+        104317,
+        3837,
+        106188,
+        9370,
+        111015,
+        30440
+      ],
+      "cache_after_forward": {
+        "draft": 143,
+        "target": 143
+      },
+      "cache_after_crop": {
+        "draft": 143,
+        "target": 143
+      },
+      "pending_at_end": 30440,
+      "candidate_text": "的候选",
+      "committed_text": "的候选可"
+    },
+    {
+      "round": 14,
+      "committed_before": 24,
+      "prefix_length": 144,
+      "first_candidate_score_position": 143,
+      "pending_at_start": 30440,
+      "cache_before": {
+        "draft": 143,
+        "target": 143
+      },
+      "candidates": [
+        100018,
+        71971
+      ],
+      "verification_input_ids": [
+        30440,
+        100018,
+        71971
+      ],
+      "target_argmax": [
+        71971,
+        71971,
+        3837
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 71971,
+          "top2_ids": [
+            71971,
+            104738
+          ],
+          "top2_logits": [
+            41.21875,
+            38.59375
+          ],
+          "top2_margin": 2.625
+        },
+        {
+          "argmax": 71971,
+          "top2_ids": [
+            71971,
+            37029
+          ],
+          "top2_logits": [
+            58.65625,
+            37.34375
+          ],
+          "top2_margin": 21.3125
+        },
+        {
+          "argmax": 3837,
+          "top2_ids": [
+            3837,
+            24968
+          ],
+          "top2_logits": [
+            57.09375,
+            37.71875
+          ],
+          "top2_margin": 19.375
+        }
+      ],
+      "matched": 0,
+      "correction_token": 71971,
+      "bonus_token": null,
+      "committed": [
+        71971
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736,
+        101213,
+        111015,
+        3950,
+        3837,
+        26288,
+        104949,
+        46448,
+        18493,
+        73157,
+        99724,
+        101041,
+        107485,
+        104317,
+        3837,
+        106188,
+        9370,
+        111015,
+        30440,
+        71971
+      ],
+      "cache_after_forward": {
+        "draft": 146,
+        "target": 146
+      },
+      "cache_after_crop": {
+        "draft": 144,
+        "target": 144
+      },
+      "pending_at_end": 71971,
+      "candidate_text": "一起提交",
+      "committed_text": "提交"
+    },
+    {
+      "round": 15,
+      "committed_before": 25,
+      "prefix_length": 145,
+      "first_candidate_score_position": 144,
+      "pending_at_start": 71971,
+      "cache_before": {
+        "draft": 144,
+        "target": 144
+      },
+      "candidates": [
+        3837,
+        16530
+      ],
+      "verification_input_ids": [
+        71971,
+        3837,
+        16530
+      ],
+      "target_argmax": [
+        3837,
+        16530,
+        106188
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 3837,
+          "top2_ids": [
+            3837,
+            62926
+          ],
+          "top2_logits": [
+            54.125,
+            38.0
+          ],
+          "top2_margin": 16.125
+        },
+        {
+          "argmax": 16530,
+          "top2_ids": [
+            16530,
+            105992
+          ],
+          "top2_logits": [
+            41.25,
+            40.34375
+          ],
+          "top2_margin": 0.90625
+        },
+        {
+          "argmax": 106188,
+          "top2_ids": [
+            106188,
+            101266
+          ],
+          "top2_logits": [
+            54.375,
+            38.78125
+          ],
+          "top2_margin": 15.59375
+        }
+      ],
+      "matched": 2,
+      "correction_token": null,
+      "bonus_token": 106188,
+      "committed": [
+        3837,
+        16530,
+        106188
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736,
+        101213,
+        111015,
+        3950,
+        3837,
+        26288,
+        104949,
+        46448,
+        18493,
+        73157,
+        99724,
+        101041,
+        107485,
+        104317,
+        3837,
+        106188,
+        9370,
+        111015,
+        30440,
+        71971,
+        3837,
+        16530,
+        106188
+      ],
+      "cache_after_forward": {
+        "draft": 147,
+        "target": 147
+      },
+      "cache_after_crop": {
+        "draft": 147,
+        "target": 147
+      },
+      "pending_at_end": 106188,
+      "candidate_text": "，不",
+      "committed_text": "，不匹配"
+    },
+    {
+      "round": 16,
+      "committed_before": 28,
+      "prefix_length": 148,
+      "first_candidate_score_position": 147,
+      "pending_at_start": 106188,
+      "cache_before": {
+        "draft": 147,
+        "target": 147
+      },
+      "candidates": [
+        9370,
+        46448
+      ],
+      "verification_input_ids": [
+        106188,
+        9370,
+        46448
+      ],
+      "target_argmax": [
+        13343,
+        46448,
+        67071
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 13343,
+          "top2_ids": [
+            13343,
+            46448
+          ],
+          "top2_logits": [
+            51.40625,
+            50.0625
+          ],
+          "top2_margin": 1.34375
+        },
+        {
+          "argmax": 46448,
+          "top2_ids": [
+            46448,
+            67071
+          ],
+          "top2_logits": [
+            41.53125,
+            37.21875
+          ],
+          "top2_margin": 4.3125
+        },
+        {
+          "argmax": 67071,
+          "top2_ids": [
+            67071,
+            113952
+          ],
+          "top2_logits": [
+            40.1875,
+            38.3125
+          ],
+          "top2_margin": 1.875
+        }
+      ],
+      "matched": 0,
+      "correction_token": 13343,
+      "bonus_token": null,
+      "committed": [
+        13343
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736,
+        101213,
+        111015,
+        3950,
+        3837,
+        26288,
+        104949,
+        46448,
+        18493,
+        73157,
+        99724,
+        101041,
+        107485,
+        104317,
+        3837,
+        106188,
+        9370,
+        111015,
+        30440,
+        71971,
+        3837,
+        16530,
+        106188,
+        13343
+      ],
+      "cache_after_forward": {
+        "draft": 150,
+        "target": 150
+      },
+      "cache_after_crop": {
+        "draft": 148,
+        "target": 148
+      },
+      "pending_at_end": 13343,
+      "candidate_text": "的则",
+      "committed_text": "时"
+    },
+    {
+      "round": 17,
+      "committed_before": 29,
+      "prefix_length": 149,
+      "first_candidate_score_position": 148,
+      "pending_at_start": 13343,
+      "cache_before": {
+        "draft": 148,
+        "target": 148
+      },
+      "candidates": [
+        67071,
+        26288
+      ],
+      "verification_input_ids": [
+        13343,
+        67071,
+        26288
+      ],
+      "target_argmax": [
+        22418,
+        26288,
+        104949
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 22418,
+          "top2_ids": [
+            22418,
+            110697
+          ],
+          "top2_logits": [
+            40.53125,
+            39.4375
+          ],
+          "top2_margin": 1.09375
+        },
+        {
+          "argmax": 26288,
+          "top2_ids": [
+            26288,
+            104949
+          ],
+          "top2_logits": [
+            63.53125,
+            32.0
+          ],
+          "top2_margin": 31.53125
+        },
+        {
+          "argmax": 104949,
+          "top2_ids": [
+            104949,
+            53772
+          ],
+          "top2_logits": [
+            52.40625,
+            30.890625
+          ],
+          "top2_margin": 21.515625
+        }
+      ],
+      "matched": 0,
+      "correction_token": 22418,
+      "bonus_token": null,
+      "committed": [
+        22418
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736,
+        101213,
+        111015,
+        3950,
+        3837,
+        26288,
+        104949,
+        46448,
+        18493,
+        73157,
+        99724,
+        101041,
+        107485,
+        104317,
+        3837,
+        106188,
+        9370,
+        111015,
+        30440,
+        71971,
+        3837,
+        16530,
+        106188,
+        13343,
+        22418
+      ],
+      "cache_after_forward": {
+        "draft": 151,
+        "target": 151
+      },
+      "cache_after_crop": {
+        "draft": 149,
+        "target": 149
+      },
+      "pending_at_end": 22418,
+      "candidate_text": "由大",
+      "committed_text": "改"
+    },
+    {
+      "round": 18,
+      "committed_before": 30,
+      "prefix_length": 150,
+      "first_candidate_score_position": 149,
+      "pending_at_start": 22418,
+      "cache_before": {
+        "draft": 149,
+        "target": 149
+      },
+      "candidates": [
+        11622,
+        26288
+      ],
+      "verification_input_ids": [
+        22418,
+        11622,
+        26288
+      ],
+      "target_argmax": [
+        11622,
+        26288,
+        104949
+      ],
+      "target_logits_top2": [
+        {
+          "argmax": 11622,
+          "top2_ids": [
+            11622,
+            67071
+          ],
+          "top2_logits": [
+            51.125,
+            34.46875
+          ],
+          "top2_margin": 16.65625
+        },
+        {
+          "argmax": 26288,
+          "top2_ids": [
+            26288,
+            104949
+          ],
+          "top2_logits": [
+            60.90625,
+            34.15625
+          ],
+          "top2_margin": 26.75
+        },
+        {
+          "argmax": 104949,
+          "top2_ids": [
+            104949,
+            53772
+          ],
+          "top2_logits": [
+            54.53125,
+            33.84375
+          ],
+          "top2_margin": 20.6875
+        }
+      ],
+      "matched": 2,
+      "correction_token": null,
+      "bonus_token": null,
+      "committed": [
+        11622,
+        26288
+      ],
+      "committed_output": [
+        99808,
+        82832,
+        104949,
+        60726,
+        104005,
+        109736,
+        101213,
+        111015,
+        3950,
+        3837,
+        26288,
+        104949,
+        46448,
+        18493,
+        73157,
+        99724,
+        101041,
+        107485,
+        104317,
+        3837,
+        106188,
+        9370,
+        111015,
+        30440,
+        71971,
+        3837,
+        16530,
+        106188,
+        13343,
+        22418,
+        11622,
+        26288
+      ],
+      "cache_after_forward": {
+        "draft": 152,
+        "target": 152
+      },
+      "cache_after_crop": {
+        "draft": 152,
+        "target": 152
+      },
+      "pending_at_end": null,
+      "candidate_text": "用大",
+      "committed_text": "用大"
+    }
+  ]
+}

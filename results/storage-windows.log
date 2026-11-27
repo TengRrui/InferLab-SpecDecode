@@ -1,0 +1,16 @@
+time=2026-11-26T10:42:59.1897308+08:00
+project=E:\AStudyforDoc\StudyItem\AIinfra\InferLab-SpecDecode
+drive_type=Fixed
+drive_format=NTFS
+drive_free_bytes=532949680128
+drive_total_bytes=1000186310656
+TEMP=E:\AStudyforDoc\StudyItem\AIinfra\InferLab-SpecDecode\tmp
+TMP=E:\AStudyforDoc\StudyItem\AIinfra\InferLab-SpecDecode\tmp
+TMPDIR=E:\AStudyforDoc\StudyItem\AIinfra\InferLab-SpecDecode\tmp
+windows_marker=windows-write-5a4e8159-97a2-45b2-9dae-18cbce7c7db2
+vhdx=E:\WSL\Ubuntu-24.04\ext4.vhdx
+vhdx_bytes=21788360704
+windows-write-5a4e8159-97a2-45b2-9dae-18cbce7c7db2
+wsl-write-uid=1000
+cross_read_write=verified
+windows_download_probe=E:\AStudyforDoc\StudyItem\AIinfra\InferLab-SpecDecode\models\Qwen3-8B-AWQ\config.json bytes=1042

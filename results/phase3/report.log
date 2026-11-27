@@ -1,0 +1,1 @@
+{"scheduled": 333, "recorded": 333, "missing": [], "unexpected": [], "statuses": {"ok": 311, "divergence": 22}, "oracle_files": 21, "diagnosed_differences": {"same-prefix numerical top-two reversal across combinations of KV history and current block": 22}, "differences_after_reference_eos": 11}

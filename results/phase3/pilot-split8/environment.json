@@ -1,0 +1,48 @@
+{
+  "date_utc": "2026-11-26T07:56:01.365359+00:00",
+  "python": "/home/aiinfra/.venvs/inferlab-specdecode/bin/python",
+  "python_version": "3.12.3",
+  "wsl": "Ubuntu-24.04",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU, 576.52, 8192 MiB, 192 MiB, 42, 1560 MHz",
+  "compute_capability": [
+    8,
+    6
+  ],
+  "cuda": "12.8",
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "triton": "3.4.0",
+    "transformers": "4.51.3",
+    "autoawq": "0.2.9",
+    "accelerate": "1.6.0",
+    "safetensors": "0.8.0",
+    "numpy": "2.5.4"
+  },
+  "target": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/models/Qwen3-8B-AWQ",
+  "draft_bf16": "/home/aiinfra/AIInfra/models/Qwen3-0.6B",
+  "draft_int4": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/models/Qwen3-0.6B-GPTQ-Int4",
+  "target_revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+  "attention": "sdpa",
+  "cache": "DynamicCache",
+  "gpu_device": "cuda:0",
+  "env": {
+    "HF_HOME": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface",
+    "HF_HUB_CACHE": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/hub",
+    "HF_XET_CACHE": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/xet",
+    "HF_DATASETS_CACHE": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/huggingface/datasets",
+    "XDG_CACHE_HOME": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache",
+    "PIP_CACHE_DIR": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/pip",
+    "UV_CACHE_DIR": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/uv",
+    "TMPDIR": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp",
+    "TMP": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp",
+    "TEMP": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp",
+    "TORCH_HOME": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/torch",
+    "TORCH_EXTENSIONS_DIR": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/torch-extensions",
+    "TORCHINDUCTOR_CACHE_DIR": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/torchinductor",
+    "TRITON_CACHE_DIR": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/triton",
+    "CUDA_CACHE_PATH": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/cuda",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1"
+  }
+}

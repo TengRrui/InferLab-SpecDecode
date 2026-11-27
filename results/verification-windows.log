@@ -1,0 +1,12 @@
+completed_at_local=11/26/2026 11:15:22
+manifest_files=11
+downloaded_model_file_bytes=6114566665
+weight_bytes=6098581864
+output=Speculative decoding 加速大模型推理，通过预测并提前生成部分 token，减少实际计算量，从而提升推理速度。
+generated_token_count=28
+full_gpu=True
+logits_shape=1x3x151936
+after_load_allocated_mib=5817.98
+after_load_reserved_mib=7024
+generation_peak_allocated_mib=5835.02
+generation_peak_reserved_mib=7034

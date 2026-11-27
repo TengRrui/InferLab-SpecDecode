@@ -1,0 +1,45 @@
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+quantized decoder block 1/28 in 3.74 s
+quantized decoder block 2/28 in 0.17 s
+quantized decoder block 3/28 in 0.18 s
+quantized decoder block 4/28 in 0.17 s
+quantized decoder block 5/28 in 0.17 s
+quantized decoder block 6/28 in 0.17 s
+quantized decoder block 7/28 in 0.18 s
+quantized decoder block 8/28 in 0.18 s
+quantized decoder block 9/28 in 0.16 s
+quantized decoder block 10/28 in 0.16 s
+quantized decoder block 11/28 in 0.16 s
+quantized decoder block 12/28 in 0.16 s
+quantized decoder block 13/28 in 0.16 s
+quantized decoder block 14/28 in 0.16 s
+quantized decoder block 15/28 in 0.17 s
+quantized decoder block 16/28 in 0.17 s
+quantized decoder block 17/28 in 0.17 s
+quantized decoder block 18/28 in 0.16 s
+quantized decoder block 19/28 in 0.17 s
+quantized decoder block 20/28 in 0.17 s
+quantized decoder block 21/28 in 0.16 s
+quantized decoder block 22/28 in 0.16 s
+quantized decoder block 23/28 in 0.16 s
+quantized decoder block 24/28 in 0.16 s
+quantized decoder block 25/28 in 0.16 s
+quantized decoder block 26/28 in 0.17 s
+quantized decoder block 27/28 in 0.16 s
+quantized decoder block 28/28 in 0.16 s
+saved 196 W4 projections to /mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/models/Qwen3-0.6B-GPTQ-Int4; 540176056 weight bytes

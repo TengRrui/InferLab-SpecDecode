@@ -1,0 +1,23 @@
+time=2026-11-26T11:30:08+08:00
+SOURCE TARGET FSTYPE
+E:\    /mnt/e 9p
+Filesystem         1B-blocks         Used    Available Use% Mounted on
+E:\            1000186310656 480440532992 519745777664  49% /mnt/e
+python=/home/aiinfra/.venvs/inferlab-specdecode/bin/python
+target=/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/models/Qwen3-8B-AWQ
+draft=/home/aiinfra/AIInfra/models/Qwen3-0.6B
+name, driver_version, memory.total [MiB], memory.used [MiB], memory.free [MiB]
+NVIDIA GeForce RTX 3070 Laptop GPU, 576.52, 8192 MiB, 50 MiB, 7971 MiB
+pid, used_gpu_memory [MiB]
+CPU(s):                                  20
+Model name:                              12th Gen Intel(R) Core(TM) i7-12700H
+CPU BF16 AVX512: no
+SPECDECODE_DRAFT config.json {'eos_token_id': 151645, 'bos_token_id': 151643, 'vocab_size': 151936, 'torch_dtype': 'bfloat16'}
+SPECDECODE_DRAFT generation_config.json {'eos_token_id': [151645, 151643], 'bos_token_id': 151643, 'pad_token_id': 151643, 'do_sample': True, 'top_k': 20, 'top_p': 0.95, 'temperature': 0.6}
+SPECDECODE_DRAFT tokenizer {'bos_token': None, 'pad_token': '<|endoftext|>', 'eos_token': '<|im_end|>'} thinking flag True
+SPECDECODE_TARGET config.json {'eos_token_id': 151645, 'bos_token_id': 151643, 'vocab_size': 151936, 'torch_dtype': 'float16'}
+SPECDECODE_TARGET generation_config.json {'eos_token_id': [151645, 151643], 'bos_token_id': 151643, 'pad_token_id': 151643, 'do_sample': True, 'top_k': 20, 'top_p': 0.95, 'temperature': 0.6}
+SPECDECODE_TARGET tokenizer {'bos_token': None, 'pad_token': '<|endoftext|>', 'eos_token': '<|im_end|>'} thinking flag True
+torch 2.8.0+cu128 transformers 4.51.3
+tempfile /mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/tmp
+bash: line 31: rg: command not found

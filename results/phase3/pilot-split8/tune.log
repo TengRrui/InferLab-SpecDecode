@@ -1,0 +1,63 @@
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:43<00:43, 43.08s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:53<00:00, 23.77s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:53<00:00, 26.67s/it]
+dev-profile dev-qa-128 fixed target 0 ok 1.782
+dev-profile dev-code-128 fixed target 0 ok 1.739
+dev-profile dev-structured-128 fixed target 0 ok 1.826
+dev-profile dev-qa-128 fixed bf16-k1 0 ok 1.769
+dev-profile dev-code-128 fixed bf16-k1 0 ok 2.224
+dev-profile dev-structured-128 fixed bf16-k1 0 ok 1.991
+dev-profile dev-code-512 fixed target 0 ok 2.546
+dev-profile dev-structured-512 fixed target 0 ok 3.169
+dev-profile dev-qa-512 fixed target 0 ok 3.099
+dev-profile dev-code-512 fixed bf16-k1 0 ok 2.626
+dev-profile dev-structured-512 fixed bf16-k1 0 ok 2.597
+dev-profile dev-qa-512 fixed bf16-k1 0 ok 2.354
+dev-profile dev-structured-1024 fixed target 0 ok 3.64
+dev-profile dev-qa-1024 fixed target 0 ok 3.556
+dev-profile dev-code-1024 fixed target 0 ok 3.6
+dev-profile dev-structured-1024 fixed bf16-k1 0 ok 3.499
+dev-profile dev-qa-1024 fixed bf16-k1 0 ok 3.359
+dev-profile dev-code-1024 fixed bf16-k1 0 ok 3.22
+tune dev-qa-128 fixed adaptive--0.08 0 ok 1.894
+tune dev-qa-128 fixed adaptive-+0.00 0 ok 1.933
+tune dev-qa-128 fixed adaptive-+0.12 0 ok 1.819
+tune dev-code-128 fixed adaptive-+0.00 0 ok 1.9
+tune dev-code-128 fixed adaptive-+0.12 0 ok 1.943
+tune dev-code-128 fixed adaptive--0.08 0 ok 1.965
+tune dev-structured-128 fixed adaptive-+0.12 0 ok 1.224
+tune dev-structured-128 fixed adaptive--0.08 0 ok 1.193
+tune dev-structured-128 fixed adaptive-+0.00 0 ok 1.236
+tune dev-code-512 fixed adaptive-+0.00 0 ok 2.702
+tune dev-code-512 fixed adaptive-+0.12 0 ok 2.672
+tune dev-code-512 fixed adaptive--0.08 0 ok 2.514
+tune dev-structured-512 fixed adaptive-+0.12 0 ok 2.305
+tune dev-structured-512 fixed adaptive--0.08 0 ok 2.252
+tune dev-structured-512 fixed adaptive-+0.00 0 ok 2.342
+tune dev-qa-512 fixed adaptive--0.08 0 ok 2.415
+tune dev-qa-512 fixed adaptive-+0.00 0 ok 2.502
+tune dev-qa-512 fixed adaptive-+0.12 0 ok 2.601
+tune dev-structured-1024 fixed adaptive-+0.12 0 ok 4.08
+tune dev-structured-1024 fixed adaptive--0.08 0 ok 3.806
+tune dev-structured-1024 fixed adaptive-+0.00 0 ok 3.853
+tune dev-qa-1024 fixed adaptive--0.08 0 ok 3.269
+tune dev-qa-1024 fixed adaptive-+0.00 0 ok 3.338
+tune dev-qa-1024 fixed adaptive-+0.12 0 ok 3.594
+tune dev-code-1024 fixed adaptive-+0.00 0 ok 3.97
+tune dev-code-1024 fixed adaptive-+0.12 0 ok 3.687
+tune dev-code-1024 fixed adaptive--0.08 0 ok 4.04
+selected 1 adaptive--0.08 {'start_k': 1, 'window': 4, 'explore_rounds': 2, 'online_weight': 0.5, 'draft_ms': 32.56992707502713, 'verify_ms': 69.64393615722656, 'target_ms': 69.56297302246094, 'margin': -0.08}

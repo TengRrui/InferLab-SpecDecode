@@ -1,0 +1,132 @@
+time=2026-11-26T10:43:30+08:00
+distro=Ubuntu-24.04
+kernel=6.18.58.1-microsoft-standard-WSL2
+/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode
+E:\AStudyforDoc\StudyItem\AIinfra\InferLab-SpecDecode
+/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode
+SOURCE TARGET FSTYPE OPTIONS
+E:\    /mnt/e 9p     rw,noatime,aname=drvfs;path=E:\;uid=1000;gid=1000;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6
+Filesystem         1B-blocks         Used    Available Use% Mounted on
+E:\            1000186310656 467237187584 532949123072  47% /mnt/e
+SOURCE   TARGET FSTYPE OPTIONS
+/dev/sdd /      ext4   rw,relatime,discard,errors=remount-ro,data=ordered
+Filesystem         1B-blocks        Used     Available Use% Mounted on
+/dev/sdd       1081101176832 19888713728 1006220107776   2% /
+windows-write-5a4e8159-97a2-45b2-9dae-18cbce7c7db2
+name, driver_version, memory.total [MiB], memory.used [MiB], memory.free [MiB]
+NVIDIA GeForce RTX 3070 Laptop GPU, 576.52, 8192 MiB, 50 MiB, 7971 MiB
+/home/aiinfra/AIInfra/inferlab
+/home/aiinfra/AIInfra/models/Qwen3-0.6B
+total 60
+drwxr-xr-x 2 aiinfra aiinfra  4096 Oct 22 10:38 __pycache__
+-rw-r--r-- 1 aiinfra aiinfra 10113 Oct 22 09:45 analyze_release.py
+-rw-r--r-- 1 aiinfra aiinfra  9049 Oct 22 09:18 audit_repository.py
+-rw-r--r-- 1 aiinfra aiinfra  2299 Oct 22 09:18 check_environment.py
+-rw-r--r-- 1 aiinfra aiinfra  8029 Oct 22 10:04 demo.py
+-rw-r--r-- 1 aiinfra aiinfra  1063 Oct 22 09:12 env.sh
+-rw-r--r-- 1 aiinfra aiinfra  5729 Oct 22 10:33 export_public.py
+-rw-r--r-- 1 aiinfra aiinfra  7223 Oct 22 09:59 reproduce_release.py
+
+/home/aiinfra/AIInfra/inferlab/scripts/env.sh
+#!/usr/bin/env bash
+# Shared setup for a prepared interpreter. This script never installs packages.
+INFERLAB_PROJECT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+if [[ -n "${INFERLAB_PYTHON:-}" ]]; then
+  if [[ ! -x "$INFERLAB_PYTHON" ]]; then
+    printf 'INFERLAB_PYTHON must name an executable Python interpreter: %s\n' "$INFERLAB_PYTHON" >&2
+    return 1
+  fi
+elif [[ -n "${INFERLAB_ACTIVATE:-}" ]]; then
+  if [[ ! -f "$INFERLAB_ACTIVATE" ]]; then
+    printf 'INFERLAB_ACTIVATE does not exist: %s\n' "$INFERLAB_ACTIVATE" >&2
+    return 1
+  fi
+  source "$INFERLAB_ACTIVATE"
+  INFERLAB_PYTHON="$(command -v python)"
+elif [[ -n "${VIRTUAL_ENV:-}" && -x "$VIRTUAL_ENV/bin/python" ]]; then
+  INFERLAB_PYTHON="$VIRTUAL_ENV/bin/python"
+elif [[ -f "$INFERLAB_PROJECT_ROOT/../activate.sh" ]]; then
+  source "$INFERLAB_PROJECT_ROOT/../activate.sh"
+  INFERLAB_PYTHON="$(command -v python)"
+else
+  INFERLAB_PYTHON="$(command -v python3 || command -v python)"
+fi
+export INFERLAB_PROJECT_ROOT INFERLAB_PYTHON
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+
+
+/home/aiinfra/AIInfra/inferlab/run_baseline.sh
+#!/usr/bin/env bash
+set -euo pipefail
+INFERLAB_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+source "$INFERLAB_ROOT/scripts/env.sh"
+cd "$INFERLAB_ROOT"
+exec "$INFERLAB_PYTHON" -m benchmarks.run "$@"
+
+/home/aiinfra/AIInfra/inferlab/run_demo.sh
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+source scripts/env.sh
+exec "$INFERLAB_PYTHON" -m scripts.demo "$@"
+
+Legacy model configuration and files
+{
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1024,
+  "initializer_range": 0.02,
+  "intermediate_size": 3072,
+  "max_position_embeddings": 40960,
+  "max_window_layers": 28,
+  "model_type": "qwen3",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 8,
+  "rms_norm_eps": 1e-06,
+  "rope_scaling": null,
+  "rope_theta": 1000000,
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.51.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}LICENSE	11343
+README.md	13965
+config.json	726
+generation_config.json	239
+merges.txt	1671853
+model.safetensors	1503300328
+tokenizer.json	11422654
+tokenizer_config.json	9732
+vocab.json	2776833
+
+Existing Python environments and cache locations
+-rw-r--r--  1 aiinfra aiinfra   72 Oct 21 09:55 /home/aiinfra/AIInfra/activate.sh
+drwxr-xr-x 11 aiinfra aiinfra 4096 Oct 22 20:15 /home/aiinfra/AIInfra/cache
+-rwxr-xr-x  1 aiinfra aiinfra 2456 Oct 21 10:30 /home/aiinfra/AIInfra/download_qwen3.py
+-rw-r--r--  1 aiinfra aiinfra  439 Oct 21 09:55 /home/aiinfra/AIInfra/env.sh
+drwxr-xr-x 17 aiinfra aiinfra 4096 Oct 22 20:11 /home/aiinfra/AIInfra/inferlab
+drwxr-xr-x 10 aiinfra aiinfra 4096 Oct 21 20:54 /home/aiinfra/AIInfra/inferlab-phase3-reference
+drwx------  6 aiinfra aiinfra 4096 Nov 25 21:10 /home/aiinfra/AIInfra/inferlab-prefill-l8wezcsp
+drwxr-xr-x  3 aiinfra aiinfra 4096 Oct 21 10:31 /home/aiinfra/AIInfra/models
+drwxr-xr-x  5 aiinfra aiinfra 4096 Oct 21 10:10 /home/aiinfra/AIInfra/nano-vllm
+drwxr-xr-x  2 aiinfra aiinfra 4096 Oct 21 10:51 /home/aiinfra/AIInfra/results
+-rwxr-xr-x  1 aiinfra aiinfra 3717 Oct 21 10:41 /home/aiinfra/AIInfra/run_qwen3.py
+drwxr-xr-x 32 aiinfra aiinfra 4096 Nov 11 17:40 /home/aiinfra/AIInfra/tmp
+-rwxr-xr-x  1 aiinfra aiinfra 3683 Oct 21 10:06 /home/aiinfra/AIInfra/verify_gpu_kernels.py
+-rwxr-xr-x  1 aiinfra aiinfra 2126 Oct 21 10:06 /home/aiinfra/AIInfra/verify_torch_cuda.py
+-rwxr-xr-x  1 aiinfra aiinfra  617 Oct 21 10:08 /home/aiinfra/AIInfra/windows-proxy.sh
+/usr/bin/python3
+/usr/bin/pip
+/usr/bin/curl
+Python 3.12.3

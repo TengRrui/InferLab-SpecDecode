@@ -1,0 +1,6 @@
+Verified 333 phase-3 records and 22 diagnosed divergences; 18 old/new historical ID regressions.
+Verified 12 clean target references, 216/216 full output ID matches, six balanced permutations on every prompt.
+Independent throughput recomputation: target 10.263818, old 10.175794, new 10.966086 tokens/s; both paired 95% intervals reproduced.
+Verified 9 triggered prompts, 54 draft and 54 verify calls avoided, 30 CUDA Event requests, 10 paired semantic timelines and 3 Kineto captures.
+Verified 36 representative wall timings, 51 local document links, the PNG/SVG, Python syntax and STATE.json.
+Verified the documented WSL single-request entry returned 夜晚, IDs [108036, 151645], with no first-round draft or verify forward.

@@ -1,0 +1,53 @@
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:44<00:44, 44.42s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:55<00:00, 25.09s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:55<00:00, 27.99s/it]
+slower 1 old 0.441 True
+slower 1 new 0.325 True
+slower 1 target 0.253 True
+longer-request 1 old 3.377 True
+longer-request 1 target 2.515 True
+longer-request 1 new 2.531 True
+longer-request 2 new 2.47 True
+longer-request 2 old 2.628 True
+longer-request 2 target 2.732 True
+slower 2 old 0.455 True
+slower 2 target 0.313 True
+slower 2 new 0.375 True
+slower 3 new 0.438 True
+slower 3 old 0.537 True
+slower 3 target 0.274 True
+longer-request 3 new 2.606 True
+longer-request 3 target 2.755 True
+longer-request 3 old 2.55 True
+longer-request 4 target 2.506 True
+longer-request 4 old 2.65 True
+longer-request 4 new 2.358 True
+slower 4 new 0.318 True
+slower 4 target 0.27 True
+slower 4 old 0.466 True
+slower 5 target 0.26 True
+slower 5 old 0.48 True
+slower 5 new 0.334 True
+longer-request 5 target 2.42 True
+longer-request 5 new 2.406 True
+longer-request 5 old 2.999 True
+longer-request 6 old 2.785 True
+longer-request 6 new 2.883 True
+longer-request 6 target 2.666 True
+slower 6 target 0.309 True
+slower 6 new 0.362 True
+slower 6 old 0.471 True
