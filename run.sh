@@ -71,12 +71,25 @@ case "$command" in
     export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1
     exec "$SPECDECODE_PYTHON" -u -m scripts.phase4 "$@"
     ;;
+  online-serve|online-bench|online-suite|backend)
+    export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+    case "$command" in
+      online-serve) module=scripts.serve8 ;;
+      online-bench) module=scripts.online_bench ;;
+      online-suite) module=scripts.online_suite ;;
+      backend) module=scripts.backend_bench ;;
+    esac
+    exec "$SPECDECODE_PYTHON" -u -m "$module" "$@"
+    ;;
+  marlin-init)
+    exec "$SPECDECODE_PYTHON" -u -m scripts.prepare_marlin "$@"
+    ;;
   quant)
     export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1
     exec "$SPECDECODE_PYTHON" -u -m scripts.quantize_draft "$@"
     ;;
   *)
-    printf 'Usage: bash run.sh {bootstrap|preflight|download [--config-only]|install|smoke|spec|perf|quant|opt}\n' >&2
+    printf 'Usage: bash run.sh {bootstrap|preflight|download [--config-only]|install|smoke|spec|perf|quant|opt|online-serve|online-bench|online-suite|marlin-init|backend}\n' >&2
     exit 2
     ;;
 esac

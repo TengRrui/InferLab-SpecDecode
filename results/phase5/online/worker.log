@@ -1,0 +1,18 @@
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:32<00:32, 32.74s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:42<00:00, 19.11s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:42<00:00, 21.15s/it]
+{"port": 18081, "ready": true, "worker_alive": true, "pid": 396, "error": null, "clock": "CLOCK_MONOTONIC_RAW", "info": {"backend": "autoawq", "quantized_projections": 252, "projection_shapes": [{"in_features": 4096, "out_features": 1024, "layers": 72}, {"in_features": 4096, "out_features": 4096, "layers": 72}, {"in_features": 4096, "out_features": 12288, "layers": 72}, {"in_features": 12288, "out_features": 4096, "layers": 36}], "awq_bits": 4, "split_k_iters": 1, "dequant_matmul_min_rows": 1024, "model": "Qwen3-8B-AWQ", "model_class": "Qwen3ForCausalLM", "device": "cuda:0", "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU", "device_total_bytes": 8589410304, "weight_resident_allocated_bytes": 6100595200, "kv_bytes_per_token": 147456, "cache": "DynamicCache", "generation": "greedy", "batch_size": 1}, "policy": "serial", "chunk_size": 64, "max_active": 8, "max_pending": 32, "max_context": 4096, "max_output_tokens": 128, "pending": 0, "active": 0, "live": 0, "retained": 0, "reserved_kv_tokens": 0, "peak_reserved_kv_tokens": 0, "kv_budget_tokens": 8192}

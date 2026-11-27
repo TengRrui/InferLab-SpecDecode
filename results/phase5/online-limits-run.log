@@ -1,0 +1,5 @@
+capacity capacity_rejected True
+cancel cancelled True
+timeout timeout True
+after_cancel_timeout completed True
+natural_eos completed True

@@ -1,0 +1,429 @@
+{
+  "created_utc": "2026-11-27T03:50:12.149509+00:00",
+  "clock": "CLOCK_MONOTONIC_RAW",
+  "unix_timestamps": "time.time() at send, ack, token receipt and terminal/error",
+  "repeats": 3,
+  "client_levels": [
+    1,
+    2,
+    4
+  ],
+  "measured_policies": [
+    "serial",
+    "full_prefill",
+    "chunked"
+  ],
+  "policy_settings": {
+    "serial": {
+      "policy": "serial",
+      "chunk_size": 1536
+    },
+    "full_prefill": {
+      "policy": "interleaved",
+      "chunk_size": 1536
+    },
+    "chunked": {
+      "policy": "interleaved",
+      "chunk_size": 256
+    }
+  },
+  "example_slo": {
+    "client_ttft_limit_s": 4.0,
+    "client_max_itl_limit_s": 0.8
+  },
+  "cases": [
+    {
+      "case_id": "reference-sentinel",
+      "stage": "reference",
+      "policy": "serial",
+      "trace_ids": [
+        "sentinel"
+      ],
+      "clients": 1,
+      "repeat": 0
+    },
+    {
+      "case_id": "reference-D-long-0",
+      "stage": "reference",
+      "policy": "serial",
+      "trace_ids": [
+        "D-long-0"
+      ],
+      "clients": 1,
+      "repeat": 0
+    },
+    {
+      "case_id": "reference-D-long-1",
+      "stage": "reference",
+      "policy": "serial",
+      "trace_ids": [
+        "D-long-1"
+      ],
+      "clients": 1,
+      "repeat": 0
+    },
+    {
+      "case_id": "reference-D-long-2",
+      "stage": "reference",
+      "policy": "serial",
+      "trace_ids": [
+        "D-long-2"
+      ],
+      "clients": 1,
+      "repeat": 0
+    },
+    {
+      "case_id": "warmup-serial",
+      "stage": "warmup",
+      "policy": "serial",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0",
+        "D-long-1",
+        "D-long-2"
+      ],
+      "clients": 4,
+      "repeat": 0
+    },
+    {
+      "case_id": "warmup-full_prefill",
+      "stage": "warmup",
+      "policy": "full_prefill",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0",
+        "D-long-1",
+        "D-long-2"
+      ],
+      "clients": 4,
+      "repeat": 0
+    },
+    {
+      "case_id": "warmup-chunked",
+      "stage": "warmup",
+      "policy": "chunked",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0",
+        "D-long-1",
+        "D-long-2"
+      ],
+      "clients": 4,
+      "repeat": 0
+    },
+    {
+      "case_id": "r1-c1-serial",
+      "stage": "measured",
+      "policy": "serial",
+      "trace_ids": [
+        "sentinel"
+      ],
+      "clients": 1,
+      "repeat": 1
+    },
+    {
+      "case_id": "r1-c1-full_prefill",
+      "stage": "measured",
+      "policy": "full_prefill",
+      "trace_ids": [
+        "sentinel"
+      ],
+      "clients": 1,
+      "repeat": 1
+    },
+    {
+      "case_id": "r1-c1-chunked",
+      "stage": "measured",
+      "policy": "chunked",
+      "trace_ids": [
+        "sentinel"
+      ],
+      "clients": 1,
+      "repeat": 1
+    },
+    {
+      "case_id": "r1-c2-full_prefill",
+      "stage": "measured",
+      "policy": "full_prefill",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0"
+      ],
+      "clients": 2,
+      "repeat": 1
+    },
+    {
+      "case_id": "r1-c2-chunked",
+      "stage": "measured",
+      "policy": "chunked",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0"
+      ],
+      "clients": 2,
+      "repeat": 1
+    },
+    {
+      "case_id": "r1-c2-serial",
+      "stage": "measured",
+      "policy": "serial",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0"
+      ],
+      "clients": 2,
+      "repeat": 1
+    },
+    {
+      "case_id": "r1-c4-chunked",
+      "stage": "measured",
+      "policy": "chunked",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0",
+        "D-long-1",
+        "D-long-2"
+      ],
+      "clients": 4,
+      "repeat": 1
+    },
+    {
+      "case_id": "r1-c4-serial",
+      "stage": "measured",
+      "policy": "serial",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0",
+        "D-long-1",
+        "D-long-2"
+      ],
+      "clients": 4,
+      "repeat": 1
+    },
+    {
+      "case_id": "r1-c4-full_prefill",
+      "stage": "measured",
+      "policy": "full_prefill",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0",
+        "D-long-1",
+        "D-long-2"
+      ],
+      "clients": 4,
+      "repeat": 1
+    },
+    {
+      "case_id": "r2-c2-chunked",
+      "stage": "measured",
+      "policy": "chunked",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0"
+      ],
+      "clients": 2,
+      "repeat": 2
+    },
+    {
+      "case_id": "r2-c2-serial",
+      "stage": "measured",
+      "policy": "serial",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0"
+      ],
+      "clients": 2,
+      "repeat": 2
+    },
+    {
+      "case_id": "r2-c2-full_prefill",
+      "stage": "measured",
+      "policy": "full_prefill",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0"
+      ],
+      "clients": 2,
+      "repeat": 2
+    },
+    {
+      "case_id": "r2-c4-serial",
+      "stage": "measured",
+      "policy": "serial",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0",
+        "D-long-1",
+        "D-long-2"
+      ],
+      "clients": 4,
+      "repeat": 2
+    },
+    {
+      "case_id": "r2-c4-full_prefill",
+      "stage": "measured",
+      "policy": "full_prefill",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0",
+        "D-long-1",
+        "D-long-2"
+      ],
+      "clients": 4,
+      "repeat": 2
+    },
+    {
+      "case_id": "r2-c4-chunked",
+      "stage": "measured",
+      "policy": "chunked",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0",
+        "D-long-1",
+        "D-long-2"
+      ],
+      "clients": 4,
+      "repeat": 2
+    },
+    {
+      "case_id": "r2-c1-full_prefill",
+      "stage": "measured",
+      "policy": "full_prefill",
+      "trace_ids": [
+        "sentinel"
+      ],
+      "clients": 1,
+      "repeat": 2
+    },
+    {
+      "case_id": "r2-c1-chunked",
+      "stage": "measured",
+      "policy": "chunked",
+      "trace_ids": [
+        "sentinel"
+      ],
+      "clients": 1,
+      "repeat": 2
+    },
+    {
+      "case_id": "r2-c1-serial",
+      "stage": "measured",
+      "policy": "serial",
+      "trace_ids": [
+        "sentinel"
+      ],
+      "clients": 1,
+      "repeat": 2
+    },
+    {
+      "case_id": "r3-c4-full_prefill",
+      "stage": "measured",
+      "policy": "full_prefill",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0",
+        "D-long-1",
+        "D-long-2"
+      ],
+      "clients": 4,
+      "repeat": 3
+    },
+    {
+      "case_id": "r3-c4-chunked",
+      "stage": "measured",
+      "policy": "chunked",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0",
+        "D-long-1",
+        "D-long-2"
+      ],
+      "clients": 4,
+      "repeat": 3
+    },
+    {
+      "case_id": "r3-c4-serial",
+      "stage": "measured",
+      "policy": "serial",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0",
+        "D-long-1",
+        "D-long-2"
+      ],
+      "clients": 4,
+      "repeat": 3
+    },
+    {
+      "case_id": "r3-c1-chunked",
+      "stage": "measured",
+      "policy": "chunked",
+      "trace_ids": [
+        "sentinel"
+      ],
+      "clients": 1,
+      "repeat": 3
+    },
+    {
+      "case_id": "r3-c1-serial",
+      "stage": "measured",
+      "policy": "serial",
+      "trace_ids": [
+        "sentinel"
+      ],
+      "clients": 1,
+      "repeat": 3
+    },
+    {
+      "case_id": "r3-c1-full_prefill",
+      "stage": "measured",
+      "policy": "full_prefill",
+      "trace_ids": [
+        "sentinel"
+      ],
+      "clients": 1,
+      "repeat": 3
+    },
+    {
+      "case_id": "r3-c2-serial",
+      "stage": "measured",
+      "policy": "serial",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0"
+      ],
+      "clients": 2,
+      "repeat": 3
+    },
+    {
+      "case_id": "r3-c2-full_prefill",
+      "stage": "measured",
+      "policy": "full_prefill",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0"
+      ],
+      "clients": 2,
+      "repeat": 3
+    },
+    {
+      "case_id": "r3-c2-chunked",
+      "stage": "measured",
+      "policy": "chunked",
+      "trace_ids": [
+        "sentinel",
+        "D-long-0"
+      ],
+      "clients": 2,
+      "repeat": 3
+    }
+  ],
+  "reference": "Full, isolated greedy generation under the serial policy for each prompt.",
+  "warmup": "One unmeasured four-client burst per selected policy after serial references.",
+  "order": "Rotate client levels and policy position across paired repetitions.",
+  "goodput": "Completed requests meeting both example limits and matching every serial output ID and, when supplied, every independent HF oracle ID, divided by total client measurement wall seconds. Each window begins with its first POST and ends at its last client terminal/error. Token goodput uses tokens from the same qualifying requests.",
+  "p95": "Linear interpolation at (n-1)*0.95 over all observed client TTFTs, including requests which later fail; n and failure counts are reported.",
+  "independent_oracle": "online-oracle.json",
+  "base_url": "http://127.0.0.1:18081",
+  "httpx_version": "0.28.1"
+}

@@ -1,0 +1,90 @@
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+Traceback (most recent call last):
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/triton/language/core.py", line 42, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/triton/language/core.py", line 2045, in dot
+    return _semantic.dot(input, other, acc, input_precision, max_num_imprecise_acc, out_dtype)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/triton/language/semantic.py", line 1479, in dot
+    assert lhs.dtype == rhs.dtype, f"Both operands must be same dtype. Got {lhs.dtype} and {rhs.dtype}"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Both operands must be same dtype. Got fp16 and bf16
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/scripts/backend_bench.py", line 549, in <module>
+    main()
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/scripts/backend_bench.py", line 541, in main
+    result = check_layer(args.layer)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/src/phase5_backend_check.py", line 69, in check_layer
+    outputs[backend] = {m: holder.proj(x.cuda()[None])[0].cpu() for m, x in inputs.items()}
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/modules/linear/gemm.py", line 273, in forward
+    out = WQLinearMMFunction.apply(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/torch/autograd/function.py", line 576, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/modules/linear/gemm.py", line 67, in forward
+    out = awq_gemm_triton(
+          ^^^^^^^^^^^^^^^^
+  File "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/src/awq_reduction.py", line 12, in single
+    return original(input, qweight, scales, qzeros, split_k_iters=1, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/modules/triton/gemm.py", line 343, in awq_gemm_triton
+    awq_gemm_kernel[grid](
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/triton/runtime/jit.py", line 390, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/triton/runtime/jit.py", line 594, in run
+    kernel = self.compile(src, target=target, options=options.__dict__)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/triton/compiler/compiler.py", line 339, in compile
+    module = src.make_ir(options, codegen_fns, module_map, context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/triton/compiler/compiler.py", line 83, in make_ir
+    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+triton.compiler.errors.CompilationError: at 108:22:
+        masks_s = masks_sk[:, None] & masks_sn[None, :]
+        scales_ptrs = scales_ptr + offsets_s
+        scales = tl.load(scales_ptrs, mask=masks_s)
+        scales = tl.broadcast_to(scales, (BLOCK_SIZE_K, BLOCK_SIZE_N))
+
+        b = (b >> shifts) & 0xF
+        zeros = (zeros >> shifts) & 0xF
+        b = (b - zeros) * scales
+        b = b.to(c_ptr.type.element_ty)
+
+        # Accumulate results.
+        accumulator = tl.dot(a, b, accumulator, out_dtype=accumulator_dtype)
+                      ^

@@ -1,0 +1,817 @@
+{
+  "health_before": {
+    "ready": true,
+    "worker_alive": true,
+    "pid": 8924,
+    "cuda_allocator": {
+      "device": "cuda:0",
+      "allocated_bytes": 6099675648,
+      "reserved_bytes": 7340032000,
+      "peak_allocated_bytes": 6099675648,
+      "peak_reserved_bytes": 7340032000
+    },
+    "error": null,
+    "clock": "CLOCK_MONOTONIC_RAW",
+    "info": {
+      "backend": "marlin",
+      "quantized_projections": 252,
+      "projection_shapes": [
+        {
+          "in_features": 4096,
+          "out_features": 1024,
+          "layers": 72
+        },
+        {
+          "in_features": 4096,
+          "out_features": 4096,
+          "layers": 72
+        },
+        {
+          "in_features": 4096,
+          "out_features": 12288,
+          "layers": 72
+        },
+        {
+          "in_features": 12288,
+          "out_features": 4096,
+          "layers": 36
+        }
+      ],
+      "library": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/phase5-marlin/_C.abi3.so",
+      "native_abi": "vLLM 0.10.2",
+      "awq_bits": 4,
+      "fp32_reduce": true,
+      "atomic_add": false,
+      "operator": "torch.ops._C.gptq_marlin_gemm",
+      "model": "Qwen3-8B-AWQ",
+      "model_class": "Qwen3ForCausalLM",
+      "device": "cuda:0",
+      "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+      "device_total_bytes": 8589410304,
+      "weight_resident_allocated_bytes": 6099675648,
+      "kv_bytes_per_token": 147456,
+      "cache": "DynamicCache",
+      "generation": "greedy",
+      "batch_size": 1
+    },
+    "policy": "serial",
+    "chunk_size": 64,
+    "max_active": 8,
+    "max_pending": 32,
+    "max_context": 4096,
+    "max_output_tokens": 128,
+    "pending": 0,
+    "active": 0,
+    "live": 0,
+    "retained": 0,
+    "reserved_kv_tokens": 0,
+    "peak_reserved_kv_tokens": 0,
+    "kv_budget_tokens": 1536
+  },
+  "health_after": {
+    "ready": true,
+    "worker_alive": true,
+    "pid": 8924,
+    "cuda_allocator": {
+      "device": "cuda:0",
+      "allocated_bytes": 6108195328,
+      "reserved_bytes": 7369392128,
+      "peak_allocated_bytes": 6141818368,
+      "peak_reserved_bytes": 7369392128
+    },
+    "error": null,
+    "clock": "CLOCK_MONOTONIC_RAW",
+    "info": {
+      "backend": "marlin",
+      "quantized_projections": 252,
+      "projection_shapes": [
+        {
+          "in_features": 4096,
+          "out_features": 1024,
+          "layers": 72
+        },
+        {
+          "in_features": 4096,
+          "out_features": 4096,
+          "layers": 72
+        },
+        {
+          "in_features": 4096,
+          "out_features": 12288,
+          "layers": 72
+        },
+        {
+          "in_features": 12288,
+          "out_features": 4096,
+          "layers": 36
+        }
+      ],
+      "library": "/mnt/e/AStudyforDoc/StudyItem/AIinfra/InferLab-SpecDecode/cache/phase5-marlin/_C.abi3.so",
+      "native_abi": "vLLM 0.10.2",
+      "awq_bits": 4,
+      "fp32_reduce": true,
+      "atomic_add": false,
+      "operator": "torch.ops._C.gptq_marlin_gemm",
+      "model": "Qwen3-8B-AWQ",
+      "model_class": "Qwen3ForCausalLM",
+      "device": "cuda:0",
+      "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+      "device_total_bytes": 8589410304,
+      "weight_resident_allocated_bytes": 6099675648,
+      "kv_bytes_per_token": 147456,
+      "cache": "DynamicCache",
+      "generation": "greedy",
+      "batch_size": 1
+    },
+    "policy": "serial",
+    "chunk_size": 64,
+    "max_active": 8,
+    "max_pending": 32,
+    "max_context": 4096,
+    "max_output_tokens": 128,
+    "pending": 0,
+    "active": 0,
+    "live": 0,
+    "retained": 5,
+    "reserved_kv_tokens": 0,
+    "peak_reserved_kv_tokens": 191,
+    "kv_budget_tokens": 1536
+  },
+  "cases": [
+    {
+      "name": "capacity",
+      "http_status": 202,
+      "input_tokens": 1536,
+      "events": [
+        {
+          "type": "terminal",
+          "request_id": "9dfe957c-a685-4255-9883-eafb243a3833",
+          "trace_id": "capacity",
+          "status": "capacity_rejected",
+          "finish_reason": "capacity_rejected",
+          "error": "request exceeds the configured KV token budget",
+          "error_code": "kv_capacity",
+          "arrival": 2188.19063031,
+          "engine_entered": null,
+          "first_scheduled": null,
+          "first_token": null,
+          "token_times": [],
+          "completed": 2188.190753499,
+          "server_time_raw": 2188.190753499,
+          "input_tokens": 1536,
+          "output_tokens": 0,
+          "token_ids": [],
+          "text": "",
+          "max_tokens": 8,
+          "policy": "serial",
+          "chunk_size": 64,
+          "prefill_steps": 0,
+          "prefill_spans": [],
+          "max_prefill_step_tokens": 0,
+          "decode_steps": 0,
+          "reserved_kv_tokens": 0
+        }
+      ],
+      "terminal": {
+        "type": "terminal",
+        "request_id": "9dfe957c-a685-4255-9883-eafb243a3833",
+        "trace_id": "capacity",
+        "status": "capacity_rejected",
+        "finish_reason": "capacity_rejected",
+        "error": "request exceeds the configured KV token budget",
+        "error_code": "kv_capacity",
+        "arrival": 2188.19063031,
+        "engine_entered": null,
+        "first_scheduled": null,
+        "first_token": null,
+        "token_times": [],
+        "completed": 2188.190753499,
+        "server_time_raw": 2188.190753499,
+        "input_tokens": 1536,
+        "output_tokens": 0,
+        "token_ids": [],
+        "text": "",
+        "max_tokens": 8,
+        "policy": "serial",
+        "chunk_size": 64,
+        "prefill_steps": 0,
+        "prefill_spans": [],
+        "max_prefill_step_tokens": 0,
+        "decode_steps": 0,
+        "reserved_kv_tokens": 0
+      },
+      "stream_ids": [],
+      "agrees_with_terminal": true,
+      "passed": true
+    },
+    {
+      "name": "cancel",
+      "http_status": 202,
+      "input_tokens": 128,
+      "events": [
+        {
+          "type": "token",
+          "request_id": "5876d784-4ef0-479c-9664-aeb43216adbe",
+          "trace_id": "cancel",
+          "ordinal": 1,
+          "token_id": 975,
+          "server_time_raw": 2188.5704224,
+          "phase": "prefill"
+        },
+        {
+          "type": "token",
+          "request_id": "5876d784-4ef0-479c-9664-aeb43216adbe",
+          "trace_id": "cancel",
+          "ordinal": 2,
+          "token_id": 11,
+          "server_time_raw": 2188.666845874,
+          "phase": "decode"
+        },
+        {
+          "type": "terminal",
+          "request_id": "5876d784-4ef0-479c-9664-aeb43216adbe",
+          "trace_id": "cancel",
+          "status": "cancelled",
+          "finish_reason": "cancelled",
+          "error": "client cancellation",
+          "error_code": null,
+          "arrival": 2188.193722942,
+          "engine_entered": 2188.193901302,
+          "first_scheduled": 2188.193904334,
+          "first_token": 2188.5704224,
+          "token_times": [
+            2188.5704224,
+            2188.666845874
+          ],
+          "completed": 2188.715200559,
+          "server_time_raw": 2188.715200559,
+          "input_tokens": 128,
+          "output_tokens": 2,
+          "token_ids": [
+            975,
+            11
+          ],
+          "text": " work,",
+          "max_tokens": 64,
+          "policy": "serial",
+          "chunk_size": 64,
+          "prefill_steps": 1,
+          "prefill_spans": [
+            {
+              "start": 2188.193904334,
+              "end": 2188.5704224,
+              "input_tokens": 128
+            }
+          ],
+          "max_prefill_step_tokens": 128,
+          "decode_steps": 2,
+          "reserved_kv_tokens": 191
+        }
+      ],
+      "cancel_http_status": 202,
+      "terminal": {
+        "type": "terminal",
+        "request_id": "5876d784-4ef0-479c-9664-aeb43216adbe",
+        "trace_id": "cancel",
+        "status": "cancelled",
+        "finish_reason": "cancelled",
+        "error": "client cancellation",
+        "error_code": null,
+        "arrival": 2188.193722942,
+        "engine_entered": 2188.193901302,
+        "first_scheduled": 2188.193904334,
+        "first_token": 2188.5704224,
+        "token_times": [
+          2188.5704224,
+          2188.666845874
+        ],
+        "completed": 2188.715200559,
+        "server_time_raw": 2188.715200559,
+        "input_tokens": 128,
+        "output_tokens": 2,
+        "token_ids": [
+          975,
+          11
+        ],
+        "text": " work,",
+        "max_tokens": 64,
+        "policy": "serial",
+        "chunk_size": 64,
+        "prefill_steps": 1,
+        "prefill_spans": [
+          {
+            "start": 2188.193904334,
+            "end": 2188.5704224,
+            "input_tokens": 128
+          }
+        ],
+        "max_prefill_step_tokens": 128,
+        "decode_steps": 2,
+        "reserved_kv_tokens": 191
+      },
+      "stream_ids": [
+        975,
+        11
+      ],
+      "agrees_with_terminal": true,
+      "passed": true
+    },
+    {
+      "name": "timeout",
+      "http_status": 202,
+      "input_tokens": 128,
+      "events": [
+        {
+          "type": "terminal",
+          "request_id": "7c9c93bc-6004-4caf-a52d-fd4629fe396d",
+          "trace_id": "timeout",
+          "status": "timeout",
+          "finish_reason": "timeout",
+          "error": "request deadline exceeded at a model-step boundary",
+          "error_code": null,
+          "arrival": 2188.716577815,
+          "engine_entered": 2188.716736231,
+          "first_scheduled": 2188.716739037,
+          "first_token": null,
+          "token_times": [],
+          "completed": 2188.800837192,
+          "server_time_raw": 2188.800837192,
+          "input_tokens": 128,
+          "output_tokens": 0,
+          "token_ids": [],
+          "text": "",
+          "max_tokens": 32,
+          "policy": "serial",
+          "chunk_size": 64,
+          "prefill_steps": 1,
+          "prefill_spans": [
+            {
+              "start": 2188.716739037,
+              "end": 2188.800817506,
+              "input_tokens": 128
+            }
+          ],
+          "max_prefill_step_tokens": 128,
+          "decode_steps": 0,
+          "reserved_kv_tokens": 159
+        }
+      ],
+      "terminal": {
+        "type": "terminal",
+        "request_id": "7c9c93bc-6004-4caf-a52d-fd4629fe396d",
+        "trace_id": "timeout",
+        "status": "timeout",
+        "finish_reason": "timeout",
+        "error": "request deadline exceeded at a model-step boundary",
+        "error_code": null,
+        "arrival": 2188.716577815,
+        "engine_entered": 2188.716736231,
+        "first_scheduled": 2188.716739037,
+        "first_token": null,
+        "token_times": [],
+        "completed": 2188.800837192,
+        "server_time_raw": 2188.800837192,
+        "input_tokens": 128,
+        "output_tokens": 0,
+        "token_ids": [],
+        "text": "",
+        "max_tokens": 32,
+        "policy": "serial",
+        "chunk_size": 64,
+        "prefill_steps": 1,
+        "prefill_spans": [
+          {
+            "start": 2188.716739037,
+            "end": 2188.800817506,
+            "input_tokens": 128
+          }
+        ],
+        "max_prefill_step_tokens": 128,
+        "decode_steps": 0,
+        "reserved_kv_tokens": 159
+      },
+      "stream_ids": [],
+      "agrees_with_terminal": true,
+      "passed": true
+    },
+    {
+      "name": "after_cancel_timeout",
+      "http_status": 202,
+      "input_tokens": 128,
+      "events": [
+        {
+          "type": "token",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "ordinal": 1,
+          "token_id": 975,
+          "server_time_raw": 2188.876077544,
+          "phase": "prefill"
+        },
+        {
+          "type": "token",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "ordinal": 2,
+          "token_id": 11,
+          "server_time_raw": 2188.918229736,
+          "phase": "decode"
+        },
+        {
+          "type": "token",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "ordinal": 3,
+          "token_id": 4938,
+          "server_time_raw": 2188.967895473,
+          "phase": "decode"
+        },
+        {
+          "type": "token",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "ordinal": 4,
+          "token_id": 8654,
+          "server_time_raw": 2189.021356991,
+          "phase": "decode"
+        },
+        {
+          "type": "token",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "ordinal": 5,
+          "token_id": 11,
+          "server_time_raw": 2189.061360875,
+          "phase": "decode"
+        },
+        {
+          "type": "token",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "ordinal": 6,
+          "token_id": 323,
+          "server_time_raw": 2189.100988352,
+          "phase": "decode"
+        },
+        {
+          "type": "token",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "ordinal": 7,
+          "token_id": 5098,
+          "server_time_raw": 2189.139270764,
+          "phase": "decode"
+        },
+        {
+          "type": "token",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "ordinal": 8,
+          "token_id": 315,
+          "server_time_raw": 2189.179812242,
+          "phase": "decode"
+        },
+        {
+          "type": "token",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "ordinal": 9,
+          "token_id": 4541,
+          "server_time_raw": 2189.219802593,
+          "phase": "decode"
+        },
+        {
+          "type": "token",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "ordinal": 10,
+          "token_id": 7388,
+          "server_time_raw": 2189.262555063,
+          "phase": "decode"
+        },
+        {
+          "type": "token",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "ordinal": 11,
+          "token_id": 13,
+          "server_time_raw": 2189.304981146,
+          "phase": "decode"
+        },
+        {
+          "type": "token",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "ordinal": 12,
+          "token_id": 86429,
+          "server_time_raw": 2189.352822727,
+          "phase": "decode"
+        },
+        {
+          "type": "token",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "ordinal": 13,
+          "token_id": 220,
+          "server_time_raw": 2189.391817422,
+          "phase": "decode"
+        },
+        {
+          "type": "token",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "ordinal": 14,
+          "token_id": 18,
+          "server_time_raw": 2189.433278458,
+          "phase": "decode"
+        },
+        {
+          "type": "token",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "ordinal": 15,
+          "token_id": 21,
+          "server_time_raw": 2189.47967829,
+          "phase": "decode"
+        },
+        {
+          "type": "token",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "ordinal": 16,
+          "token_id": 23,
+          "server_time_raw": 2189.518739658,
+          "phase": "decode"
+        },
+        {
+          "type": "terminal",
+          "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+          "trace_id": "after_cancel_timeout",
+          "status": "completed",
+          "finish_reason": "length",
+          "error": null,
+          "error_code": null,
+          "arrival": 2188.802971337,
+          "engine_entered": 2188.803120262,
+          "first_scheduled": 2188.803124759,
+          "first_token": 2188.876077544,
+          "token_times": [
+            2188.876077544,
+            2188.918229736,
+            2188.967895473,
+            2189.021356991,
+            2189.061360875,
+            2189.100988352,
+            2189.139270764,
+            2189.179812242,
+            2189.219802593,
+            2189.262555063,
+            2189.304981146,
+            2189.352822727,
+            2189.391817422,
+            2189.433278458,
+            2189.47967829,
+            2189.518739658
+          ],
+          "completed": 2189.518754628,
+          "server_time_raw": 2189.518754628,
+          "input_tokens": 128,
+          "output_tokens": 16,
+          "token_ids": [
+            975,
+            11,
+            4938,
+            8654,
+            11,
+            323,
+            5098,
+            315,
+            4541,
+            7388,
+            13,
+            86429,
+            220,
+            18,
+            21,
+            23
+          ],
+          "text": " work, memory capacity, and progress of active requests. Observation 368",
+          "max_tokens": 16,
+          "policy": "serial",
+          "chunk_size": 64,
+          "prefill_steps": 1,
+          "prefill_spans": [
+            {
+              "start": 2188.803124759,
+              "end": 2188.876077544,
+              "input_tokens": 128
+            }
+          ],
+          "max_prefill_step_tokens": 128,
+          "decode_steps": 15,
+          "reserved_kv_tokens": 143
+        }
+      ],
+      "terminal": {
+        "type": "terminal",
+        "request_id": "73a15920-03eb-482e-a563-aad98e62205f",
+        "trace_id": "after_cancel_timeout",
+        "status": "completed",
+        "finish_reason": "length",
+        "error": null,
+        "error_code": null,
+        "arrival": 2188.802971337,
+        "engine_entered": 2188.803120262,
+        "first_scheduled": 2188.803124759,
+        "first_token": 2188.876077544,
+        "token_times": [
+          2188.876077544,
+          2188.918229736,
+          2188.967895473,
+          2189.021356991,
+          2189.061360875,
+          2189.100988352,
+          2189.139270764,
+          2189.179812242,
+          2189.219802593,
+          2189.262555063,
+          2189.304981146,
+          2189.352822727,
+          2189.391817422,
+          2189.433278458,
+          2189.47967829,
+          2189.518739658
+        ],
+        "completed": 2189.518754628,
+        "server_time_raw": 2189.518754628,
+        "input_tokens": 128,
+        "output_tokens": 16,
+        "token_ids": [
+          975,
+          11,
+          4938,
+          8654,
+          11,
+          323,
+          5098,
+          315,
+          4541,
+          7388,
+          13,
+          86429,
+          220,
+          18,
+          21,
+          23
+        ],
+        "text": " work, memory capacity, and progress of active requests. Observation 368",
+        "max_tokens": 16,
+        "policy": "serial",
+        "chunk_size": 64,
+        "prefill_steps": 1,
+        "prefill_spans": [
+          {
+            "start": 2188.803124759,
+            "end": 2188.876077544,
+            "input_tokens": 128
+          }
+        ],
+        "max_prefill_step_tokens": 128,
+        "decode_steps": 15,
+        "reserved_kv_tokens": 143
+      },
+      "stream_ids": [
+        975,
+        11,
+        4938,
+        8654,
+        11,
+        323,
+        5098,
+        315,
+        4541,
+        7388,
+        13,
+        86429,
+        220,
+        18,
+        21,
+        23
+      ],
+      "agrees_with_terminal": true,
+      "passed": true
+    },
+    {
+      "name": "natural_eos",
+      "http_status": 202,
+      "input_tokens": 125,
+      "events": [
+        {
+          "type": "token",
+          "request_id": "34a414ed-6798-4087-ae3e-1e5b8d6f05ca",
+          "trace_id": "natural_eos",
+          "ordinal": 1,
+          "token_id": 108036,
+          "server_time_raw": 2189.598312601,
+          "phase": "prefill"
+        },
+        {
+          "type": "token",
+          "request_id": "34a414ed-6798-4087-ae3e-1e5b8d6f05ca",
+          "trace_id": "natural_eos",
+          "ordinal": 2,
+          "token_id": 151645,
+          "server_time_raw": 2189.645635808,
+          "phase": "decode"
+        },
+        {
+          "type": "terminal",
+          "request_id": "34a414ed-6798-4087-ae3e-1e5b8d6f05ca",
+          "trace_id": "natural_eos",
+          "status": "completed",
+          "finish_reason": "stop",
+          "error": null,
+          "error_code": null,
+          "arrival": 2189.520908248,
+          "engine_entered": 2189.521069733,
+          "first_scheduled": 2189.521072809,
+          "first_token": 2189.598312601,
+          "token_times": [
+            2189.598312601,
+            2189.645635808
+          ],
+          "completed": 2189.645651747,
+          "server_time_raw": 2189.645651747,
+          "input_tokens": 125,
+          "output_tokens": 2,
+          "token_ids": [
+            108036,
+            151645
+          ],
+          "text": "夜晚<|im_end|>",
+          "max_tokens": 32,
+          "policy": "serial",
+          "chunk_size": 64,
+          "prefill_steps": 1,
+          "prefill_spans": [
+            {
+              "start": 2189.521072809,
+              "end": 2189.598312601,
+              "input_tokens": 125
+            }
+          ],
+          "max_prefill_step_tokens": 125,
+          "decode_steps": 1,
+          "reserved_kv_tokens": 156
+        }
+      ],
+      "terminal": {
+        "type": "terminal",
+        "request_id": "34a414ed-6798-4087-ae3e-1e5b8d6f05ca",
+        "trace_id": "natural_eos",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "error_code": null,
+        "arrival": 2189.520908248,
+        "engine_entered": 2189.521069733,
+        "first_scheduled": 2189.521072809,
+        "first_token": 2189.598312601,
+        "token_times": [
+          2189.598312601,
+          2189.645635808
+        ],
+        "completed": 2189.645651747,
+        "server_time_raw": 2189.645651747,
+        "input_tokens": 125,
+        "output_tokens": 2,
+        "token_ids": [
+          108036,
+          151645
+        ],
+        "text": "夜晚<|im_end|>",
+        "max_tokens": 32,
+        "policy": "serial",
+        "chunk_size": 64,
+        "prefill_steps": 1,
+        "prefill_spans": [
+          {
+            "start": 2189.521072809,
+            "end": 2189.598312601,
+            "input_tokens": 125
+          }
+        ],
+        "max_prefill_step_tokens": 125,
+        "decode_steps": 1,
+        "reserved_kv_tokens": 156
+      },
+      "stream_ids": [
+        108036,
+        151645
+      ],
+      "agrees_with_terminal": true,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

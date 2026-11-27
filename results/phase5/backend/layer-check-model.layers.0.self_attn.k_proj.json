@@ -1,0 +1,77 @@
+{
+  "model": "Qwen3-8B-AWQ",
+  "model_revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "torch_version": "2.8.0+cu128",
+  "cuda": "12.8",
+  "layer": "model.layers.0.self_attn.k_proj",
+  "input_channels": 4096,
+  "output_channels": 1024,
+  "disk_dtypes": {
+    "qweight": "torch.int32",
+    "qzeros": "torch.int32",
+    "scales": "torch.bfloat16"
+  },
+  "runtime_dtypes": {
+    "qweight": "torch.int32",
+    "qzeros": "torch.int32",
+    "scales": "torch.float16"
+  },
+  "source_to_runtime_scales_max_abs": 0.0,
+  "group_size": 128,
+  "seed": 619,
+  "activation": "seeded Gaussian, cast to FP16; identical x",
+  "reference": "CPU. Unpack source AWQ nibbles in logical order, apply FP16-loaded group scales and zero, round reconstructed weights to FP16, multiply and accumulate in FP32",
+  "zero_point_range": [
+    1,
+    13
+  ],
+  "comparisons": {
+    "autoawq_vs_cpu_fp32": {
+      "1": {
+        "max_abs": 0.02336573600769043,
+        "mean_abs": 0.003293444635346532,
+        "rms": 0.004580899141728878,
+        "relative_l2": 0.003283739322796464
+      },
+      "128": {
+        "max_abs": 0.049382925033569336,
+        "mean_abs": 0.0032130558975040913,
+        "rms": 0.004631388001143932,
+        "relative_l2": 0.0033172783441841602
+      }
+    },
+    "marlin_vs_cpu_fp32": {
+      "1": {
+        "max_abs": 0.0017552375793457031,
+        "mean_abs": 0.00019170694577042013,
+        "rms": 0.00028606067644432187,
+        "relative_l2": 0.0002050577022600919
+      },
+      "128": {
+        "max_abs": 0.45477747917175293,
+        "mean_abs": 0.0028392868116497993,
+        "rms": 0.0130538921803236,
+        "relative_l2": 0.009349802508950233
+      }
+    },
+    "marlin_vs_autoawq": {
+      "1": {
+        "max_abs": 0.0234375,
+        "mean_abs": 0.0032839784398674965,
+        "rms": 0.00457747234031558,
+        "relative_l2": 0.003281007520854473
+      },
+      "128": {
+        "max_abs": 0.453125,
+        "mean_abs": 0.005534543190151453,
+        "rms": 0.013841553591191769,
+        "relative_l2": 0.009914371185004711
+      }
+    }
+  },
+  "zero_values": 32768,
+  "unequal_zero_values": 0,
+  "scale_values": 32768,
+  "unequal_scale_values": 0
+}

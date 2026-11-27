@@ -805,5 +805,187 @@
       "tests": "results/phase4/tests.log",
       "environment": "results/phase4/preflight.log"
     }
+  },
+  "phase5": {
+    "status": "completed",
+    "completed_at_local": "2026-11-27T12:12:38+08:00",
+    "docs": "docs/phase5.md",
+    "target": "Qwen/Qwen3-8B-AWQ",
+    "target_revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+    "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "draft_loaded": false,
+    "additional_model_download_bytes": 0,
+    "backend_native_wheel": {
+      "package": "vllm",
+      "version": "0.10.2",
+      "wheel_bytes": 436413211,
+      "native_library_bytes": 363681160,
+      "receipt": "results/phase5/marlin-setup-mirror.log"
+    },
+    "entrypoints": {
+      "serve": "bash run.sh online-serve",
+      "online_ab": "bash run.sh online-suite --output-dir <fresh-dir>",
+      "backend": "bash run.sh backend",
+      "prepare_marlin": "bash run.sh marlin-init"
+    },
+    "online": {
+      "clients": [
+        1,
+        2,
+        4
+      ],
+      "persistent_worker_batch_size": 1,
+      "short_and_long_inputs": [
+        128,
+        1536
+      ],
+      "fixed_output_budgets": [
+        16,
+        8
+      ],
+      "repeats_per_cell": 3,
+      "slo_ttft_s": 4,
+      "slo_max_itl_s": 0.8,
+      "chunk_tokens": 256,
+      "results": {
+        "autoawq": {
+          "source": "results/phase5/online-autoawq/summary.json",
+          "measured_requests": 63,
+          "complete_id_matches_hf": 63,
+          "completed": 63,
+          "oom": 0,
+          "tokens": 720,
+          "four_clients": {
+            "serial": {
+              "requests": 12,
+              "good_requests": 9,
+              "goodput_requests_per_s": 0.6030530205234831,
+              "client_ttft_p95_s": 4.288479335549892,
+              "sentinel_max_itl_s": 0.08561449100034224,
+              "output_tokens_per_s": 8.040706940313108,
+              "peak_allocated_MiB": 6261.76611328125
+            },
+            "full_prefill": {
+              "requests": 12,
+              "good_requests": 3,
+              "goodput_requests_per_s": 0.20280814434244915,
+              "client_ttft_p95_s": 2.453283830850046,
+              "sentinel_max_itl_s": 2.4988299100000404,
+              "output_tokens_per_s": 8.112325773697966,
+              "peak_allocated_MiB": 6713.04736328125
+            },
+            "chunked": {
+              "requests": 12,
+              "good_requests": 0,
+              "goodput_requests_per_s": 0.0,
+              "client_ttft_p95_s": 5.697270076150085,
+              "sentinel_max_itl_s": 0.985447140999895,
+              "output_tokens_per_s": 5.070475530678957,
+              "peak_allocated_MiB": 6565.85595703125
+            }
+          }
+        },
+        "marlin": {
+          "source": "results/phase5/online-marlin/summary.json",
+          "measured_requests": 63,
+          "complete_id_matches_hf": 63,
+          "completed": 63,
+          "oom": 0,
+          "tokens": 720,
+          "four_clients": {
+            "serial": {
+              "requests": 12,
+              "good_requests": 12,
+              "goodput_requests_per_s": 0.9665418373856219,
+              "client_ttft_p95_s": 3.7604128307500333,
+              "sentinel_max_itl_s": 0.07564143500007958,
+              "output_tokens_per_s": 9.66541837385622,
+              "peak_allocated_MiB": 6198.01416015625
+            },
+            "full_prefill": {
+              "requests": 12,
+              "good_requests": 3,
+              "goodput_requests_per_s": 0.2358497677501566,
+              "client_ttft_p95_s": 2.5393499734999976,
+              "sentinel_max_itl_s": 2.5993171499999335,
+              "output_tokens_per_s": 9.433990710006263,
+              "peak_allocated_MiB": 6648.29541015625
+            },
+            "chunked": {
+              "requests": 12,
+              "good_requests": 12,
+              "goodput_requests_per_s": 0.8907268084493202,
+              "client_ttft_p95_s": 3.002740582200056,
+              "sentinel_max_itl_s": 0.5285498939999798,
+              "output_tokens_per_s": 8.907268084493202,
+              "peak_allocated_MiB": 6590.10400390625
+            }
+          }
+        }
+      },
+      "original_repeat": "results/phase5/online/summary.json"
+    },
+    "allocator_and_lifecycle": {
+      "source": "results/phase5/online-limits/lifecycle.json",
+      "passed": true,
+      "cases": [
+        "capacity",
+        "cancel",
+        "timeout",
+        "after_cancel_timeout",
+        "natural_eos"
+      ],
+      "final_reserved_kv_tokens": 0
+    },
+    "offline": {
+      "distinct_prompts": 6,
+      "repetitions": 3,
+      "new_tokens": 16,
+      "comparisons": {
+        "marlin": {
+          "source": "results/phase5/backend/comparison-marlin.json",
+          "pairs": 18,
+          "both_oracle_exact": 15,
+          "same_to_eos_or_cap": 17,
+          "observed_eos_pairs": 3,
+          "right_censored_pairs": 15,
+          "paired_exact_e2e_speedup": 1.8004525207971527,
+          "all_pairs_e2e_speedup": 1.79530224240516
+        },
+        "prefill-dequant": {
+          "source": "results/phase5/backend/comparison-prefill-dequant.json",
+          "pairs": 18,
+          "both_oracle_exact": 15,
+          "same_to_eos_or_cap": 18,
+          "observed_eos_pairs": 3,
+          "right_censored_pairs": 15,
+          "paired_exact_e2e_speedup": 1.1337536936089077,
+          "all_pairs_e2e_speedup": 1.1047937068214069
+        }
+      },
+      "pre_eos_code_divergence": {
+        "source": "results/phase5/backend/boundary-replay-marlin.json",
+        "timed_round_zero_based": 2,
+        "output_ordinal_one_based": 9,
+        "autoawq_id": 1447,
+        "marlin_id": 323,
+        "reproduced_in_12_focused_free_runs": false
+      },
+      "layer_audit": {
+        "source": "results/phase5/backend/layer-check-model.layers.0.self_attn.k_proj.json",
+        "unequal_scales": 0,
+        "unequal_zeros": 0,
+        "repeated_check": "results/phase5/backend/layer-check-model.layers.0.self_attn.k_proj-repeats12.json",
+        "weight_nibbles_checked": 4194304,
+        "unequal_weight_nibbles": 0,
+        "marlin_M128_changed_elements": 39754,
+        "marlin_M128_output_elements": 131072,
+        "marlin_M128_max_repeat_difference": 0.4921875
+      }
+    },
+    "unit_tests": {
+      "passed": 47,
+      "log": "results/phase5/tests-final.log"
+    }
   }
 }

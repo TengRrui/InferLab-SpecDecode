@@ -1,0 +1,23 @@
+/home/aiinfra/.venvs/inferlab-specdecode/lib/python3.12/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:38<00:38, 38.57s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:52<00:00, 23.82s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:52<00:00, 26.03s/it]
+marlin r0 holdout-qa-128  TTFT 84.9 ms  TPOT 42.9 ms  exact=False
+marlin r0 holdout-code-128  TTFT 77.1 ms  TPOT 56.3 ms  exact=True
+marlin r0 holdout-qa-512  TTFT 316.9 ms  TPOT 40.8 ms  exact=True
+marlin r0 holdout-code-512  TTFT 316.1 ms  TPOT 42.9 ms  exact=True
+marlin r0 holdout-qa-1024  TTFT 581.0 ms  TPOT 40.8 ms  exact=True
+marlin r0 holdout-code-1024  TTFT 579.2 ms  TPOT 41.8 ms  exact=True
